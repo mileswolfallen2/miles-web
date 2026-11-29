@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>top shows · miles wolf allen</title>
-<meta name="description" content="Miles Wolf Allen's top shows: Jujutsu Kaisen, Dr. Stone, Battlestar Galactica, and Invincible — ranked with details.">
+<meta name="description" content="Miles Wolf Allen's top shows: Jujutsu Kaisen, Dr. Stone, Battlestar Galactica, Spy x Family, and Invincible — ranked with details.">
 <meta name="author" content="Miles Wolf Allen">
 <link rel="canonical" href="https://milesallen.site/top-shows.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="top shows · miles wolf allen">
-<meta property="og:description" content="My top 4 shows, ranked: their stats, what they're about, and why they made the list.">
+<meta property="og:description" content="My top 5 shows, ranked: their stats, what they're about, and why they made the list.">
 <meta property="og:url" content="https://milesallen.site/top-shows.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="top shows · miles wolf allen">
-<meta name="twitter:description" content="My top 4 shows, ranked: their stats, what they're about, and why they made the list.">
+<meta name="twitter:description" content="My top 5 shows, ranked: their stats, what they're about, and why they made the list.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,6 +82,7 @@
   .score.s2{background:linear-gradient(135deg,#cfd6df,#8b96a5);box-shadow:0 4px 14px rgba(139,150,165,.45);}
   .score.s3{background:linear-gradient(135deg,#e2a06e,#b06a3c);box-shadow:0 4px 14px rgba(176,106,60,.45);}
   .score.s4{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 14px rgba(109,40,217,.45);}
+  .score.s5{background:linear-gradient(135deg,#38bdf8,#0284c7);box-shadow:0 4px 14px rgba(2,132,199,.45);}
   .rank{
     width:56px;height:56px;border-radius:50%;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
@@ -92,6 +93,7 @@
   .rank.r2{background:linear-gradient(135deg,#cfd6df,#949fad);box-shadow:0 4px 14px rgba(148,159,173,.35);}
   .rank.r3{background:linear-gradient(135deg,#e2a06e,#b06a3c);box-shadow:0 4px 14px rgba(176,106,60,.35);}
   .rank.r4{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 14px rgba(109,40,217,.35);}
+  .rank.r5{background:linear-gradient(135deg,#38bdf8,#0284c7);box-shadow:0 4px 14px rgba(2,132,199,.35);}
   .show-body{flex:1;min-width:0;}
   .show-title{font-size:21px;font-weight:800;letter-spacing:-.01em;}
   .show-type{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
@@ -131,10 +133,16 @@
   .modal-close{
     position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
     border:1px solid var(--border);background:var(--card);color:var(--muted);
-    font-size:18px;line-height:1;cursor:pointer;z-index:2;
-    display:flex;align-items:center;justify-content:center;
+    padding:0;cursor:pointer;z-index:2;
+    display:grid;place-items:center;
     transition:transform .2s ease,color .15s,border-color .15s,background .15s;
   }
+  .modal-close::before,.modal-close::after{
+    content:'';position:absolute;top:50%;left:50%;width:14px;height:2px;
+    border-radius:2px;background:currentColor;
+  }
+  .modal-close::before{transform:translate(-50%,-50%) rotate(45deg);}
+  .modal-close::after{transform:translate(-50%,-50%) rotate(-45deg);}
   .modal-close:hover{color:var(--accent);border-color:var(--accent);background:#f6fafe;transform:rotate(90deg);}
   .modal-body{overflow-y:auto;padding:22px 28px 30px;min-height:0;}
   .modal-body::-webkit-scrollbar{width:10px;}
@@ -199,7 +207,7 @@
 <div class="page-head">
   <div class="crumbs"><a href="share.html">↩ miles wolf allen</a></div>
   <div class="page-title" data-anim="txt">top shows</div>
-  <div class="page-sub" data-anim="txt">my current top 4 shows, ranked &amp; scored</div>
+  <div class="page-sub" data-anim="txt">my current top 5 shows, ranked &amp; scored</div>
 </div>
 
 <div class="card">
@@ -363,10 +371,45 @@
 
   <div class="show" data-anim="show">
     <div class="poster" data-anim="poster">
-      <img src="https://image.tmdb.org/t/p/w400/4tblBrslcKSifMVZ3TmtT2ukMor.jpg" alt="Invincible poster" loading="lazy">
-      <span class="score s4"><span>7.5</span><span class="of">/10</span></span>
+      <img src="https://image.tmdb.org/t/p/w400/3r4LYFuXrg3G8fepysr4xSLWnQL.jpg" alt="Spy x Family poster" loading="lazy">
+      <span class="score s4"><span>8</span><span class="of">/10</span></span>
     </div>
     <div class="rank r4" data-anim="rank">4</div>
+    <div class="show-body">
+      <div class="show-title">Spy x Family</div>
+      <div class="show-type">anime · action · comedy</div>
+      <div class="chips">
+        <span class="chip">Wit Studio · CloverWorks</span>
+        <span class="chip">2022–present</span>
+        <span class="chip">action</span>
+        <span class="chip">comedy</span>
+      </div>
+      <p class="synopsis">A spy, an assassin, and a telepath form a family while each secretly hiding their identity from the others.</p>
+      <p class="why"><b>Why it's #4:</b> i'ma be honest, I didn't stop laughing the entire time I watched this. I genuinely consider this a comedy, and I'm not normally the type for a romantic show but this one gets a pass for the fight scenes. If you don't know what I'm talking about, watch episode 33</p>
+      <div class="show-actions">
+        <button class="action-btn" data-target="more-spy" data-title="Spy x Family" aria-expanded="false">show more info</button>
+      </div>
+      <div class="more" id="more-spy">
+        <div class="more-inner">
+          <h4>Why Spy x Family Earns the #4 Spot</h4>
+          <p>Spy x Family earns its place on my list because it kept me laughing throughout. Even with its spy and family setup, the part that stands out most to me is how funny it is. I genuinely think of it as a comedy first.</p>
+          <h4>1. A Comedy That Kept Me Laughing</h4>
+          <p>The humor is the main reason I enjoyed watching the series. I wasn't just entertained by a few isolated jokes; I found myself laughing throughout, which made the show an easy one to keep coming back to.</p>
+          <h4>2. The Fight Scenes Make It an Exception</h4>
+          <p>Romance usually isn't what I look for in a show, but Spy x Family gets a pass from me because of its fight scenes. The choreography gives the action a clear rhythm, with movements and exchanges that are easy to follow and satisfying to watch. The fights feel lively and purposeful, adding excitement without taking away from the comedy. They give me another reason to enjoy the show and make the romantic side work for me.</p>
+          <h4>Conclusion</h4>
+          <p>Spy x Family is a comedy I kept laughing at, with fight scenes that make it an exception to my usual lack of interest in romance. That's what makes it an 8/10 for me and puts it at #4.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="show" data-anim="show">
+    <div class="poster" data-anim="poster">
+      <img src="https://image.tmdb.org/t/p/w400/4tblBrslcKSifMVZ3TmtT2ukMor.jpg" alt="Invincible poster" loading="lazy">
+      <span class="score s5"><span>7.5</span><span class="of">/10</span></span>
+    </div>
+    <div class="rank r5" data-anim="rank">5</div>
     <div class="show-body">
       <div class="show-title">Invincible</div>
       <div class="show-type">animated series · superhero · drama</div>
@@ -377,14 +420,14 @@
         <span class="chip">action-drama</span>
       </div>
       <p class="synopsis">Mark Grayson is just a regular teenager — until he inherits superpowers from his father, Omni-Man, Earth's greatest hero. As the rookie hero Invincible, he learns that being the son of a legend is nowhere near as simple as it looks when a dark family secret threatens everything he thought he knew.</p>
-      <p class="why"><b>Why it's #4:</b> it's number four because of the way it toys around with superhero ideas in flipping them around, truly having complex characters that can actually change, it does the cliché of the evil superhero very well and really shows itself off even on the first episode alone.</p>
+      <p class="why"><b>Why it's #5:</b> it's number five because of the way it toys around with superhero ideas in flipping them around, truly having complex characters that can actually change, it does the cliché of the evil superhero very well and really shows itself off even on the first episode alone.</p>
       <div class="show-actions">
         <button class="action-btn" data-target="more-inv" data-title="Invincible" aria-expanded="false">show more info</button>
       </div>
       <div class="more" id="more-inv">
         <div class="more-inner">
-          <h4>Why Invincible Earns the #4 Spot</h4>
-          <p>Among modern animated adaptations and superhero sagas, Invincible stands out as a triumph of storytelling. By combining classic comic book nostalgia with visceral realism, moral complexity, and subverted expectations, the series redefines what a superhero story can accomplish. Below is a detailed breakdown of why it comfortably claims the #4 spot.</p>
+          <h4>Why Invincible Earns the #5 Spot</h4>
+          <p>Among modern animated adaptations and superhero sagas, Invincible stands out as a triumph of storytelling. By combining classic comic book nostalgia with visceral realism, moral complexity, and subverted expectations, the series redefines what a superhero story can accomplish. Below is a detailed breakdown of why it comfortably claims the #5 spot.</p>
           <h4>1. Subverting and Flipping Superhero Tropes</h4>
           <p>On the surface, Invincible presents a familiar superhero world populated by archetypes reminiscent of iconic comic book leagues. However, it constantly subverts these foundational ideas:</p>
           <ul>
@@ -417,7 +460,7 @@
             <li><strong>Showing Off Its Full Potential:</strong> It proves immediately that it isn't just another cartoon superhero show, but a high-stakes, mature drama capable of pulling no punches.</li>
           </ul>
           <h4>Conclusion</h4>
-          <p>By fearlessly playing with superhero conventions, delivering genuine character evolution, elevating the evil superhero trope, and hooking viewers from episode one, Invincible earns its place at #4 as an absolute modern classic.</p>
+          <p>By fearlessly playing with superhero conventions, delivering genuine character evolution, elevating the evil superhero trope, and hooking viewers from episode one, Invincible earns its place at #5 as an absolute modern classic.</p>
         </div>
       </div>
     </div>
@@ -438,7 +481,7 @@
       <div class="modal-eyebrow">why i like it</div>
       <div class="modal-title" id="moreModalTitle">More info</div>
     </div>
-    <button class="modal-close" data-close aria-label="Close">×</button>
+    <button class="modal-close" data-close aria-label="Close"></button>
     <div class="modal-body" id="moreModalBody"></div>
   </div>
 </div>
