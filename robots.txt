@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /photos/
 Disallow: /vault
 Disallow: /games/
 Disallow: /server/
