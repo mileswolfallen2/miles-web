@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miles Wolf Allen | Cyberpunk Redesign</title>
+<meta name="description" content="Portfolio of Miles Wolf Allen, developer and 3D artist, redesigned as an anime opening: flat colour, hard cuts and a wolf that outruns its own afterimages.">
+<link rel="canonical" href="https://milesallen.site/">
+<meta name="theme-color" content="#FCEE0A">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,800;1,800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+/* Flat colour only: no gradients, no glow, no blur. Every state change is a cut, not a fade. */
+:root{
+  --y:#FCEE0A; --k:#0A0A0C; --c:#00E5FF; --r:#FF1F3D; --m:#FF2BD6; --g:#1BFF8A; --w:#FFF;
+  --display:'Dela Gothic One','Arial Black',sans-serif;
+  --text:'Barlow Condensed','Arial Narrow',sans-serif;
+  --pad:clamp(18px,4vw,64px);
+  --nav:52px;
+  --cut:clamp(28px,6vw,96px);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px);background:var(--k)}
+body{background:var(--k);color:var(--k);font:500 clamp(19px,1.45vw,23px)/1.4 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{display:block}
+ul{list-style:none}
+::selection{background:var(--r);color:var(--k)}
+:focus-visible{outline:4px solid var(--r);outline-offset:3px}
+.skip-link{position:fixed;left:-999px;top:0;z-index:200;background:var(--w);padding:12px 18px;font-weight:800}
+.skip-link:focus{left:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:50;background:var(--k);color:var(--y);display:flex;align-items:stretch;justify-content:space-between;padding-left:var(--pad)}
+.nav-name{font:400 19px/var(--nav) var(--display)}
+.nav ul{display:flex}
+.nav li a{display:block;padding:0 clamp(10px,1.6vw,24px);font-weight:800;font-size:19px;line-height:var(--nav)}
+.nav li a:hover,.nav li a.on{background:var(--y);color:var(--k)}
+
+/* ---------- type ---------- */
+h1,h2,h3,.big{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(46px,10.4vw,190px);margin-left:-.04em;text-wrap:balance}
+/* the afterimage: hard offset copies, pushed out by scroll speed */
+.trail{--v:0;text-shadow:
+  calc(var(--v)*.07em) 0 var(--t1),
+  calc(var(--v)*.14em) 0 var(--t2),
+  calc(var(--v)*.21em) 0 var(--t3)}
+
+/* ---------- section frames ---------- */
+.frame{position:relative;padding:calc(var(--cut) + clamp(48px,7vw,110px)) var(--pad) calc(var(--cut) + clamp(56px,8vw,130px));margin-top:calc(var(--cut)*-1)}
+.slash-a{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.slash-b{clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;padding-top:var(--nav);display:flex;flex-direction:column;background:var(--y)}
+.stage{position:relative;flex:1;min-height:clamp(330px,56svh,900px);overflow:hidden;background:var(--y);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.moon{position:absolute;width:min(74vh,60vw);aspect-ratio:1;border-radius:50%;background:var(--c);right:5vw;top:9%}
+.name{position:absolute;left:0;right:0;top:3%;text-align:center;font-size:min(22.6vw,56vh);line-height:.86;letter-spacing:-.035em;white-space:nowrap}
+.name span{display:block}
+.name i{font-style:normal}
+.name .lo{position:absolute;inset:0}
+.name .up{clip-path:polygon(-5% -10%,105% -10%,105% 34%,-5% 64%);transform:translateX(-.035em)}
+.name .lo{clip-path:polygon(-5% 66%,105% 36%,105% 120%,-5% 120%);transform:translateX(.035em)}
+#run{position:absolute;inset:0;width:100%;height:100%}
+.slow{background:var(--k)}
+.slow .name{color:var(--y)}
+.slow .moon{background:var(--r)}
+.ground{position:relative;background:var(--k);color:var(--w);padding:clamp(20px,2.6vw,38px) var(--pad) calc(var(--cut) + clamp(24px,2.6vw,38px));display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:22px clamp(28px,5vw,90px);align-items:start}
+.ground p{font-size:clamp(21px,1.9vw,30px);line-height:1.24;font-weight:600;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--y);color:var(--k);font:800 20px/1 var(--text);padding:13px 24px 14px 16px;clip-path:polygon(0 0,100% 0,100% 58%,calc(100% - 14px) 100%,0 100%)}
+.btn:hover{background:var(--c)}
+.btn.alt{background:var(--w)}
+.btn.alt:hover{background:var(--m)}
+.btn.ink{background:var(--k);color:var(--w)}
+.btn.ink:hover{background:var(--w);color:var(--k)}
+.hero-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 26px}
+.tool{background:none;border:0;color:var(--w);cursor:pointer;font:600 19px/1.6 var(--text);border-bottom:2px solid var(--r);touch-action:none;user-select:none;-webkit-user-select:none}
+.tool:hover{color:var(--y);border-color:var(--y)}
+
+/* ---------- hook ---------- */
+.hook{position:relative;margin-top:calc(var(--cut)*-1);z-index:1}
+.hook p{font-family:var(--display);line-height:1.02;letter-spacing:-.025em}
+.hook span{display:block;padding:.34em var(--pad) .4em;white-space:nowrap}
+.hook span:nth-child(1){background:var(--r);font-size:3.85vw}
+.hook span:nth-child(2){background:var(--w);font-size:10.6vw;padding-block:.12em .18em}
+.hook span:nth-child(3){background:var(--k);color:var(--y);font-size:4.35vw;padding-bottom:calc(var(--cut) + .5em)}
+
+/* ---------- about ---------- */
+#about{background:var(--c);--t1:var(--w);--t2:var(--y);--t3:var(--r)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);margin-top:clamp(28px,4vw,64px);align-items:start}
+.face{position:relative;background:var(--r);clip-path:polygon(0 0,100% 0,100% 84%,82% 100%,0 100%)}
+.face img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.7);mix-blend-mode:multiply}
+.who{font-weight:800;font-size:24px;margin-top:12px;line-height:1.15}
+.bio{font-size:clamp(25px,2.7vw,42px);line-height:1.16;font-weight:600;text-wrap:pretty}
+.badges{margin-top:20px;font-weight:600}
+.about .btns{margin-top:26px}
+.more{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px;font-weight:800}
+.more a{border-bottom:3px solid var(--k)}
+.more a:hover{background:var(--k);color:var(--c)}
+.counts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px;border-top:8px solid var(--k);padding-top:18px}
+.counts b{display:block;font:400 clamp(44px,8.2vw,140px)/1 var(--display);letter-spacing:-.04em}
+.counts span{font-weight:800}
+
+/* ---------- loadout ---------- */
+#skills{padding-bottom:calc(var(--cut) + 8px);background:var(--m);--t1:var(--w);--t2:var(--c);--t3:var(--y)}
+.sub{font-size:clamp(23px,2vw,31px);font-weight:600;margin-top:.9em}
+.wall{display:flex;flex-wrap:wrap;gap:0 .42em;margin-top:clamp(26px,3.6vw,56px);font:italic 800 clamp(44px,7.3vw,132px)/.92 var(--text);letter-spacing:-.02em}
+.wall li{padding:0 .06em .06em;cursor:default}
+.wall li:hover{background:var(--k);color:var(--m)}
+.next{background:var(--k);color:var(--m);margin:clamp(30px,4vw,60px) calc(var(--pad)*-1) 0;padding:20px var(--pad) 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 40px}
+.next h3{font:800 24px/1.2 var(--text);letter-spacing:0;color:var(--w)}
+.next ul{display:flex;flex-wrap:wrap;gap:0 .5em;font:italic 800 clamp(36px,4.6vw,78px)/1 var(--text)}
+
+/* ---------- projects ---------- */
+#projects{background:var(--k);color:var(--w);--t1:var(--c);--t2:var(--m);--t3:var(--r)}
+#projects h2{color:var(--y)}
+.posters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,60px)}
+.poster{position:relative;overflow:hidden;min-height:clamp(230px,23vw,400px);padding:64px clamp(18px,2vw,32px) clamp(18px,2vw,32px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--k);background:var(--bg)}
+.poster:nth-child(1),.poster:nth-child(4){grid-column:span 7}
+.poster:nth-child(2),.poster:nth-child(3){grid-column:span 5}
+.poster h3{font-size:clamp(36px,5vw,92px);--t1:var(--w);--t2:var(--a);--t3:var(--k)}
+.poster p{max-width:29em;margin-top:10px;font-weight:600;line-height:1.24}
+.meta{font-weight:800}
+.poster .meta{position:absolute;left:0;top:0;background:var(--k);color:var(--w);padding:7px 24px 9px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.poster:hover{background:var(--w)}
+.poster:hover h3,.row:hover h3,.row:focus-visible h3{--v:-1}
+.rows{margin:clamp(34px,5vw,80px) calc(var(--pad)*-1) 0}
+.row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) minmax(0,2fr);gap:6px clamp(20px,3vw,56px);align-items:center;padding:15px var(--pad) 18px;border-top:2px solid #35353b}
+.rows li:last-child .row{border-bottom:2px solid #35353b}
+.row h3{font-size:clamp(27px,3.5vw,62px);--t1:var(--w);--t2:var(--y);--t3:var(--r)}
+.row p{line-height:1.24}
+.row .meta{text-align:right;line-height:1.15}
+.row:hover,.row:focus-visible{background:var(--h);color:var(--k)}
+.row:hover h3,.row:focus-visible h3{transform:translateX(.6em)}
+.rows li:nth-child(4n+1){--h:var(--c)}.rows li:nth-child(4n+2){--h:var(--m)}
+.rows li:nth-child(4n+3){--h:var(--g)}.rows li:nth-child(4n){--h:var(--y)}
+
+/* ---------- scoreboard ---------- */
+#highlights{background:var(--r);--t1:var(--y);--t2:var(--w);--t3:var(--c)}
+.score{margin-top:clamp(30px,4vw,60px)}
+.score>h3{font-size:clamp(28px,3.4vw,60px)}
+.mega{font:400 25.5vw/.86 var(--display);letter-spacing:-.055em;margin-left:-.05em;white-space:nowrap}
+.mega+p{font-weight:800;font-size:clamp(23px,2.4vw,40px);line-height:1.2;margin-top:.5em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 28px;border-top:8px solid var(--k);margin-top:22px;padding-top:16px}
+.figs b{display:block;font:400 clamp(36px,4.6vw,82px)/1 var(--display);letter-spacing:-.04em}
+.figs span{font-weight:800}
+.duo .figs{grid-template-columns:1fr 1fr}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(44px,6vw,100px)}
+
+/* ---------- github ---------- */
+#stats{background:var(--k);color:var(--w);--t1:var(--g);--t2:var(--y);--t3:var(--m)}
+.gh{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:flex-start}
+.gh img{height:auto;max-width:100%;min-height:60px;color:var(--w)}
+
+/* ---------- devlog ---------- */
+#blog{background:var(--g);--t1:var(--w);--t2:var(--c);--t3:var(--m)}
+.log{margin-top:clamp(28px,4vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.post{display:flex;flex-direction:column;height:100%;background:var(--k);color:var(--w);padding:clamp(18px,2vw,30px)}
+.log li:first-child{grid-column:1/-1}
+.log li:nth-child(6){grid-column:auto}
+.post h3{font-size:clamp(25px,2.7vw,46px);line-height:1.04;color:var(--g);text-wrap:balance}
+.log li:first-child h3{font-size:clamp(32px,6vw,108px)}
+.post p{margin-top:12px;max-width:34em;line-height:1.28}
+.post .meta{margin-top:auto;padding-top:16px;color:var(--y)}
+.post:hover{background:var(--y);color:var(--k)}
+.post:hover h3,.post:hover .meta{color:var(--k)}
+.log li:last-child:nth-child(even){grid-column:1/-1}
+
+/* ---------- contact ---------- */
+#contact{background:var(--y);--t1:var(--c);--t2:var(--m);--t3:var(--r);padding-bottom:0;overflow:hidden}
+.mail{display:inline-block;font:400 6.35vw/1 var(--display);letter-spacing:-.035em;margin:clamp(24px,3vw,50px) 0 clamp(18px,2vw,30px) -.04em;border-bottom:.1em solid var(--k);padding-bottom:.08em}
+.mail:hover{background:var(--k);color:var(--y)}
+#run2{width:calc(100% + var(--pad)*2);margin:clamp(20px,3vw,40px) calc(var(--pad)*-1) 0;height:clamp(170px,27vw,440px)}
+
+footer{background:var(--k);color:var(--w);padding:30px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:800}
+footer li a:hover{color:var(--y)}
+
+/* ---------- opening ---------- */
+#op{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:var(--y);cursor:pointer}
+#op.play{display:block}
+#op canvas{position:absolute;inset:0;width:100%;height:100%}
+#op p{position:absolute;font-family:var(--display);line-height:.84;letter-spacing:-.045em;white-space:nowrap}
+#op button{position:absolute;right:var(--pad);bottom:var(--pad);z-index:2}
+.op-lock{overflow:hidden}
+
+@media (max-width:900px){
+  .ground,.about,.duo{grid-template-columns:minmax(0,1fr)}
+  .face{max-width:420px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row .meta{text-align:left}
+}
+@media (max-width:720px){
+  .nav-name{display:none}
+  .nav{padding:0}
+  .nav ul{width:100%;justify-content:space-between}
+  .nav li a{padding:0 14px}
+  .poster:nth-child(n){grid-column:1/-1}
+  .log{grid-template-columns:minmax(0,1fr)}
+  .counts{grid-template-columns:auto auto;justify-content:start;column-gap:48px}
+  .hook span{white-space:normal}
+  .hook span:nth-child(1),.hook span:nth-child(3){font-size:9vw}
+  .hook span:nth-child(2){font-size:10.4vw;white-space:nowrap}
+}
+@media (max-width:720px) and (orientation:portrait){
+  .name{font-size:37.5vw;top:3%}
+  .name i{display:block}
+  .moon{width:92vw;right:-22vw;top:16%}
+  .stage{min-height:66svh}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .row:hover h3{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to content</a>
+
+<div id="op" aria-hidden="true">
+  <canvas></canvas>
+  <p></p>
+  <button class="btn ink" type="button" tabindex="-1">Skip intro</button>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav-name" href="#hero">Miles</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Devlog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<section class="hero" id="hero">
+  <div class="stage" id="stage">
+    <div class="moon"></div>
+    <h1 class="name" aria-label="Hi, I'm Miles">
+      <span class="up" aria-hidden="true"><i>MI</i><i>LES</i></span>
+      <span class="lo" aria-hidden="true"><i>MI</i><i>LES</i></span>
+    </h1>
+    <canvas id="run" aria-hidden="true"></canvas>
+  </div>
+  <div class="ground">
+    <p>I make games, tools, and websites. I'm still in school and building a full Electron replacement. Send help. I also work at Diskette Labs.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/mileswolfallen2" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://replit.com/@MilesAllen1" target="_blank" rel="noopener">Replit</a>
+      <a class="btn" href="https://codepen.io/mileswolfallen2-the-typescripter" target="_blank" rel="noopener">CodePen</a>
+      <a class="btn alt" href="https://diskettelabs.com/" target="_blank" rel="noopener">Diskette Labs</a>
+    </div>
+    <div class="hero-tools">
+      <button class="tool" id="slow" type="button">Hold to slow time</button>
+      <button class="tool" id="replay" type="button">Replay intro</button>
+      <a class="tool" href="../dashboard.html">View system status</a>
+    </div>
+  </div>
+</section>
+
+<section class="hook" aria-label="What I believe">
+  <p>
+    <span>I believe pancakes are better than waffles,</span>
+    <span>cereal is soup,</span>
+    <span>and software should feel good to use.</span>
+  </p>
+</section>
+
+<section class="frame slash-a" id="about">
+  <h2 class="trail">Who's Miles?</h2>
+  <div class="about">
+    <div>
+      <div class="face"><img src="https://avatars.githubusercontent.com/u/115095719?v=4" alt="Miles Wolf Allen" width="460" height="460" loading="lazy"></div>
+      <p class="who">Miles Wolf Allen<br>@mileswolfallen2</p>
+    </div>
+    <div>
+      <p class="bio">I build things on the internet. Most of them are tools, and some are just because I thought it would be fun. 160 repos, 91 stars, and a growing list of repositories.</p>
+      <p class="badges">GitHub badges: Pull Shark x2, YOLO, Quickdraw</p>
+      <div class="btns"><a class="btn ink" href="https://diskettelabs.com/" target="_blank" rel="noopener">Member of Diskette Labs</a></div>
+      <div class="more">
+        <a href="../uses.html">Uses</a><a href="../now.html">Now</a><a href="../colophon.html">Colophon</a><a href="../experiments.html">Internet History</a>
+      </div>
+    </div>
+    <div class="counts">
+      <div><b>160</b><span>repos online</span></div>
+      <div><b>91</b><span>stars earned</span></div>
+      <div><b>13</b><span>watching me</span></div>
+      <div><b>37</b><span>I watch</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="frame slash-b" id="skills">
+  <h2 class="trail">My Loadout</h2>
+  <p class="sub">What I actually know how to use.</p>
+  <ul class="wall">
+    <li>JavaScript</li><li>Backend JS</li><li>HTML</li><li>CSS</li><li>Python</li><li>Git</li><li>Blender</li><li>Unity</li><li>Unreal</li><li>Cloudflare</li><li>Linux</li><li>Netlify</li><li>Bash</li><li>GitHub</li><li>Electron</li><li>Gelectron</li>
+  </ul>
+  <div class="next">
+    <h3>Currently unlocking</h3>
+    <ul><li>PHP</li><li>.NET</li><li>Nix</li><li>Yarn</li></ul>
+  </div>
+</section>
+
+<section class="frame slash-a" id="projects">
+  <h2 class="trail">The Projects</h2>
+  <p class="sub">Stuff I've made (and some I forked).</p>
+  <div class="posters">
+    <a class="poster" style="--bg:var(--c);--a:var(--r)" href="../projects/omniemu.html">
+      <span class="meta">Active, MIT, v0.3.2</span>
+      <h3 class="trail">OmniEmu 2.0</h3>
+      <p>All your emulators in one place. Install 20+ emulators, scan your ROMs, and launch games without opening 15 different apps.</p>
+    </a>
+    <a class="poster" style="--bg:var(--m);--a:var(--c)" href="../projects/gelectron.html">
+      <span class="meta">Early, Rust + Node.js, MIT</span>
+      <h3 class="trail">Gelectron</h3>
+      <p>Drop-in replacement for Electron using native web views (WKWebView / WebView2 / WebKitGTK) instead of bundling Chromium.</p>
+    </a>
+    <a class="poster" style="--bg:var(--y);--a:var(--m)" href="https://diskettelabs.github.io/vanilla-site/" target="_blank" rel="noopener">
+      <span class="meta">Unreleased, Vanilla JS</span>
+      <h3 class="trail">Vanilla</h3>
+      <p>A clean, minimal web experiment. Pure vanilla JS, no frameworks, no cruft.</p>
+    </a>
+    <a class="poster" style="--bg:var(--g);--a:var(--m)" href="../projects/fedl.html">
+      <span class="meta">Live, 2196 commits</span>
+      <h3 class="trail">FEDL</h3>
+      <p>The demon list for Geometry Dash. Ranked levels, run submissions, and a community of people way better at the game than me.</p>
+    </a>
+  </div>
+  <ul class="rows">
+    <li><a class="row" href="../projects/command-move.html"><h3 class="trail">CommandMove</h3><p>True cut-and-paste for Finder on macOS. Select files, Cmd+X, navigate, Cmd+V. What Apple forgot to build.</p><span class="meta">Swift, macOS, MIT</span></a></li>
+    <li><a class="row" href="../projects/notching-it-up.html"><h3 class="trail">Notching it up</h3><p>Notch utility for macOS.</p><span class="meta">Swift, macOS, GPL-3.0</span></a></li>
+    <li><a class="row" href="../projects/noto.html"><h3 class="trail">Noto</h3><p>Note-taking app with AI built in. Built with Flutter, powered by Cortex AI, and actually good at organizing my chaos.</p><span class="meta">Active, MIT</span></a></li>
+    <li><a class="row" href="../projects/nova.html"><h3 class="trail">Nova AI</h3><p>AI assistant that runs on your machine. Desktop GUI, web interface, and CLI. No cloud, no subscriptions, just vibes.</p><span class="meta">Python, MIT</span></a></li>
+    <li><a class="row" href="../projects/music-app.html"><h3 class="trail">Music App</h3><p>Music player that doesn't interrupt you with ads. Inspired by YouTube Music but without the annoying parts.</p><span class="meta">JS, Apache-2.0</span></a></li>
+    <li><a class="row" href="../projects/rhythm-game.html"><h3 class="trail">Rhythm Game</h3><p>Hit keys to the beat. Song selection, real-time notes, and keyboard controls. My fingers hurt.</p><span class="meta">HTML, MPL-2.0</span></a></li>
+    <li><a class="row" href="../projects/geode-mod.html"><h3 class="trail">FEDL Geode Mod</h3><p>Geometry Dash mod that shows the demon list in-game. Roulette mode, banned mod detection, and more.</p><span class="meta">WIP, MIT</span></a></li>
+    <li><a class="row" href="../projects/decompilations.html"><h3 class="trail">Decompilations</h3><p>Native PC ports and decompilations of games. Progress tracking for projects that probably shouldn't exist.</p><span class="meta">HTML, MIT</span></a></li>
+    <li><a class="row" href="../projects/issue-tracker.html"><h3 class="trail">Issue Tracker</h3><p>Built my own issue tracker because why not. Node.js backend, no frameworks, just raw determination.</p><span class="meta">HTML, MIT</span></a></li>
+    <li><a class="row" href="../projects/moon-gaming.html"><h3 class="trail">Moon Gaming</h3><p>Game hub with 1,500+ commits. Browse, play, and explore a growing library of browser games I made at 2am.</p><span class="meta">HTML, 1,542 commits, MIT</span></a></li>
+    <li><a class="row" href="../avengers%20chaklist.html"><h3 class="trail">Avengers: Doomsday Watchlist</h3><p>Road to Doomsday checklist. Track what to watch before the big one, with a little why for each pick.</p><span class="meta">HTML, cookie saved</span></a></li>
+    <li><a class="row" href="../tone.html"><h3 class="trail">Tone</h3><p>A panel of grounded, real techniques for anxiety, spiraling, and ADHD paralysis. Box breathing, 5-4-3-2-1, body doubling, and friends, for when your brain's signal is all noise.</p><span class="meta">Self-care, HTML</span></a></li>
+  </ul>
+</section>
+
+<section class="frame slash-b" id="highlights">
+  <h2 class="trail">Scoreboard</h2>
+  <p class="sub">What my projects have achieved.</p>
+  <div class="score">
+    <h3>FEDL</h3>
+    <div class="mega trail">3,839</div>
+    <p>verified runs</p>
+    <div class="figs">
+      <div><b>341</b><span>ranked levels</span></div>
+      <div><b>250+</b><span>active players</span></div>
+      <div><b>3,800+</b><span>YouTube videos</span></div>
+    </div>
+  </div>
+  <div class="duo">
+    <div class="score" style="margin:0">
+      <h3>OmniEmu 2.0</h3>
+      <div class="figs">
+        <div><b>20+</b><span>emulators</span></div><div><b>3</b><span>platforms</span></div>
+        <div><b>v0.3.2</b><span>latest</span></div><div><b>TS</b><span>built with</span></div>
+      </div>
+    </div>
+    <div class="score" style="margin:0">
+      <h3>Other projects</h3>
+      <div class="figs">
+        <div><b>3</b><span>Nova interfaces</span></div><div><b>5</b><span>Noto AI features</span></div>
+        <div><b>1,542</b><span>Moon Gaming commits</span></div><div><b>MIT</b><span>licensed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame slash-a" id="stats">
+  <h2 class="trail">Stats</h2>
+  <p class="sub">The raw numbers, straight from the API.</p>
+  <div class="gh">
+    <img src="https://github-readme-stats.josselinonduty.fr/api?username=mileswolfallen2&show_icons=true&hide_border=true&border_radius=0&bg_color=FCEE0A&title_color=0A0A0C&text_color=0A0A0C&icon_color=0A0A0C&ring_color=FF1F3D" alt="GitHub stats for mileswolfallen2" loading="lazy">
+    <img src="https://github-readme-stats.josselinonduty.fr/api/top-langs/?username=mileswolfallen2&layout=compact&hide_border=true&border_radius=0&bg_color=00E5FF&title_color=0A0A0C&text_color=0A0A0C" alt="Most used languages on GitHub" loading="lazy">
+    <img src="https://streak-stats.demolab.com/?user=mileswolfallen2&hide_border=true&border_radius=0&background=FF2BD6&stroke=0A0A0C&ring=0A0A0C&fire=0A0A0C&currStreakNum=0A0A0C&sideNums=0A0A0C&currStreakLabel=0A0A0C&sideLabels=0A0A0C&dates=0A0A0C" alt="GitHub contribution streak" loading="lazy">
+  </div>
+</section>
+
+<section class="frame slash-b" id="blog">
+  <h2 class="trail">Devlog</h2>
+  <p class="sub">Things I've learned, broken, and fixed.</p>
+  <ul class="log">
+    <li><a class="post" href="../blog/diskette-devlog.html"><h3>Focusing on Diskette Labs</h3><p>I'm co-founder of Diskette Labs, a product design collective started by Owen. It's where my focus is now, but I'm still open to collaborations.</p><span class="meta">2026, Design, Collective</span></a></li>
+    <li><a class="post" href="../blog/gelectron-devlog.html"><h3>Why I Built Gelectron</h3><p>Electron bundles Chromium with every app. 150-300MB per app, hundreds of MBs of RAM. Native web views fix that.</p><span class="meta">2026, Rust, Native</span></a></li>
+    <li><a class="post" href="../blog/omniemu-devlog.html"><h3>Why I Built OmniEmu</h3><p>I got tired of opening 15 different emulator apps. So I built one that manages them all. Here's how it started.</p><span class="meta">2026, TypeScript, Electron</span></a></li>
+    <li><a class="post" href="../blog/command-move-devlog.html"><h3>CommandMove: Cut &amp; Paste on Mac</h3><p>macOS doesn't have Cmd+X for files. I fixed that. Global event taps, AppleScript, and a lot of Accessibility permissions.</p><span class="meta">2026, Swift, macOS</span></a></li>
+    <li><a class="post" href="../blog/fedl-devlog.html"><h3>Running the FEDL</h3><p>What it takes to maintain a Geometry Dash demon list. 3,800+ verified runs, ranked levels, and a community that never sleeps.</p><span class="meta">2025, Node.js, Community</span></a></li>
+    <li><a class="post" href="../blog/nova-devlog.html"><h3>Building Nova AI</h3><p>Local AI that doesn't phone home. Desktop GUI, web interface, CLI. No subscriptions, no cloud, no nonsense.</p><span class="meta">2025, Python, AI</span></a></li>
+  </ul>
+</section>
+
+<section class="frame slash-a" id="contact">
+  <h2 class="trail">Get In Touch</h2>
+  <p class="sub">Unless you're a bot, then please go away.</p>
+  <a class="mail" href="mailto:mileswa1q2@gmail.com">mileswa1q2@gmail.com</a>
+  <div class="btns">
+    <a class="btn ink" href="https://github.com/mileswolfallen2" target="_blank" rel="noopener">GitHub: mileswolfallen2</a>
+    <a class="btn ink" href="https://replit.com/@MilesAllen1" target="_blank" rel="noopener">Replit: @MilesAllen1</a>
+    <a class="btn ink" href="https://codepen.io/mileswolfallen2-the-typescripter" target="_blank" rel="noopener">CodePen: mileswolfallen2</a>
+    <a class="btn ink" href="https://me.fedl.site" target="_blank" rel="noopener">me.fedl.site</a>
+  </div>
+  <canvas id="run2" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer>
+  <span>Miles Wolf Allen, 2026</span>
+  <ul>
+    <li><a href="../uses.html">Uses</a></li>
+    <li><a href="../now.html">Now</a></li>
+    <li><a href="../colophon.html">Colophon</a></li>
+    <li><a href="../experiments.html">Internet History</a></li>
+    <li><a href="https://server.fedl.site/git/miles" target="_blank" rel="noopener">Backup</a></li>
+    <li><a href="hub.html">All redesigns</a></li>
+    <li><a href="../index.html">Current site</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const C={y:'#FCEE0A',k:'#0A0A0C',c:'#00E5FF',r:'#FF1F3D',m:'#FF2BD6',g:'#1BFF8A',w:'#FFF'};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const framed=window.self!==window.top;           // hub.html previews this page in an iframe
+
+/* ================= THE WOLF =================
+   A small gallop rig. Units: ground is y=0, up is negative, facing right.
+   12 poses are baked to Path2D once and played back "on twos". */
+const POSES=12, TAU=Math.PI*2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+function limb(P,a,b,wa,wb){                       // tapered limb with hard ends
+  const n=Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2, c=Math.cos(n), s=Math.sin(n);
+  poly(P,[[a[0]+c*wa,a[1]+s*wa],[b[0]+c*wb,b[1]+s*wb],[b[0]-c*wb,b[1]-s*wb],[a[0]-c*wa,a[1]-s*wa]]);
+  P.moveTo(b[0]+wb,b[1]);P.arc(b[0],b[1],wb,0,TAU);
+}
+function knee(a,b,l1,l2,dir){                     // two-bone IK
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5);
+  const k=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));
+  const t=Math.atan2(dy,dx)+dir*k;
+  return [a[0]+Math.cos(t)*l1,a[1]+Math.sin(t)*l1];
+}
+function reach(a,b,max){                          // keep a target inside leg length
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+  return d<=max?b:[a[0]+dx/d*max,a[1]+dy/d*max];
+}
+function foot(ph,cx,fwd,back,lift){
+  ph=((ph%1)+1)%1;
+  if(ph<.3) return [cx+lerp(fwd,-back,ph/.3),0];
+  const u=(ph-.3)/.7;
+  return [cx+lerp(-back,fwd,(1-Math.cos(u*Math.PI))/2),-lift*Math.sin(u*Math.PI)];
+}
+function poly(P,pts){                             // one winding direction, so overlaps never punch holes
+  const area=pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1];},0);
+  if(area<0) pts=[...pts].reverse();
+  pts.forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath();
+}
+
+function buildPose(p){
+  const ext=Math.cos(p*TAU), gather=(1-ext)/2, bob=-7*Math.sin(p*TAU+.6);
+  const S=[56+ext*9,-92+bob+gather*5], H=[-56-ext*9,-90+bob*.5-gather*3];
+  const far=new Path2D(), P=new Path2D();
+  const front=(T,ph)=>{
+    const o=[S[0]+6,S[1]+14];
+    let f=foot(ph,S[0]+4,92,64,40);
+    let w=reach(o,[f[0]-7,f[1]-13],84);
+    f=[w[0]+7,w[1]+13];
+    const e=knee(o,w,42,43,1);
+    limb(T,o,e,15,8.5);limb(T,e,w,8.5,5);limb(T,w,f,5,4.5);
+    poly(T,[[f[0]-6,f[1]-6],[f[0]+7,f[1]-5],[f[0]+15,f[1]+2],[f[0]-5,f[1]+3]]);
+  };
+  const hind=(T,ph)=>{
+    const o=[H[0]+4,H[1]+8];
+    let f=foot(ph,H[0]+2,86,84,30);
+    let h=reach(o,[f[0]-17,f[1]-29],92);
+    f=[h[0]+17,h[1]+29];
+    const k=knee(o,h,48,46,-1);
+    limb(T,o,k,24,12);limb(T,k,h,12,6);limb(T,h,f,6,4.5);
+    poly(T,[[f[0]-6,f[1]-6],[f[0]+7,f[1]-5],[f[0]+16,f[1]+2],[f[0]-5,f[1]+3]]);
+  };
+  front(far,p+.88);hind(far,p+.26);
+  front(P,p);hind(P,p+.36);
+
+  const arch=gather*13, mid=(S[0]+H[0])/2, my=(S[1]+H[1])/2;
+  const N=[S[0]+44,S[1]-24+ext*5];                // skull base
+  poly(P,[
+    [N[0]+2,N[1]-14],[N[0]-14,N[1]-16],[N[0]-20,N[1]-7],[S[0]+8,S[1]-29],[S[0]-6,S[1]-22],[S[0]-16,S[1]-25],
+    [mid+6,my-17-arch],[mid-22,my-17-arch],[H[0]+6,H[1]-21],[H[0]-14,H[1]-14],
+    [H[0]-23,H[1]+4],[H[0]-6,H[1]+24],[H[0]+26,H[1]+16],
+    [mid-8,my+13-arch*.5],[mid+18,my+24-arch*.3],[S[0]-14,S[1]+33],[S[0]-2,S[1]+29],
+    [S[0]+8,S[1]+36],[S[0]+16,S[1]+24],[S[0]+27,S[1]+25],[S[0]+29,S[1]+10],[S[0]+42,S[1]+8],[N[0]+4,N[1]+13]
+  ]);
+  const wag=Math.sin(p*TAU+1)*9, T=[H[0]-14,H[1]-8];
+  poly(P,[[T[0],T[1]-6],[T[0]-26,T[1]-13+wag*.3],[T[0]-58,T[1]-12+wag],[T[0]-88,T[1]-1+wag*1.5],
+    [T[0]-66,T[1]+3+wag*1.1],[T[0]-70,T[1]+10+wag],[T[0]-44,T[1]+8+wag*.7],[T[0]-42,T[1]+15+wag*.6],[T[0]-4,T[1]+8]]);
+  const tilt=.13-ext*.07,cs=Math.cos(tilt),sn=Math.sin(tilt);
+  const at=([x,y])=>[N[0]+x*cs-y*sn,N[1]+x*sn+y*cs];
+  poly(P,[[-16,8],[-18,-10],[-10,-18],[-27,-36],[-1,-25],[-10,-43],[10,-23],[19,-17],[27,-10],[50,-4],[54,1],[51,6],
+    [27,7],[44,12],[41,17],[18,17],[10,24],[4,19],[-2,28],[-8,20],[-16,24]].map(at));
+  const eye=new Path2D();poly(eye,[[13,-12],[25,-7],[15,-6]].map(at));
+  // chrome vertebrae: the wolf's own Sandevistan
+  const spine=new Path2D();
+  for(let i=0;i<6;i++){
+    const u=i/5, x=lerp(S[0]-14,H[0]+8,u), y=lerp(S[1]-20,H[1]-17,u)-Math.sin(u*Math.PI)*arch*.8+3;
+    poly(spine,[[x-6,y-3],[x+6,y-3],[x+3,y+7],[x-7,y+7]]);
+  }
+  return {far,P,eye,spine};
+}
+const poses=Array.from({length:POSES},(_,i)=>buildPose(i/POSES));
+const pose=i=>poses[((Math.floor(i)%POSES)+POSES)%POSES];
+
+function wolf(ctx,x,y,s,frame,{color=C.k,line,eye,spine,flip}={}){
+  const q=pose(frame);
+  ctx.save();ctx.translate(x,y);ctx.scale(flip?-s:s,s);ctx.lineJoin='miter';ctx.miterLimit=3;
+  if(line){ctx.strokeStyle=line;ctx.lineWidth=7;ctx.stroke(q.far);ctx.stroke(q.P);}
+  ctx.fillStyle=color;ctx.fill(q.far);ctx.fill(q.P);
+  if(spine){ctx.fillStyle=spine;ctx.fill(q.spine);}
+  if(eye){ctx.fillStyle=eye;ctx.fill(q.eye);}
+  ctx.restore();
+}
+function chase(ctx,x,y,s,frame,{ghosts,n,gap,step=1,...lead}){
+  for(let i=n;i>0;i--) wolf(ctx,x-i*gap*s,y,s,frame-i*step,{color:ghosts[(i-1)%ghosts.length]});
+  wolf(ctx,x,y,s,frame,lead);
+}
+function fit(cv){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
+  return [ctx,r.width,r.height];
+}
+
+/* ================= HERO + CONTACT RUNNERS ================= */
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),run=$('#run'),run2=$('#run2'),slowBtn=$('#slow');
+let slow=false,frame=0,ghostN=5;
+const seen=new Set();
+
+function drawHero(){
+  const [ctx,w,h]=fit(run), tall=w<h*1.05;
+  const s=tall?w/400:Math.min(h/232,w/520), x=tall?w*.57:w*.64;
+  chase(ctx,x,h-3*s,s,frame,slow
+    ?{ghosts:[C.c,C.g,C.y,C.m,C.r],n:Math.round(ghostN),gap:27,color:C.w,line:C.k,eye:C.r,spine:C.r}
+    :{ghosts:[C.r,C.m,C.w,C.c,C.g],n:Math.round(ghostN),gap:30,color:C.k,line:C.y,eye:C.c,spine:C.y});
+}
+function drawContact(){
+  const [ctx,w,h]=fit(run2), s=h/165;
+  chase(ctx,Math.min(w*.74,w-172*s),h-3*s,s,frame,{ghosts:[C.r,C.m,C.c],n:w<720?4:9,gap:34,color:C.k,line:C.y,eye:C.c,spine:C.y});
+}
+const draw=()=>{if(seen.has(run))drawHero();if(seen.has(run2))drawContact();};
+
+new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));draw();})
+  .observe(run);
+new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));draw();})
+  .observe(run2);
+addEventListener('resize',draw);
+
+let last=0;
+function tick(t){
+  requestAnimationFrame(tick);
+  if(t-last<62||!seen.size||opening) return;      // ~15 drawings a second, like hand-drawn animation
+  last=t;
+  frame+=slow?.25:1;
+  ghostN+=((slow?13:5)-ghostN)*.3;
+  draw();
+}
+let opening=false;
+if(!still) requestAnimationFrame(tick);
+
+function setSlow(on){
+  if(slow===on) return;
+  slow=on;stage.classList.toggle('slow',on);
+  if(still){ghostN=on?13:5;}
+  draw();
+}
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)setSlow(true);});
+slowBtn.addEventListener('pointerdown',()=>setSlow(true));
+slowBtn.addEventListener('contextmenu',e=>e.preventDefault());
+slowBtn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setSlow(true);}});
+slowBtn.addEventListener('keyup',()=>setSlow(false));
+slowBtn.addEventListener('blur',()=>setSlow(false));
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>setSlow(false)));
+
+/* ================= THE OPENING =================
+   Six title cards, cut on a steady beat. 560ms a card keeps it well below three flashes a second. */
+const op=$('#op'),opCv=op.querySelector('canvas'),opTx=op.querySelector('p'),BEAT=560;
+const cards=[
+  {bg:C.y,draw(c,w,h,f){const s=Math.max(w/210,h/150);chase(c,w*.3,h*1.02,s,f,{ghosts:[C.r,C.c,C.w],n:3,gap:26,line:C.y,eye:C.c,spine:C.y});}},
+  {bg:C.k,text:'MILES',fg:C.c,css:'left:-1vw;top:50%;font-size:24vw;transform:translateY(-50%) rotate(-7deg)'},
+  {bg:C.r,text:'WOLF',fg:C.w,css:'right:2vw;top:3vh;font-size:17vw',
+    draw(c,w,h,f){const s=Math.max(w/125,h/95);wolf(c,w*.46-100*s,h*.62+116*s,s,f,{eye:C.y});}},
+  {bg:C.c,text:'ALLEN',fg:C.y,css:'left:50%;top:50%;font-size:min(22vw,60vh);transform:translate(-50%,-50%)',
+    draw(c,w,h,f){const s=Math.max(.42,w/1500),dx=250*s,dy=h/5;for(let r=0;r<5;r++)for(let i=-1;i<w/dx+1;i++)wolf(c,i*dx+(r%2)*dx/2,(r+1)*dy-6,s,f+i+r*2);}},
+  {bg:C.m,text:'SEND HELP',fg:C.k,css:'left:50%;top:50%;font-size:13.2vw;transform:translate(-50%,-50%) rotate(-7deg)'},
+  {bg:C.g,draw(c,w,h,f){const R=Math.min(w,h)*.4;c.fillStyle=C.w;c.beginPath();c.arc(w/2,h*.48,R,0,TAU);c.fill();
+    c.fillStyle=C.k;c.fillRect(0,h*.78,w,h);chase(c,w*.52,h*.78,R/170,f,{ghosts:[C.r,C.m,C.c],n:7,gap:36,eye:C.r});}}
+];
+let opRun=0;
+function playOpening(){
+  if(opening) return;
+  opening=true;op.classList.add('play');document.documentElement.classList.add('op-lock');
+  scrollTo({top:0,behavior:'instant'});
+  opTx.textContent='';op.style.background=C.y;fit(opCv);
+  // hold on flat yellow until the display face arrives, so no card flashes a fallback font
+  const run=++opRun;
+  Promise.race([document.fonts.load('40px "Dela Gothic One"','MILES'),new Promise(r=>setTimeout(r,900))])
+    .catch(()=>{}).then(()=>{if(opening&&run===opRun) rollOpening(run);});
+}
+function rollOpening(run){
+  const t0=performance.now();let shown=-1,lastDraw=0;
+  const loop=t=>{
+    if(!opening||run!==opRun) return;
+    const i=Math.max(0,Math.floor((t-t0)/BEAT));
+    if(i>=cards.length) return endOpening();
+    const card=cards[i];
+    if(i!==shown){shown=i;op.style.background=card.bg;opTx.textContent=card.text||'';opTx.style.cssText=(card.css||'')+';color:'+(card.fg||C.k);lastDraw=0;}
+    if(t-lastDraw>=62){lastDraw=t;const [c,w,h]=fit(opCv);if(card.draw)card.draw(c,w,h,Math.floor((t-t0)/62));}
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+function endOpening(){opening=false;op.classList.remove('play');document.documentElement.classList.remove('op-lock');draw();}
+op.addEventListener('click',endOpening);
+addEventListener('wheel',()=>opening&&endOpening(),{passive:true});
+$('#replay').addEventListener('click',playOpening);
+if(still) $('#replay').hidden=true;
+
+let played=false;
+try{played=!!sessionStorage.getItem('op');sessionStorage.setItem('op','1');}catch(e){}
+if(!still&&!framed&&!played&&!location.hash){
+  playOpening();
+}
+
+/* ================= KEYS ================= */
+const jump=['about','skills','projects','highlights','blog','contact'];
+addEventListener('keydown',e=>{
+  if(opening){if(e.key!=='Tab')e.preventDefault();endOpening();return;}
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  const id=jump[+e.key-1];
+  if(id) document.getElementById(id).scrollIntoView();
+});
+
+/* ================= SCROLL ================= */
+const links=[...document.querySelectorAll('.nav li a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  const a=links.find(l=>l.hash==='#'+e.target.id);if(a)a.classList.toggle('on',e.isIntersecting);
+}),{rootMargin:'-50% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
+
+if(!still){                                        // scroll speed drives the afterimages on headings
+  const near=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target)));
+  document.querySelectorAll('h2.trail,.mega').forEach(h=>io.observe(h));
+  let y0=scrollY,v=0,going=false;
+  const step=()=>{
+    const d=scrollY-y0;y0=scrollY;
+    v+=(Math.max(-1.6,Math.min(1.6,d/38))-v)*.22;
+    if(Math.abs(v)<.02&&!d){v=0;going=false;}
+    near.forEach(h=>h.style.setProperty('--v',v.toFixed(2)));
+    if(going) requestAnimationFrame(step);
+  };
+  addEventListener('scroll',()=>{if(!going){going=true;requestAnimationFrame(step);}},{passive:true});
+}
+})();
+</script>
+</body>
+</html>
