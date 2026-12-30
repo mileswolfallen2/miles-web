@@ -432,101 +432,148 @@ footer li a:hover{color:var(--y)}
 <script>
 (() => {
 'use strict';
-const C={y:'#FCEE0A',k:'#0A0A0C',c:'#00E5FF',r:'#FF1F3D',m:'#FF2BD6',g:'#1BFF8A',w:'#FFF'};
+const C={y:'#FCEE0A',k:'#0A0A0C',c:'#00E5FF',r:'#FF1F3D',m:'#FF2BD6',g:'#1BFF8A',w:'#FFF',d:'#34343F',p:'#B4B8C6'};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const framed=window.self!==window.top;           // hub.html previews this page in an iframe
 
 /* ================= THE WOLF =================
-   A small gallop rig. Units: ground is y=0, up is negative, facing right.
-   12 poses are baked to Path2D once and played back "on twos". */
-const POSES=12, TAU=Math.PI*2;
-const lerp=(a,b,t)=>a+(b-a)*t;
+   A gallop rig. Units: ground is y=0, up is negative, facing right.
+   Joints are keyframed, every outline is a closed bezier, and one full stride
+   is baked to Path2D up front so playback is only fills. */
+const POSES=72, STRIDE=12, TAU=Math.PI*2;          // a stride lasts 12 "frames" of 62ms
+const lerp=(a,b,t)=>a+(b-a)*t, rad=Math.PI/180;
 
-function limb(P,a,b,wa,wb){                       // tapered limb with hard ends
-  const n=Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2, c=Math.cos(n), s=Math.sin(n);
-  poly(P,[[a[0]+c*wa,a[1]+s*wa],[b[0]+c*wb,b[1]+s*wb],[b[0]-c*wb,b[1]-s*wb],[a[0]-c*wa,a[1]-s*wa]]);
-  P.moveTo(b[0]+wb,b[1]);P.arc(b[0],b[1],wb,0,TAU);
+// closed smooth outline; a third value of 1 marks a sharp point (ear, tuft, claw)
+function blob(P,pts){
+  const n=pts.length, area=pts.reduce((s,p,i)=>{const q=pts[(i+1)%n];return s+p[0]*q[1]-q[0]*p[1];},0);
+  if(area<0) pts=[...pts].reverse();               // one winding direction, so overlaps never punch holes
+  const dir=pts.map((p,i)=>{
+    if(p[2]) return null;
+    const a=pts[(i+n-1)%n],b=pts[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+    return [(b[0]-a[0])/l,(b[1]-a[1])/l];
+  });
+  P.moveTo(pts[0][0],pts[0][1]);
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n,a=pts[i],b=pts[j],k=Math.hypot(b[0]-a[0],b[1]-a[1])*.36,u=dir[i],v=dir[j];
+    P.bezierCurveTo(u?a[0]+u[0]*k:lerp(a[0],b[0],.3),u?a[1]+u[1]*k:lerp(a[1],b[1],.3),
+                    v?b[0]-v[0]*k:lerp(b[0],a[0],.3),v?b[1]-v[1]*k:lerp(b[1],a[1],.3),b[0],b[1]);
+  }
+  P.closePath();
 }
-function knee(a,b,l1,l2,dir){                     // two-bone IK
-  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5);
-  const k=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));
-  const t=Math.atan2(dy,dx)+dir*k;
-  return [a[0]+Math.cos(t)*l1,a[1]+Math.sin(t)*l1];
-}
-function reach(a,b,max){                          // keep a target inside leg length
-  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
-  return d<=max?b:[a[0]+dx/d*max,a[1]+dy/d*max];
-}
-function foot(ph,cx,fwd,back,lift){
+// looping keyframes [time,value], monotone cubic so feet never overshoot the ground
+function key(ph,ks){
   ph=((ph%1)+1)%1;
-  if(ph<.3) return [cx+lerp(fwd,-back,ph/.3),0];
-  const u=(ph-.3)/.7;
-  return [cx+lerp(-back,fwd,(1-Math.cos(u*Math.PI))/2),-lift*Math.sin(u*Math.PI)];
+  const n=ks.length, K=i=>{const m=((i%n)+n)%n;return [ks[m][0]+(i-m)/n,ks[m][1]];};
+  let i=n-1;while(i>=0&&ks[i][0]>ph)i--;
+  const d=j=>{const a=K(j),b=K(j+1);return (b[1]-a[1])/(b[0]-a[0]);};
+  const m=j=>{const a=d(j-1),b=d(j);return a*b<=0?0:2*a*b/(a+b);};
+  const a=K(i),b=K(i+1),h=b[0]-a[0],t=(ph-a[0])/h,t2=t*t,t3=t2*t;
+  return (2*t3-3*t2+1)*a[1]+(t3-2*t2+t)*h*m(i)+(3*t2-2*t3)*b[1]+(t3-t2)*h*m(i+1);
 }
-function poly(P,pts){                             // one winding direction, so overlaps never punch holes
-  const area=pts.reduce((s,p,i)=>{const q=pts[(i+1)%pts.length];return s+p[0]*q[1]-q[0]*p[1];},0);
-  if(area<0) pts=[...pts].reverse();
-  pts.forEach((p,i)=>i?P.lineTo(p[0],p[1]):P.moveTo(p[0],p[1]));P.closePath();
+function bend(a,b,l1,l2,dir,min){                  // two-bone IK, eased at full stretch and full fold; returns [joint,end]
+  const dx=b[0]-a[0],dy=b[1]-a[1],D=Math.hypot(dx,dy),L=l1+l2,s=L*.86;
+  const e=(D+min+Math.hypot(D-min,9))/2, d=e<=s?e:s+(L*.985-s)*(1-Math.exp(-(e-s)/(L*.985-s)));
+  const t=Math.atan2(dy,dx),k=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));
+  return [[a[0]+Math.cos(t+dir*k)*l1,a[1]+Math.sin(t+dir*k)*l1],[a[0]+dx/D*d,a[1]+dy/D*d]];
 }
+// fleshed limb: along each bone, [position 0..1, front width, back width]
+function limb(P,js,flesh){
+  const F=[],B=[];
+  js.slice(1).forEach((b,i)=>{
+    const a=js[i],t=Math.atan2(b[1]-a[1],b[0]-a[0]),c=js[i+2];
+    flesh[i].forEach(([u,f,r])=>{
+      let n=t-Math.PI/2;
+      if(u===1&&c){let e=Math.atan2(c[1]-b[1],c[0]-b[0])-t;e=Math.atan2(Math.sin(e),Math.cos(e));n+=e/2;}
+      const x=lerp(a[0],b[0],u),y=lerp(a[1],b[1],u),cx=Math.cos(n),cy=Math.sin(n);
+      F.push([x+cx*f,y+cy*f]);B.push([x-cx*r,y-cy*r]);
+    });
+  });
+  blob(P,[...F,...B.reverse()]);
+}
+const place=(o,a,s=1)=>{const c=Math.cos(a)*s,n=Math.sin(a)*s;return ([x,y,k])=>[o[0]+x*c-y*n,o[1]+x*n+y*c,k];};
+const PAW=[[-4.6,-5],[1,-6.6],[8,-5.4],[14.5,-2.6],[17,1.2],[14,3.2],[5,2.6],[-2,3],[-5,0]];
+const toe=a=>Math.max(0,Math.sin(a))*15;          // lift the ankle as the toes point down
+
+const FRONT={x:[[0,74],[.12,18],[.25,-46],[.37,-62],[.55,-16],[.74,48],[.89,84]],
+  y:[[0,0],[.12,0],[.25,0],[.37,-24],[.55,-38],[.74,-34],[.89,-15]],
+  a:[[0,-22],[.12,4],[.25,40],[.38,70],[.55,56],[.74,12],[.89,-14]]};
+const HIND={x:[[0,64],[.13,8],[.27,-70],[.39,-92],[.57,-40],[.77,40],[.9,74]],
+  y:[[0,0],[.13,0],[.27,0],[.39,-22],[.57,-34],[.77,-27],[.9,-11]],
+  a:[[0,-36],[.13,-6],[.27,46],[.39,72],[.57,54],[.77,0],[.9,-28]]};
 
 function buildPose(p){
-  const ext=Math.cos(p*TAU), gather=(1-ext)/2, bob=-7*Math.sin(p*TAU+.6);
-  const S=[56+ext*9,-92+bob+gather*5], H=[-56-ext*9,-90+bob*.5-gather*3];
-  const far=new Path2D(), P=new Path2D();
-  const front=(T,ph)=>{
-    const o=[S[0]+6,S[1]+14];
-    let f=foot(ph,S[0]+4,92,64,40);
-    let w=reach(o,[f[0]-7,f[1]-13],84);
-    f=[w[0]+7,w[1]+13];
-    const e=knee(o,w,42,43,1);
-    limb(T,o,e,15,8.5);limb(T,e,w,8.5,5);limb(T,w,f,5,4.5);
-    poly(T,[[f[0]-6,f[1]-6],[f[0]+7,f[1]-5],[f[0]+15,f[1]+2],[f[0]-5,f[1]+3]]);
-  };
-  const hind=(T,ph)=>{
-    const o=[H[0]+4,H[1]+8];
-    let f=foot(ph,H[0]+2,86,84,30);
-    let h=reach(o,[f[0]-17,f[1]-29],92);
-    f=[h[0]+17,h[1]+29];
-    const k=knee(o,h,48,46,-1);
-    limb(T,o,k,24,12);limb(T,k,h,12,6);limb(T,h,f,6,4.5);
-    poly(T,[[f[0]-6,f[1]-6],[f[0]+7,f[1]-5],[f[0]+16,f[1]+2],[f[0]-5,f[1]+3]]);
-  };
-  front(far,p+.88);hind(far,p+.26);
-  front(P,p);hind(P,p+.36);
+  const w=o=>Math.cos((p-o)*TAU);
+  const ext=w(-.02), gather=(1-ext)/2, arch=gather*15-2;
+  const S=[54+ext*9,-97-5*w(-.12)], H=[-54-ext*10,-97-4*w(.36)];
+  const far=new Path2D(), P=new Path2D(), tone=new Path2D(), eye=new Path2D(), spine=new Path2D();
 
-  const arch=gather*13, mid=(S[0]+H[0])/2, my=(S[1]+H[1])/2;
-  const N=[S[0]+44,S[1]-24+ext*5];                // skull base
-  poly(P,[
-    [N[0]+2,N[1]-14],[N[0]-14,N[1]-16],[N[0]-20,N[1]-7],[S[0]+8,S[1]-29],[S[0]-6,S[1]-22],[S[0]-16,S[1]-25],
-    [mid+6,my-17-arch],[mid-22,my-17-arch],[H[0]+6,H[1]-21],[H[0]-14,H[1]-14],
-    [H[0]-23,H[1]+4],[H[0]-6,H[1]+24],[H[0]+26,H[1]+16],
-    [mid-8,my+13-arch*.5],[mid+18,my+24-arch*.3],[S[0]-14,S[1]+33],[S[0]-2,S[1]+29],
-    [S[0]+8,S[1]+36],[S[0]+16,S[1]+24],[S[0]+27,S[1]+25],[S[0]+29,S[1]+10],[S[0]+42,S[1]+8],[N[0]+4,N[1]+13]
+  const front=(T,ph)=>{
+    const x=key(ph,FRONT.x), a=key(ph,FRONT.a)*rad, o=[S[0]+2+x*.17,S[1]+13];
+    const roll=Math.max(-.15,a*.8), f=[S[0]+x,key(ph,FRONT.y)-3-toe(roll)], off=[Math.sin(a)*17,-Math.cos(a)*17];
+    const [e,c]=bend(o,[f[0]+off[0],f[1]+off[1]],40,47,1,52), sink=Math.max(0,c[1]-off[1]+3+toe(roll));
+    c[1]-=sink;const q=[c[0]-off[0],c[1]-off[1]];
+    limb(T,[o,e,c,q],[[[0,17,19],[.5,14,16],[1,9.5,11]],[[.3,8.5,8.5],[.7,6,5.6],[1,5.8,6]],[[.5,4.5,4.5],[1,4.4,4.4]]]);
+    blob(T,PAW.map(place(q,roll)));
+    return [o,e];
+  };
+  const hind=(T,ph,drop=0)=>{
+    const x=key(ph,HIND.x), a=key(ph,HIND.a)*rad, o=[H[0]+4+x*.05,H[1]+4+drop];
+    const roll=Math.max(-.12,a*.8), f=[H[0]+x,key(ph,HIND.y)-3-toe(roll)], off=[Math.sin(a)*30,-Math.cos(a)*30];
+    const [k,h]=bend(o,[f[0]+off[0],f[1]+off[1]],45,47,-1,52), sink=Math.max(0,h[1]-off[1]+3+toe(roll));
+    h[1]-=sink;const q=[h[0]-off[0],h[1]-off[1]];
+    limb(T,[o,k,h,q],[[[0,17,20],[.45,17,19],[1,9.5,11]],[[.3,9,11],[.68,6,6.4],[1,5,7.6]],[[.4,4.6,4.6],[1,4.4,4.4]]]);
+    blob(T,PAW.map(place(q,roll)));
+    return [o,k];
+  };
+  front(far,p+.1);hind(far,p+.4,7);
+  front(P,p);hind(P,p+.3);
+
+  // topline, withers (0) to croup (1); body and implant both follow it
+  const top=u=>[lerp(S[0]-4,H[0]-4,u),lerp(S[1]-27,H[1]-21,u)+Math.sin(u*Math.PI)*(5-arch)];
+  const N=[S[0]+47+ext*3,S[1]-25+ext*7];           // base of the skull
+  const mx=u=>lerp(S[0],H[0],u), my=u=>lerp(S[1],H[1],u);
+  blob(P,[
+    [N[0]+4,N[1]-15],[N[0]-9,N[1]-15],[lerp(N[0],S[0],.42),N[1]-13],[S[0]+13,S[1]-31],[S[0]+3,S[1]-31,1],
+    top(.05),top(.28),top(.52),top(.76),top(1),[H[0]-16,H[1]-14],[H[0]-19,H[1]-1],[H[0]-7,H[1]+14],[H[0]+10,H[1]+19],
+    [mx(.8),my(.8)+16-arch*.5],[mx(.6),my(.6)+15-arch*.6],[mx(.36),my(.36)+26-arch*.3],[mx(.12),my(.12)+36],
+    [S[0]+4,S[1]+36],[S[0]+13,S[1]+41,1],[S[0]+24,S[1]+27],[S[0]+30,S[1]+29,1],[S[0]+39,S[1]+10],
+    [N[0]-1,N[1]+19],[N[0]+8,N[1]+12]
   ]);
-  const wag=Math.sin(p*TAU+1)*9, T=[H[0]-14,H[1]-8];
-  poly(P,[[T[0],T[1]-6],[T[0]-26,T[1]-13+wag*.3],[T[0]-58,T[1]-12+wag],[T[0]-88,T[1]-1+wag*1.5],
-    [T[0]-66,T[1]+3+wag*1.1],[T[0]-70,T[1]+10+wag],[T[0]-44,T[1]+8+wag*.7],[T[0]-42,T[1]+15+wag*.6],[T[0]-4,T[1]+8]]);
-  const tilt=.13-ext*.07,cs=Math.cos(tilt),sn=Math.sin(tilt);
-  const at=([x,y])=>[N[0]+x*cs-y*sn,N[1]+x*sn+y*cs];
-  poly(P,[[-16,8],[-18,-10],[-10,-18],[-27,-36],[-1,-25],[-10,-43],[10,-23],[19,-17],[27,-10],[50,-4],[54,1],[51,6],
-    [27,7],[44,12],[41,17],[18,17],[10,24],[4,19],[-2,28],[-8,20],[-16,24]].map(at));
-  const eye=new Path2D();poly(eye,[[13,-12],[25,-7],[15,-6]].map(at));
-  // chrome vertebrae: the wolf's own Sandevistan
-  const spine=new Path2D();
-  for(let i=0;i<6;i++){
-    const u=i/5, x=lerp(S[0]-14,H[0]+8,u), y=lerp(S[1]-20,H[1]-17,u)-Math.sin(u*Math.PI)*arch*.8+3;
-    poly(spine,[[x-6,y-3],[x+6,y-3],[x+3,y+7],[x-7,y+7]]);
+
+  // tail: a wave travelling down a brush
+  const tb=[H[0]-16,H[1]-9], C=[tb];
+  for(let i=1;i<=6;i++){const a=.05+.12*i*.4+.34*Math.sin(p*TAU-i*.62+.6);C.push([C[i-1][0]-14.5*Math.cos(a),C[i-1][1]+14.5*Math.sin(a)]);}
+  const W=[6,7.5,10,11.5,10.5,7], up=[],dn=[];
+  C.slice(0,6).forEach((c,i)=>{const d=C[i+1],t=Math.atan2(d[1]-c[1],d[0]-c[0]),nx=Math.sin(t),ny=-Math.cos(t);
+    up.push([c[0]-nx*W[i]*.8,c[1]-ny*W[i]*.8]);dn.push([c[0]+nx*W[i],c[1]+ny*W[i]]);});
+  const flipT=up[2][1]>dn[2][1];const U=flipT?dn:up,D=flipT?up:dn;
+  blob(P,[...U,[C[6][0]-5,C[6][1],1],...D.reverse()]);
+
+  // head
+  const at=place(N,.1-ext*.05);
+  blob(P,[[-13,-4],[-9,-15],[-17,-25],[-28,-37,1],[-11,-32],[3,-20],[13,-17],[22,-10.5],[35,-6.5],[47,-5],[52.5,-2],[51.5,2.5],[47,4.5],
+    [35,6],[25,8.5,1],[35,9],[43,9.5],[42,13],[33,14.5],[22,15],[13,18],[3,28,1],[-2,22],[-14,29,1],[-15,12]].map(at));
+  blob(far,[[-2,-14],[-9,-27],[-17,-40,1],[-1,-32],[10,-16]].map(at));
+  blob(eye,[[13,-8.5,1],[18,-10.5],[24.5,-6.5,1],[18,-6]].map(at));
+  // inner ear and cheek: one flat second tone
+  blob(tone,[[-7,-18],[-13,-25],[-23,-34,1],[-10,-29],[-2,-20]].map(at));
+
+  for(let i=0;i<7;i++){                            // chrome vertebrae: the wolf's own Sandevistan
+    const u=.07+i*.128,a=top(u-.02),b=top(u+.02),g=1-Math.abs(i-2.4)*.09;
+    blob(spine,[[-3,5,1],[4.6,5,1],[2.4,12.5,1],[-5.2,12.5,1]].map(place(top(u),Math.atan2(a[1]-b[1],a[0]-b[0]),g)));
   }
-  return {far,P,eye,spine};
+  return {far,P,tone,eye,spine};
 }
 const poses=Array.from({length:POSES},(_,i)=>buildPose(i/POSES));
-const pose=i=>poses[((Math.floor(i)%POSES)+POSES)%POSES];
+const pose=f=>poses[((Math.round(f/STRIDE*POSES)%POSES)+POSES)%POSES];
 
-function wolf(ctx,x,y,s,frame,{color=C.k,line,eye,spine,flip}={}){
+function wolf(ctx,x,y,s,frame,{color=C.k,shade,line,eye,spine}={}){
   const q=pose(frame);
-  ctx.save();ctx.translate(x,y);ctx.scale(flip?-s:s,s);ctx.lineJoin='miter';ctx.miterLimit=3;
-  if(line){ctx.strokeStyle=line;ctx.lineWidth=7;ctx.stroke(q.far);ctx.stroke(q.P);}
-  ctx.fillStyle=color;ctx.fill(q.far);ctx.fill(q.P);
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineJoin='round';
+  if(line){ctx.strokeStyle=line;ctx.lineWidth=6.5;ctx.stroke(q.far);ctx.stroke(q.P);}
+  ctx.fillStyle=shade||color;ctx.fill(q.far);
+  ctx.fillStyle=color;ctx.fill(q.P);
+  if(shade){ctx.fillStyle=shade;ctx.fill(q.tone);}
   if(spine){ctx.fillStyle=spine;ctx.fill(q.spine);}
   if(eye){ctx.fillStyle=eye;ctx.fill(q.eye);}
   ctx.restore();
@@ -552,12 +599,12 @@ function drawHero(){
   const [ctx,w,h]=fit(run), tall=w<h*1.05;
   const s=tall?w/400:Math.min(h/232,w/520), x=tall?w*.57:w*.64;
   chase(ctx,x,h-3*s,s,frame,slow
-    ?{ghosts:[C.c,C.g,C.y,C.m,C.r],n:Math.round(ghostN),gap:27,color:C.w,line:C.k,eye:C.r,spine:C.r}
-    :{ghosts:[C.r,C.m,C.w,C.c,C.g],n:Math.round(ghostN),gap:30,color:C.k,line:C.y,eye:C.c,spine:C.y});
+    ?{ghosts:[C.c,C.g,C.y,C.m,C.r],n:Math.round(ghostN),gap:27,color:C.w,shade:C.p,line:C.k,eye:C.r,spine:C.r}
+    :{ghosts:[C.r,C.m,C.w,C.c,C.g],n:Math.round(ghostN),gap:30,color:C.k,shade:C.d,line:C.y,eye:C.c,spine:C.y});
 }
 function drawContact(){
-  const [ctx,w,h]=fit(run2), s=h/165;
-  chase(ctx,Math.min(w*.74,w-172*s),h-3*s,s,frame,{ghosts:[C.r,C.m,C.c],n:w<720?4:9,gap:34,color:C.k,line:C.y,eye:C.c,spine:C.y});
+  const [ctx,w,h]=fit(run2), s=h/180;
+  chase(ctx,Math.min(w*.74,w-172*s),h-3*s,s,frame,{ghosts:[C.r,C.m,C.c],n:w<720?4:9,gap:34,color:C.k,shade:C.d,line:C.y,eye:C.c,spine:C.y});
 }
 const draw=()=>{if(seen.has(run))drawHero();if(seen.has(run2))drawContact();};
 
@@ -570,10 +617,10 @@ addEventListener('resize',draw);
 let last=0;
 function tick(t){
   requestAnimationFrame(tick);
-  if(t-last<62||!seen.size||opening) return;      // ~15 drawings a second, like hand-drawn animation
-  last=t;
-  frame+=slow?.25:1;
-  ghostN+=((slow?13:5)-ghostN)*.3;
+  const dt=Math.min(t-last,100);last=t;
+  if(!seen.size||opening) return;
+  frame+=dt/62*(slow?.25:1);                       // full frame rate, so slow motion stays fluid
+  ghostN+=((slow?13:5)-ghostN)*(1-Math.exp(-dt/170));
   draw();
 }
 let opening=false;
@@ -597,15 +644,15 @@ slowBtn.addEventListener('blur',()=>setSlow(false));
    Six title cards, cut on a steady beat. 560ms a card keeps it well below three flashes a second. */
 const op=$('#op'),opCv=op.querySelector('canvas'),opTx=op.querySelector('p'),BEAT=560;
 const cards=[
-  {bg:C.y,draw(c,w,h,f){const s=Math.max(w/210,h/150);chase(c,w*.3,h*1.02,s,f,{ghosts:[C.r,C.c,C.w],n:3,gap:26,line:C.y,eye:C.c,spine:C.y});}},
+  {bg:C.y,draw(c,w,h,f){const s=Math.max(w/210,h/150);chase(c,w*.3,h*1.02,s,f,{ghosts:[C.r,C.c,C.w],n:3,gap:26,shade:C.d,line:C.y,eye:C.c,spine:C.y});}},
   {bg:C.k,text:'MILES',fg:C.c,css:'left:-1vw;top:50%;font-size:24vw;transform:translateY(-50%) rotate(-7deg)'},
   {bg:C.r,text:'WOLF',fg:C.w,css:'right:2vw;top:3vh;font-size:17vw',
-    draw(c,w,h,f){const s=Math.max(w/125,h/95);wolf(c,w*.46-100*s,h*.62+116*s,s,f,{eye:C.y});}},
+    draw(c,w,h,f){const s=Math.max(w/150,h/112);wolf(c,w*.4-100*s,h*.66+116*s,s,f,{shade:C.d,eye:C.y});}},
   {bg:C.c,text:'ALLEN',fg:C.y,css:'left:50%;top:50%;font-size:min(22vw,60vh);transform:translate(-50%,-50%)',
     draw(c,w,h,f){const s=Math.max(.42,w/1500),dx=250*s,dy=h/5;for(let r=0;r<5;r++)for(let i=-1;i<w/dx+1;i++)wolf(c,i*dx+(r%2)*dx/2,(r+1)*dy-6,s,f+i+r*2);}},
   {bg:C.m,text:'SEND HELP',fg:C.k,css:'left:50%;top:50%;font-size:13.2vw;transform:translate(-50%,-50%) rotate(-7deg)'},
   {bg:C.g,draw(c,w,h,f){const R=Math.min(w,h)*.4;c.fillStyle=C.w;c.beginPath();c.arc(w/2,h*.48,R,0,TAU);c.fill();
-    c.fillStyle=C.k;c.fillRect(0,h*.78,w,h);chase(c,w*.52,h*.78,R/170,f,{ghosts:[C.r,C.m,C.c],n:7,gap:36,eye:C.r});}}
+    c.fillStyle=C.k;c.fillRect(0,h*.78,w,h);chase(c,w*.52,h*.78,R/170,f,{ghosts:[C.r,C.m,C.c],n:7,gap:36,shade:C.d,eye:C.r});}}
 ];
 let opRun=0;
 function playOpening(){
@@ -619,14 +666,14 @@ function playOpening(){
     .catch(()=>{}).then(()=>{if(opening&&run===opRun) rollOpening(run);});
 }
 function rollOpening(run){
-  const t0=performance.now();let shown=-1,lastDraw=0;
+  const t0=performance.now();let shown=-1;
   const loop=t=>{
     if(!opening||run!==opRun) return;
     const i=Math.max(0,Math.floor((t-t0)/BEAT));
     if(i>=cards.length) return endOpening();
     const card=cards[i];
-    if(i!==shown){shown=i;op.style.background=card.bg;opTx.textContent=card.text||'';opTx.style.cssText=(card.css||'')+';color:'+(card.fg||C.k);lastDraw=0;}
-    if(t-lastDraw>=62){lastDraw=t;const [c,w,h]=fit(opCv);if(card.draw)card.draw(c,w,h,Math.floor((t-t0)/62));}
+    if(i!==shown){shown=i;op.style.background=card.bg;opTx.textContent=card.text||'';opTx.style.cssText=(card.css||'')+';color:'+(card.fg||C.k);}
+    const [c,w,h]=fit(opCv);if(card.draw)card.draw(c,w,h,(t-t0)/62);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
