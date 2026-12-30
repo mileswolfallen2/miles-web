@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Flipside</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,11 +12,15 @@
     <canvas id="game" aria-hidden="true"></canvas>
     <div id="hud">
       <p id="big">Flipside</p>
-      <p id="message" aria-live="polite">Grab gems, dodge spikes.<br>Press Space or tap to start.</p>
+      <p id="message" aria-live="polite">Grab gems, dodge spikes.<br><span class="keys">Press Space or tap</span><span class="touch">Tap</span> to start.</p>
       <p id="best"></p>
     </div>
   </main>
-  <footer><b>Space</b> or tap to flip sides &nbsp; <b>P</b> to pause</footer>
+  <footer>
+    <span class="keys"><b>Space</b> or tap to flip sides &nbsp; <b>P</b> to pause</span>
+    <button type="button" class="touch" id="pause">Pause</button>
+    <a href="../../games.html#lunch">All games</a>
+  </footer>
   <script src="game.js"></script>
 </body>
 </html>

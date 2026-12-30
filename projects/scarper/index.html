@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scarper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="menu" data-theme="dawn">
+  <canvas id="game" tabindex="-1" aria-label="Game view"></canvas>
+
+  <main id="menu">
+    <div id="cliff"></div>
+    <div id="guide">
+      <h1>Scarper</h1>
+      <div id="routes"></div>
+      <h2>Your levels</h2>
+      <div id="own"></div>
+      <div class="row">
+        <button type="button" class="big" id="new-level">Build a level</button>
+        <button type="button" id="use-code">Use a level code</button>
+      </div>
+      <footer>
+        <details>
+          <summary>Controls and moves</summary>
+          <dl class="moves by-touch">
+            <div><dt>Left side</dt><dd>Drag to run.</dd></div>
+            <div><dt>Right side</dt><dd>Drag to look around.</dd></div>
+            <div><dt>Jump</dt><dd>Hold for height. At a wall, kick off it.</dd></div>
+            <div><dt>Slide</dt><dd>Slide on the ground. Slam down in the air.</dd></div>
+            <div><dt>Dash</dt><dd>You get one until you land or touch a crystal.</dd></div>
+            <div><dt>Wall run</dt><dd>Jump alongside a wall and keep running forward.</dd></div>
+            <div><dt>Slide jump</dt><dd>Jump during a slide to keep its speed.</dd></div>
+            <div><dt>Slam jump</dt><dd>Jump just as a slam lands to go twice as high.</dd></div>
+          </dl>
+          <dl class="moves by-keys">
+            <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Run. Look with the mouse or arrow keys.</dd></div>
+            <div><dt><kbd>Space</kbd></dt><dd>Jump. Hold for height. At a wall, kick off it.</dd></div>
+            <div><dt><kbd>Shift</kbd></dt><dd>Slide on the ground. Slam down in the air.</dd></div>
+            <div><dt><kbd>Click</kbd> or <kbd>E</kbd></dt><dd>Dash. You get one until you land or touch a crystal.</dd></div>
+            <div><dt>Wall run</dt><dd>Jump alongside a wall and keep holding forward.</dd></div>
+            <div><dt>Slide jump</dt><dd>Jump during a slide to keep its speed.</dd></div>
+            <div><dt>Slam jump</dt><dd>Jump just as a slam lands to go twice as high.</dd></div>
+            <div><dt><kbd>R</kbd> and <kbd>T</kbd></dt><dd>Back to the checkpoint, or restart the level.</dd></div>
+          </dl>
+          <p>Gamepads work too: A jumps, B slides, X dashes.</p>
+        </details>
+        <p><button type="button" class="link sound">Sound: on</button> <a class="link" href="../../games.html#lunch">All games</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <div id="hud">
+    <p id="clock">0:00.0</p>
+    <p id="count"></p>
+    <p id="tricks" aria-hidden="true"></p>
+    <p id="hint" role="status"></p>
+    <div id="pace"><b>0</b><i></i></div>
+    <button type="button" id="back-edit">Back to editor<span class="by-keys"> (Esc)</span></button>
+  </div>
+
+  <!-- On-screen controls, shown while playing by touch -->
+  <div id="touch" aria-hidden="true">
+    <div id="run-zone"><div id="stick"><i></i></div></div>
+    <div id="look-zone">
+      <div class="press" data-press="dash">Dash</div>
+      <div class="press" data-press="slide">Slide</div>
+      <div class="press" data-press="jump">Jump</div>
+    </div>
+    <button type="button" id="touch-pause" tabindex="-1" aria-label="Pause"></button>
+  </div>
+  <div id="fade"></div>
+
+  <section class="panel" id="pause" aria-label="Paused">
+    <h2>Paused</h2>
+    <button type="button" class="big" id="resume">Resume</button>
+    <button type="button" class="by-touch" id="checkpoint">Back to checkpoint</button>
+    <button type="button" id="restart">Restart level</button>
+    <button type="button" class="to-menu">Choose a level</button>
+    <label>Look speed <input type="range" id="sense" min="0.3" max="3" step="0.1"></label>
+    <label>Volume <input type="range" id="volume" min="0" max="1" step="0.05"></label>
+    <label class="tick"><input type="checkbox" id="invert"> Flip up and down</label>
+    <label class="tick"><input type="checkbox" id="follow"> Camera swings behind you</label>
+  </section>
+
+  <section class="panel" id="finish" aria-label="Level finished">
+    <h2 id="finish-name"></h2>
+    <p id="finish-time"></p>
+    <p id="finish-medal"></p>
+    <table><tbody id="finish-rows"></tbody></table>
+    <button type="button" class="big" id="next">Next level</button>
+    <button type="button" id="again">Run it again</button>
+    <button type="button" class="to-menu">Choose a level</button>
+  </section>
+
+  <div id="editor">
+    <header>
+      <input id="ed-name" aria-label="Level name" maxlength="40">
+      <select id="ed-theme" aria-label="Time of day"></select>
+      <button type="button" id="ed-undo">Undo</button>
+      <button type="button" id="ed-redo">Redo</button>
+      <span id="ed-status" role="status"></span>
+      <button type="button" id="ed-code">Copy level code</button>
+      <button type="button" id="ed-done">Done</button>
+      <button type="button" class="big" id="ed-test">Play it</button>
+    </header>
+    <nav id="ed-tools" aria-label="Tools"></nav>
+    <aside id="ed-props" aria-label="Selected object"></aside>
+    <p id="ed-help"></p>
+  </div>
+
+  <dialog id="ask">
+    <form method="dialog">
+      <p id="ask-text"></p>
+      <textarea id="ask-input" rows="5" aria-labelledby="ask-text" spellcheck="false"></textarea>
+      <div class="row">
+        <button value="yes" class="big" id="ask-yes"></button>
+        <button value="no" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <p id="toast" role="status"></p>
+
+  <script src="render.js"></script>
+  <script src="world.js"></script>
+  <script src="levels.js"></script>
+  <script src="player.js"></script>
+  <script src="audio.js"></script>
+  <script src="view.js"></script>
+  <script src="game.js"></script>
+  <script src="touch.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

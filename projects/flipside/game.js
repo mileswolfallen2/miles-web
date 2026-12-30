@@ -25,6 +25,8 @@ const ctx = canvas.getContext("2d");
 const bigText = document.getElementById("big");
 const message = document.getElementById("message");
 const bestText = document.getElementById("best");
+const pauseButton = document.getElementById("pause");
+const TAP = matchMedia("(hover: none) and (pointer: coarse)").matches ? "Tap" : "Press Space or tap";
 const calmMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let state = "ready";       // ready, playing, paused, over
@@ -85,12 +87,12 @@ function gameOver() {
   overAt = performance.now();
   shake = 1;
   burst(COLORS.ball, 22);
-  setState("over", `${isRecord ? "New best score!" : "You hit a spike."}\nPress Space or tap to play again.`);
+  setState("over", `${isRecord ? "New best score!" : "You hit a spike."}\n${TAP} to play again.`);
 }
 
 function togglePause() {
   if (state === "playing") {
-    setState("paused", "Paused.\nPress Space or tap to continue.");
+    setState("paused", `Paused.\n${TAP} to continue.`);
   } else if (state === "paused") {
     setState("playing");
   }
@@ -275,17 +277,14 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// Let the "back to site" link work normally instead of flipping the ball.
-const onLink = (event) => event.target instanceof Element && event.target.closest("a");
-
 addEventListener("pointerdown", (event) => {
-  if (onLink(event)) return;
+  if (event.target.closest("a, button")) return;
   if (event.isPrimary && event.button === 0) press();
 });
 
 addEventListener("keydown", (event) => {
-  if (onLink(event)) return;
   if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.closest?.("a, button")) return;
   if (event.code === "Space" || event.code === "Enter") {
     event.preventDefault();
     press();
@@ -294,11 +293,13 @@ addEventListener("keydown", (event) => {
   }
 });
 
+pauseButton.addEventListener("click", togglePause);
+
 // Pause by itself when you switch tabs.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && state === "playing") togglePause();
 });
 
 reset();
-setState("ready", "Grab gems, dodge spikes.\nPress Space or tap to start.");
+setState("ready", `Grab gems, dodge spikes.\n${TAP} to start.`);
 requestAnimationFrame(frame);

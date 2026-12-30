@@ -67,6 +67,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://milesallen.site/projects/fullsend/index.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://milesallen.site/projects/scarper/index.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://milesallen.site/projects/cinder/index.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://milesallen.site/projects/dino/index.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://milesallen.site/projects/geode-mod.html</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>

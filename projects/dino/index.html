@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Run, Rex!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" role="img" aria-label="A dinosaur running through a desert"></canvas>
+
+  <header id="hud">
+    <dl id="stats">
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+      <div><dt>Best</dt><dd id="best">0</dd></div>
+      <div><dt>Coins</dt><dd id="coins">0</dd></div>
+    </dl>
+    <div id="switches">
+      <button type="button" id="music">Music on</button>
+      <button type="button" id="effects">Sound on</button>
+      <button type="button" id="pause" hidden>Pause</button>
+    </div>
+    <ul id="powers"></ul>
+  </header>
+
+  <p id="toast" aria-live="polite"></p>
+
+  <section id="panel" aria-labelledby="title">
+    <h1 id="title">Run, Rex!</h1>
+    <p id="summary" aria-live="polite"></p>
+    <div id="picker">
+      <button type="button" id="previous" aria-label="Previous dino">&larr;</button>
+      <p><strong id="dino-name"></strong><span id="dino-note"></span></p>
+      <button type="button" id="next" aria-label="Next dino">&rarr;</button>
+    </div>
+    <button type="button" id="play">Play</button>
+    <a id="all-games" href="../../games.html#lunch">All games</a>
+    <p class="help keys"><kbd>Space</kbd> jump, hold to go higher. <kbd>&darr;</kbd> duck, or drop faster in the air. <kbd>P</kbd> pause. <kbd>M</kbd> music.</p>
+    <p class="help touch">Tap the right side to jump, and hold to go higher. Hold the left side to duck.</p>
+  </section>
+
+  <script src="art.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

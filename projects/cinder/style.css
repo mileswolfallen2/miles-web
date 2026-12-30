@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b0816;
+  color: #dce7ff;
+  font: 16px/1.4 "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* game.js sets the size to a whole number of screen pixels per game pixel */
+#game {
+  display: block;
+  image-rendering: pixelated;
+  outline: none;
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- Playing by touch ---- */
+#turn,
+#touch {
+  display: none;
+}
+
+.touch[data-mode="play"] #touch {
+  display: block;
+}
+
+/* Half the screen each, so a thumb never has to look for its place */
+#pad-zone,
+#buttons {
+  position: fixed;
+  bottom: 0;
+  height: min(78%, 330px);
+}
+
+#pad-zone { left: 0; width: 45%; }
+#buttons { right: 0; width: 55%; }
+
+#pad {
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: max(14px, env(safe-area-inset-left));
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: rgb(28 20 54 / 0.45);
+  box-shadow: inset 0 0 0 2px rgb(220 231 255 / 0.3);
+}
+
+/* Four arrows: up, right, down, left */
+#pad i {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+}
+
+#pad i::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: calc(50% - 14px);
+  border: 14px solid transparent;
+  border-top-width: 0;
+  border-bottom: 20px solid #dce7ff;
+}
+
+#pad i:nth-child(2) { transform: rotate(90deg); }
+#pad i:nth-child(3) { transform: rotate(180deg); }
+#pad i:nth-child(4) { transform: rotate(270deg); }
+
+#pad i.on { opacity: 1; }
+#pad i.on::before { border-bottom-color: #ffcf57; }
+
+.press {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgb(28 20 54 / 0.55);
+  box-shadow: inset 0 0 0 2px rgb(220 231 255 / 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.press b { font-size: 24px; line-height: 1; }
+
+.press.on {
+  background: #ffcf57;
+  color: #1c1436;
+}
+
+.press {
+  --right: max(14px, env(safe-area-inset-right));
+  --bottom: max(18px, env(safe-area-inset-bottom));
+}
+.press[data-press="jump"] { right: var(--right); bottom: calc(var(--bottom) + 26px); }
+.press[data-press="dash"] { right: calc(var(--right) + 84px); bottom: var(--bottom); }
+.press[data-press="grab"] { right: calc(var(--right) + 58px); bottom: calc(var(--bottom) + 88px); }
+
+#touch-pause {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent 32%, #dce7ff 32% 43%, transparent 43% 57%, #dce7ff 57% 68%, transparent 68%) center / 100% 40% no-repeat rgb(28 20 54 / 0.55);
+}
+
+/* Upright: the picture goes near the top and the buttons sit below it */
+@media (orientation: portrait) {
+  .touch {
+    align-items: start;
+    padding-top: max(64px, env(safe-area-inset-top));
+  }
+
+  .touch #turn {
+    display: block;
+    position: fixed;
+    right: 0;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    left: 0;
+    padding: 0 16px;
+    text-align: center;
+  }
+
+  .touch[data-mode="play"] #turn { display: none; }
+}

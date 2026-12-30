@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Full Send</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="menu">
+  <canvas id="game" aria-hidden="true"></canvas>
+
+  <!-- Pick a track -->
+  <main id="menu">
+    <div id="post">
+      <h1>Full Send</h1>
+      <div id="signs"></div>
+      <div id="own">
+        <div id="own-signs"></div>
+        <button type="button" class="sign yellow" id="new-track"><span class="name">Build a track</span></button>
+      </div>
+    </div>
+    <div id="menu-foot">
+      <p class="keys-only"><kbd>Arrows</kbd> or <kbd>WASD</kbd> to drive, <kbd>Space</kbd> to slide</p>
+      <p>
+        <button type="button" class="link" id="paste-track">Use a track code</button>
+        <button type="button" class="link sound">Sound: on</button>
+        <a class="link" href="../../games.html#lunch">All games</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- While driving -->
+  <div id="hud">
+    <div id="corner">
+      <p id="track-name"></p>
+      <p id="track-goal"></p>
+    </div>
+    <p id="split"></p>
+    <p id="hint"></p>
+    <div id="dash">
+      <p id="gates"></p>
+      <p id="clock">0.000</p>
+      <p id="speed"><b>0</b> km/h</p>
+    </div>
+    <div id="top-buttons">
+      <button type="button" class="plate" id="restart">Restart</button>
+      <button type="button" class="plate" id="pause">Pause</button>
+    </div>
+    <div id="pedals" aria-hidden="true">
+      <div><button type="button" data-hold="left">◀&#xFE0E;</button><button type="button" data-hold="right">▶&#xFE0E;</button></div>
+      <div><button type="button" data-hold="slide">Slide</button><button type="button" data-hold="brake">Brake</button><button type="button" data-hold="gas">Gas</button></div>
+    </div>
+  </div>
+
+  <!-- Paused or finished -->
+  <section id="panel" aria-labelledby="panel-title">
+    <h2 id="panel-title"></h2>
+    <p id="panel-time"></p>
+    <p id="panel-note"></p>
+    <ul id="medals"></ul>
+    <div id="panel-buttons"></div>
+    <p id="panel-keys" class="keys-only"></p>
+  </section>
+
+  <!-- Track builder -->
+  <div id="builder">
+    <div id="builder-top">
+      <label>Name <input id="own-name" maxlength="24" autocomplete="off" spellcheck="false"></label>
+      <label>Place <select id="own-theme"></select></label>
+      <button type="button" class="plate" id="share">Get track code</button>
+      <button type="button" class="plate" id="delete-track">Delete track</button>
+      <button type="button" class="plate" id="leave">Save and leave</button>
+    </div>
+    <div id="builder-bottom">
+      <div id="pieces" role="group" aria-label="Track pieces"></div>
+      <div id="builder-actions">
+        <button type="button" class="plate" id="undo">Undo <kbd class="keys-only">⌫</kbd></button>
+        <button type="button" class="plate go" id="test">Drive it <kbd class="keys-only">Enter</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="code-box">
+    <form method="dialog">
+      <h2 id="code-title"></h2>
+      <p id="code-text"></p>
+      <textarea id="code-field" rows="4" spellcheck="false" aria-labelledby="code-title"></textarea>
+      <p id="code-error" role="alert"></p>
+      <div>
+        <button type="button" class="plate go" id="code-ok"></button>
+        <button type="submit" class="plate">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="toast" role="status"></p>
+
+  <script src="track.js"></script>
+  <script src="car.js"></script>
+  <script src="models.js"></script>
+  <script src="render.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

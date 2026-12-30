@@ -1,0 +1,866 @@
+/* The menu is a roadside signpost: green for meadow, blue for snow, brown for
+   canyon, and yellow (like roadworks) for anything you build yourself. */
+:root {
+  --ink: #1d2230;
+  --white: #fbfaf5;
+  --green: #17703f;
+  --blue: #1a55a3;
+  --brown: #7a3d22;
+  --yellow: #ffcb1f;
+  --gold: #f5b90a;
+  --silver: #c3ccd8;
+  --bronze: #c9783a;
+  --type: "DIN Alternate", Bahnschrift, "Avenir Next", "Trebuchet MS", sans-serif;
+  --tall: "DIN Condensed", Bahnschrift, "Avenir Next Condensed", "Arial Narrow", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #4fa3d8;
+  color: var(--ink);
+  font: 700 17px/1.3 var(--type);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+kbd {
+  padding: 1px 6px 0;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85em;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Only show the screen we're on */
+#menu,
+#hud,
+#panel,
+#builder {
+  display: none;
+}
+
+/* ---- Menu ---- */
+[data-state="menu"] #menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(440px, 100%);
+  padding: 0 0 max(18px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+#post {
+  position: relative;
+  flex: 1 0 auto;
+  padding: 28px 0 10px;
+}
+
+/* The metal pole behind the signs */
+#post::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto -400px 34px;
+  width: 16px;
+  background: linear-gradient(90deg, #8f97a3 0 45%, #6d7581 45%);
+}
+
+h1 {
+  position: relative;
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 14px 20px 2px;
+  border: 5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--white);
+  font: 700 66px/1 var(--tall);
+}
+
+#signs,
+#own,
+#own-signs {
+  display: grid;
+  gap: 8px;
+}
+
+#own {
+  margin-top: 18px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A white pointed sign with a coloured one just inside it */
+.sign {
+  --point: 26px;
+  --shape: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 330px;
+  height: 58px;
+  padding: 0 38px 0 14px;
+  border: 0;
+  background: var(--white);
+  clip-path: var(--shape);
+  color: var(--white);
+  text-align: left;
+  transition: width 0.12s;
+}
+
+.sign::before {
+  content: "";
+  position: absolute;
+  inset: 3px 5px 3px 3px;
+  z-index: -1;
+  background: var(--paint);
+  clip-path: var(--shape);
+}
+
+.sign {
+  isolation: isolate;
+}
+
+.meadow { --paint: var(--green); }
+.snow { --paint: var(--blue); }
+.canyon { --paint: var(--brown); }
+
+.sign.yellow {
+  --paint: var(--yellow);
+  background: var(--ink);
+  color: var(--ink);
+}
+
+.sign:hover,
+.sign:focus-visible,
+.sign.picked {
+  width: 376px;
+}
+
+.sign:focus-visible {
+  outline: none;
+  background: var(--yellow);
+}
+
+.sign.yellow:focus-visible {
+  background: var(--white);
+}
+
+.sign svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sign .name {
+  flex: 1;
+  overflow: hidden;
+  font-size: 21px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sign .time {
+  font-variant-numeric: tabular-nums;
+}
+
+.medal {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--metal);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
+}
+
+.gold { --metal: var(--gold); }
+.silver { --metal: var(--silver); }
+.bronze { --metal: var(--bronze); }
+
+#menu-foot {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 15px;
+}
+
+.link {
+  margin-right: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Plain buttons ---- */
+.plate {
+  padding: 9px 14px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.plate:hover {
+  background: #343c52;
+}
+
+.plate.go {
+  background: var(--green);
+}
+
+.plate.go:hover {
+  background: #1f8a4f;
+}
+
+/* ---- Driving ---- */
+:is([data-state="drive"], [data-state="paused"], [data-state="done"]) #hud {
+  position: fixed;
+  inset: 0;
+  display: block;
+  color: var(--white);
+  pointer-events: none;
+}
+
+#hud button {
+  pointer-events: auto;
+}
+
+#corner {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+#track-name {
+  font-size: 20px;
+}
+
+#track-goal {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+#track-goal .medal {
+  width: 14px;
+  height: 14px;
+}
+
+#top-buttons {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+
+#dash {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  grid-template-columns: 1fr 210px 1fr;
+  align-items: center;
+  width: 470px;
+  padding: 10px 18px 4px;
+  border-radius: 8px;
+  background: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+}
+
+#clock {
+  font: 700 58px/1 var(--tall);
+  text-align: center;
+}
+
+#gates {
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+#speed {
+  text-align: right;
+}
+
+#speed b {
+  font-size: 24px;
+}
+
+#split {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  padding: 10px 18px 3px;
+  border-radius: 6px;
+  background: var(--ink);
+  font: 700 40px/1 var(--tall);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.25s;
+}
+
+#split.show {
+  opacity: 1;
+  transition: none;
+}
+
+#split.ahead { background: var(--green); }
+#split.behind { background: #b3261e; }
+
+#hint {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 9px 14px 8px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+#hint:empty {
+  display: none;
+}
+
+#pedals {
+  display: none;
+}
+
+/* ---- Paused and finished ---- */
+:is([data-state="paused"], [data-state="done"]) #panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(470px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 24px 26px 20px;
+  overflow-y: auto;
+  border: 5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--white);
+  transform: translate(-50%, -50%);
+}
+
+:is([data-state="paused"], [data-state="done"]) :is(#dash, #top-buttons, #hint, #pedals) {
+  display: none;
+}
+
+#panel h2 {
+  font-size: 22px;
+}
+
+#panel-time {
+  margin-top: 8px;
+  font: 700 84px/0.9 var(--tall);
+  font-variant-numeric: tabular-nums;
+}
+
+#panel-time:empty,
+#medals:empty,
+#panel-note:empty {
+  display: none;
+}
+
+#medals {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#medals li {
+  display: grid;
+  grid-template-columns: 18px 70px auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+#medals li:not(.won) .medal {
+  opacity: 0.3;
+}
+
+#panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+#panel-keys {
+  margin-top: 14px;
+  color: #525a6e;
+  font-size: 15px;
+}
+
+#panel kbd {
+  background: #e3e4e2;
+}
+
+/* ---- Track builder ---- */
+[data-state="build"] #builder {
+  display: block;
+}
+
+[data-state="build"] #game {
+  cursor: grab;
+}
+
+#builder-top,
+#builder-bottom {
+  position: fixed;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+#builder-top {
+  top: 0;
+}
+
+#builder-bottom {
+  bottom: 0;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+#leave {
+  margin-left: auto;
+}
+
+#builder-top label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+#builder-top :is(input, select) {
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+#own-name {
+  width: 170px;
+}
+
+#pieces {
+  max-width: 816px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.piece {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  width: 96px;
+  height: 62px;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--yellow);
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.piece:hover {
+  background: #ffdc66;
+}
+
+.piece[aria-disabled="true"] {
+  background: #c9b98a;
+  color: #5d5a50;
+}
+
+.piece svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.piece kbd {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 0 5px;
+  background: rgb(255 255 255 / 0.6);
+  font-size: 12px;
+}
+
+.piece:focus-visible {
+  outline-color: var(--ink);
+}
+
+#builder-actions {
+  display: grid;
+  gap: 6px;
+}
+
+/* ---- Track codes and messages ---- */
+dialog {
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+  padding: 22px;
+  border: 5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(29 34 48 / 0.5);
+}
+
+dialog form {
+  display: grid;
+  gap: 12px;
+}
+
+dialog textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  resize: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#code-error {
+  color: #b3261e;
+}
+
+#code-error:empty {
+  display: none;
+}
+
+#toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  padding: 9px 16px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+/* ---- Touch screens and small windows ---- */
+@media (pointer: coarse) {
+  .keys-only {
+    display: none !important;
+  }
+
+  [data-state="drive"] #pedals {
+    position: absolute;
+    inset: auto max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #pedals div {
+    display: flex;
+    gap: 8px;
+  }
+
+  #pedals button {
+    width: min(78px, (100vw - 64px) / 5);
+    height: 78px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: rgb(29 34 48 / 0.72);
+    color: var(--white);
+    touch-action: none;
+  }
+
+  #pedals button.down {
+    background: var(--green);
+  }
+
+  #dash {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 90px);
+  }
+
+  .plate,
+  #builder-top :is(input, select) {
+    min-height: 40px;
+  }
+
+  /* Any smaller and iPhones zoom in when you type */
+  #builder-top :is(input, select) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  [data-state="menu"] #menu {
+    padding-left: 16px;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .sign {
+    width: 300px;
+  }
+
+  .sign:hover,
+  .sign:focus-visible,
+  .sign.picked {
+    width: 324px;
+  }
+
+  .row .sign,
+  .row .sign:is(:hover, :focus-visible, .picked) {
+    width: 264px;
+  }
+
+  #dash {
+    grid-template-columns: 1fr 130px 1fr;
+    width: calc(100% - 28px);
+    padding: 8px 12px 3px;
+    font-size: 14px;
+  }
+
+  #clock {
+    font-size: 42px;
+  }
+
+  #speed b {
+    font-size: 19px;
+  }
+
+  #builder-bottom {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+
+  #builder-actions {
+    grid-auto-flow: column;
+  }
+
+  #builder-top {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .piece {
+    width: 66px;
+    height: 54px;
+    font-size: 11px;
+  }
+
+  .piece svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  #leave {
+    margin-left: 0;
+  }
+
+  /* Below the three rows of buttons */
+  [data-state="build"] #toast {
+    top: 176px;
+    width: max-content;
+  }
+}
+
+@media (max-height: 760px) {
+  h1 {
+    font-size: 48px;
+  }
+
+  #post {
+    padding-top: 18px;
+  }
+
+  .sign {
+    height: 48px;
+  }
+
+  .sign svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* A phone on its side: the clock moves up out of the way */
+@media (max-height: 480px) {
+  #dash {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
+    /* Between the track name and the buttons, however wide the phone is */
+    left: calc(max(16px, env(safe-area-inset-left)) + 150px);
+    grid-template-columns: 1fr 96px 1fr;
+    width: min(340px, 100vw - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)) - 330px);
+    transform: none;
+    padding: 6px 12px 2px;
+    font-size: 14px;
+  }
+
+  #clock {
+    font-size: 36px;
+  }
+
+  #speed b {
+    font-size: 18px;
+  }
+
+  #hint,
+  #split {
+    top: 27%;
+  }
+
+  /* One row of pieces that scrolls sideways leaves room to see the track */
+  #builder-top,
+  #builder-bottom {
+    flex-wrap: nowrap;
+    padding: 8px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    font-size: 14px;
+  }
+
+  #builder-top label {
+    gap: 0;
+    font-size: 0;
+    padding: 4px;
+  }
+
+  #own-name {
+    width: 130px;
+  }
+
+  #pieces {
+    flex: 1;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    border-radius: 6px;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .piece {
+    flex: none;
+    width: 74px;
+    height: 58px;
+    font-size: 11px;
+  }
+
+  #builder-actions {
+    grid-auto-flow: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
