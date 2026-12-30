@@ -1,0 +1,112 @@
+:root {
+  --sun: #f6c12d;
+  --ink: #211a3d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--sun);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", "Trebuchet MS", sans-serif;
+  /* Stop double-tap zoom and text selection while playing */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+  position: relative;
+  width: min(100%, 100vh - 90px, 640px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  cursor: pointer;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Text sits inside the ring. cqw units scale it with the stage. */
+#hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  width: 50cqw;
+  margin: auto;
+  text-align: center;
+  pointer-events: none;
+}
+
+#big {
+  font-size: 12cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+#message {
+  font-size: max(14px, 3.4cqw);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: pre-line;
+  text-wrap: balance;
+}
+
+#best {
+  font-size: max(13px, 3cqw);
+  font-weight: 600;
+}
+
+.playing #big {
+  font-size: 26cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+.playing #message,
+.playing #best {
+  display: none;
+}
+
+#home {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 16px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#home:hover,
+#home:focus-visible {
+  text-decoration: underline;
+}
+
+footer {
+  font-size: 15px;
+}

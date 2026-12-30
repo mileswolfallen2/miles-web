@@ -17,7 +17,7 @@
   <style>
 :root{--games-bg:#0a0a0f;}
 body{background:var(--games-bg);}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.95);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);}
+nav:not(.mobile-nav){position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.95);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);}
 .nav-logo{font-family:var(--font-pixel);font-size:10px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px;}
 .nav-logo .logo-dot{width:10px;height:10px;background:var(--accent);display:inline-block;}
 .nav-links{display:flex;gap:18px;}
@@ -44,6 +44,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.9
 .game-card .game-head .badge{font-family:var(--font-mono);font-size:9px;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;text-transform:uppercase;letter-spacing:.06em;}
 .game-card .game-head .badge.physics{color:var(--tape);border-color:var(--tape);}
 .game-card canvas{display:block;width:100%;aspect-ratio:4/3;background:#050508;cursor:crosshair;}
+.flipside-preview{display:block;background:#f6c12d;}
+.flipside-preview svg{display:block;width:100%;font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Trebuchet MS",sans-serif;}
 .game-card .game-foot{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.06);}
 .game-card .game-foot .controls{font-family:var(--font-mono);font-size:10px;color:var(--muted);}
 .game-card .game-foot .controls kbd{background:rgba(255,255,255,0.08);padding:2px 6px;border:1px solid rgba(255,255,255,0.15);margin:0 2px;font-size:9px;}
@@ -77,7 +79,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.9
 /* clean theme overrides */
 body.clean{--bg:#18181e;--text:#e4e0eb;--muted:#7b7890;--accent:#b8a9ff;}
 body.clean::before,body.clean::after{display:none!important;}
-body.clean nav{background:rgba(34,32,42,0.9);backdrop-filter:blur(8px);border-color:#333045;}
+body.clean nav:not(.mobile-nav){background:rgba(34,32,42,0.9);backdrop-filter:blur(8px);border-color:#333045;}
 body.clean .nav-logo{font-size:13px;font-weight:600;font-family:'Inter',sans-serif;}
 body.clean .nav-links a{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);}
 body.clean .nav-links a:hover{color:var(--text);}
@@ -97,7 +99,7 @@ body.clean .game-card .game-foot button{font-family:'Inter',sans-serif;font-size
 body.clean .footer .ft{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);}
 
 /* maximalist overrides */
-body.maximalist nav{background:var(--bg);backdrop-filter:none;border-bottom:6px solid var(--black);padding:14px 24px;}
+body.maximalist nav:not(.mobile-nav){background:var(--bg);backdrop-filter:none;border-bottom:6px solid var(--black);padding:14px 24px;}
 body.maximalist .scroll-content{padding-top:56px;}
 body.maximalist .hero{min-height:auto;padding:90px 24px 60px;background:var(--tape)!important;}
 body.maximalist .hero h1{font-family:var(--shout);font-size:clamp(30px,6vw,64px);color:var(--black);text-shadow:none;text-transform:uppercase;line-height:.95;}
@@ -201,7 +203,7 @@ body.paper .footer .ft{color:var(--muted);}
   <div class="scroll-content">
     <section class="hero" id="hero">
       <h1>GAME CORNER</h1>
-      <p class="sub">Browser games &amp; physics sims — type <strong style="color:var(--accent)">games</strong> on the home page to get here</p>
+      <p class="sub">Browser games &amp; physics sims — play them right here</p>
       <div class="emoji">🕹️</div>
     </section>
 
@@ -212,6 +214,41 @@ body.paper .footer .ft{color:var(--muted);}
       <p>Classic arcade games rebuilt in vanilla JS. Click to focus, then play.</p>
     </div>
     <div class="games-grid">
+
+      <!-- FLIPSIDE -->
+      <div class="game-card" id="flipsideCard">
+        <div class="game-head">
+          <h3>🔴 Flipside</h3>
+          <span class="badge">Original</span>
+        </div>
+        <a class="flipside-preview" href="projects/flipside/index.html" aria-label="Play Flipside">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <g transform="translate(200 150)">
+              <circle r="105" fill="none" stroke="#211a3d" stroke-width="5"/>
+              <g fill="#211a3d">
+                <path d="M0-9 22 0 0 9z" transform="rotate(-25) translate(106 0)"/>
+                <path d="M0-9 22 0 0 9z" transform="rotate(75) translate(106 0)"/>
+                <path d="M0-9-22 0 0 9z" transform="rotate(25) translate(104 0)"/>
+                <path d="M0-9-22 0 0 9z" transform="rotate(165) translate(104 0)"/>
+              </g>
+              <g fill="#fff" stroke="#211a3d" stroke-width="2.5">
+                <path d="M5 0 14-8 23 0 14 8z" transform="rotate(-60) translate(106 0)"/>
+                <path d="M-5 0-14-8-23 0-14 8z" transform="rotate(120) translate(104 0)"/>
+              </g>
+              <g fill="#d92b3a" transform="rotate(-105) translate(118 0)">
+                <circle r="6" cx="-3" cy="-24" opacity=".15"/>
+                <circle r="7" cx="-1" cy="-13" opacity=".25"/>
+                <circle r="9"/>
+              </g>
+              <text y="10" text-anchor="middle" fill="#211a3d" font-size="32" font-weight="800">Flipside</text>
+            </g>
+          </svg>
+        </a>
+        <div class="game-foot">
+          <span class="controls"><kbd>Space</kbd> or tap to flip · <kbd>P</kbd> Pause</span>
+          <button onclick="location.href='projects/flipside/index.html'">Play</button>
+        </div>
+      </div>
 
       <!-- SNAKE -->
       <div class="game-card" id="snakeCard">
@@ -782,7 +819,7 @@ body.paper .footer .ft{color:var(--muted);}
       ctx.shadowColor=`hsl(${p.hue},80%,60%)`;
       ctx.shadowBlur=6;
       ctx.beginPath();
-      ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);
+      ctx.arc(p.x,p.y,p.r*Math.max(0,p.life),0,Math.PI*2);
       ctx.fill();
     });
     ctx.shadowBlur=0;
