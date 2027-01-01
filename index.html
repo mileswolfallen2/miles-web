@@ -86,10 +86,55 @@ button{font:600 17px/1.2 var(--text);color:inherit;cursor:pointer;border:0;borde
 .feature a:hover h3,.feature a:focus-visible h3{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
 .feature p{max-width:32em;font-size:18px}
 .feature small{display:block;font-size:15px;margin-top:14px;font-weight:600}
-.omni{grid-column:span 7;background:#000;color:#fff}
+.rac{grid-column:span 7;background:#000;color:#fff}
+.notching{grid-column:span 7;background:var(--orange)}
+.omni{grid-column:span 5;background:#000;color:#fff}
 .gel{grid-column:span 5;background:var(--orange)}
 .van{grid-column:span 5;border:4px solid #000;--v-bg:#faf5f6;--v-ink:#302426;--v-me:#efd2d9;--v-line:#e3d2d6;--v-accent:#c84e68}
 .fedl{grid-column:span 7;background:var(--blue);color:#fff}
+/* Raccoon: a message leaves one phone, gets scrambled, passes the raccoon server, and opens on the other phone */
+.pass{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,.72fr) minmax(0,1fr);font-size:16px;line-height:1.35}
+.rac .pass,.notching .mac{margin-bottom:calc(-1*clamp(22px,2.6vw,36px))}
+.phone{position:relative;z-index:1;height:244px;padding:14px 12px 16px;background:#1c1c1e;border:2px solid #4a4a50;border-bottom:0;border-radius:24px 24px 0 0;display:flex;flex-direction:column}
+.phone>b{font-size:15px;text-align:center}
+.phone .log{flex:1;gap:8px}
+.phone .me,.phone .them{max-width:94%;padding:9px 14px;border-radius:20px;overflow-wrap:anywhere;overflow:hidden}
+.phone .me{background:#f5f5f5;color:#111}
+.phone .them{align-self:flex-start;background:#38383c}
+.server{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.coon{width:min(74%,112px);height:auto;overflow:visible}
+.eyes{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.server span{font-size:15px;font-weight:600}
+.wire{position:relative;align-self:stretch;height:34px;border-block:2px solid #4a4a50}
+.wire i{position:absolute;left:50%;top:50%;translate:-50% -50%;font-style:normal;font-weight:700;font-size:15px;line-height:1;background:var(--orange);color:#000;padding:5px 8px;white-space:nowrap}
+/* Notching it up: the top of a Mac. data-show on the notch picks what it opens to. */
+.mac{position:relative;height:268px;border:12px solid #000;border-bottom:0;border-radius:22px 22px 0 0;background:var(--blue);color:#fff;overflow:hidden;font-size:15px;line-height:1.3}
+.menu{display:flex;justify-content:space-between;padding:4px 14px;font-weight:600;font-size:14px}
+.notch{position:absolute;top:-1px;left:50%;translate:-50%;width:132px;height:28px;background:#000;border-radius:0 0 12px 12px;overflow:hidden;transition:width .42s cubic-bezier(.2,.9,.3,1.15),height .42s cubic-bezier(.2,.9,.3,1.15),border-radius .42s}
+.notch[data-show=song]{width:min(340px,94%);height:146px;border-radius:0 0 26px 26px}
+.notch[data-show=sound]{width:min(300px,90%);height:66px;border-radius:0 0 20px 20px}
+.notch[data-show=shelf]{width:min(320px,94%);height:132px;border-radius:0 0 26px 26px}
+.notch[data-show=timer]{width:min(260px,86%);height:116px;border-radius:0 0 26px 26px}
+.notch>div{position:absolute;inset:30px 18px 14px;opacity:0;transition:opacity .15s}
+.notch[data-show=song] .song,.notch[data-show=sound] .sound,.notch[data-show=shelf] .shelf,.notch[data-show=timer] .timer{opacity:1;transition:opacity .25s .2s}
+.song{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 14px;align-content:center;align-items:center}
+.song .art{width:58px;height:58px;border-radius:10px;background:var(--orange);display:grid;place-items:center}
+.song .art::after{content:"";width:30px;height:30px;border-radius:50%;border:9px solid #000;background:#fff}
+.song b{display:block;font-size:17px}
+.song b,.song span span{white-space:nowrap}
+.bars{display:flex;align-items:center;gap:3px;height:28px}
+.bars i{width:4px;height:28px;background:var(--orange);scale:1 var(--h,.5);transition:scale .14s}
+.meter{display:block;height:6px;border-radius:9px;background:#4a4a50;overflow:hidden}
+.meter::after{content:"";display:block;height:100%;width:var(--v,40%);background:#fff;transition:width .16s}
+.song .meter{grid-column:1/-1;margin-top:10px}
+.sound{display:grid;grid-template-columns:auto minmax(0,1fr) 2.2em;gap:12px;align-items:center;font-weight:600}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shelf span{display:grid;place-items:center;border:2px dashed #85858d;border-radius:14px;font-weight:600}
+.shelf span.full{border-style:solid;border-color:#fff}
+.timer{display:grid;place-content:center;text-align:center;font-weight:600}
+.timer b{font:400 38px/1 var(--display);font-variant-numeric:tabular-nums}
+.file{position:absolute;z-index:2;left:9%;top:166px;text-align:center;font-size:14px;font-weight:600;transition:translate .8s cubic-bezier(.5,0,.3,1),scale .3s,opacity .2s}
+.file::before{content:"";display:block;width:44px;height:54px;margin:0 auto 5px;background:#fff;clip-path:polygon(0 0,68% 0,100% 26%,100% 100%,0 100%)}
 /* OmniEmu: a small copy of the app, in its own colours */
 .app{background:#12121a;color:#f0f0f5;border:1px solid #33334a;border-radius:16px;padding:12px;font-size:14px;line-height:1.3}
 .tabs{display:flex;align-items:center;gap:6px;margin-bottom:12px}
@@ -233,8 +278,13 @@ footer p{align-self:center}
   .group li a:hover,.rows a:hover,.group li a:focus-visible,.rows a:focus-visible{padding-inline:14px}
   .hero{min-height:min(92svh,760px)}
 }
-@media(min-width:561px) and (max-width:1120px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card:nth-child(n+10){display:none}}
+@media(min-width:561px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card:nth-child(n+10){display:none}}
+@media(min-width:821px) and (max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(n+7){display:none}}
+@media(min-width:821px) and (max-width:1340px){.tabs b{display:none}}
 @media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(n+7){display:none}.tabs b{display:none}}
+@media(max-width:520px){.pass{font-size:15px}.phone{padding-inline:7px}.phone .me,.phone .them{padding:8px 11px;border-radius:17px;max-width:100%}.server span{font-size:14px}}
+@media(max-width:520px),(min-width:821px) and (max-width:1180px){.menu{display:none}}
+@media(max-width:360px){.song{grid-template-columns:44px minmax(0,1fr)!important}.song .art{width:44px!important;height:44px!important}.song b{font-size:15px!important}.bars{display:none!important}}
 @media(max-width:520px){.nums,.fedl dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav>a{width:100%}nav div{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.name .bark>g{animation:none}.name [data-say]>g{transition:none}.pop,.fedl:hover .hop,.fedl:focus-visible .hop{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -350,31 +400,16 @@ footer p{align-self:center}
       <button class="pause" type="button" hidden>Pause animations</button>
     </div>
     <div class="feature">
-      <a class="omni" href="/projects/omniemu.html">
+      <a class="rac" href="/projects/raccoon.html">
         <div>
-          <h3>OmniEmu 2.0</h3>
-          <p>All your emulators in one place. Install 20+ emulators, scan your ROMs, and launch games without opening 15 different apps.</p>
-          <small>Active, v0.3.2. TypeScript. Windows, macOS, and Linux.</small>
+          <h3>Raccoon</h3>
+          <p>A gentler social network I'm making with Owen. Short videos, posts, and encrypted chats.</p>
+          <small>In beta. Node.js and SQLite.</small>
         </div>
-        <div class="app" aria-hidden="true">
-          <div class="tabs"><b>OmniEmu</b><span class="on">Emulators</span><span>Library</span><em id="omnisay">12 installed</em></div>
-          <div class="screens" id="omni">
-            <div class="cards">
-              <div class="card done"><b>Dolphin</b><small>GameCube, Wii</small><u>Installed</u></div>
-              <div class="card done"><b>RPCS3</b><small>PlayStation 3</small><u>Installed</u></div>
-              <div class="card done"><b>PCSX2</b><small>PlayStation 2</small><u>Installed</u></div>
-              <div class="card done"><b>DuckStation</b><small>PlayStation 1</small><u>Installed</u></div>
-              <div class="card done"><b>MAME</b><small>Arcade</small><u>Installed</u></div>
-              <div class="card done"><b>PPSSPP</b><small>PSP</small><u>Installed</u></div>
-              <div class="card done"><b>melonDS</b><small>Nintendo DS</small><u>Installed</u></div>
-              <div class="card done"><b>Cemu</b><small>Wii U</small><u>Installed</u></div>
-              <div class="card done"><b>xemu</b><small>Original Xbox</small><u>Installed</u></div>
-              <div class="card done"><b>Vita3K</b><small>PS Vita</small><u>Installed</u></div>
-              <div class="card done"><b>mGBA</b><small>Game Boy, GBA</small><u>Installed</u></div>
-              <div class="card done"><b>RetroArch</b><small>Multi-system</small><u>Installed</u></div>
-            </div>
-            <div class="cards library"></div>
-          </div>
+        <div class="pass" aria-hidden="true">
+          <div class="phone"><b>You</b><div class="log" id="racyou"><div class="me">meet me by the trash cans</div></div></div>
+          <div class="server"><svg viewBox="0 0 21 16" class="coon"><g transform="translate(.4758 .0757)"><path d="M0.0900900902,10.7880036 C0.0900900902,13.6561721 2.79279279,14.6122284 4.59459459,14.6122284 C6.39639639,14.6122284 8.6486486,11.7440598 9.99999996,11.7440598 C11.3513513,11.7440598 13.1531532,14.6122284 15.4054054,14.6122284 C17.6576576,14.6122284 19.9099099,13.6561721 19.9099099,10.7880036 C19.9099099,7.91983506 17.2072072,5.05166652 14.5045045,5.05166652 C11.8018018,5.05166652 11.3513513,7.91983506 9.99999996,7.91983506 C8.6486486,7.91983506 8.19819819,5.05166652 5.49549549,5.05166652 C2.79279279,5.05166652 0.0900900902,7.91983506 0.0900900902,10.7880036 Z" fill="currentColor"></path><path d="M20,10.7880036 C20,13.4003974 18.1519851,14.707834 15.4054054,14.707834 C14.4228447,14.707834 13.5642205,14.2522384 12.3108108,13.2546286 C11.6483221,12.7161908 11.3416727,12.4721234 11.049256,12.2726325 C10.6241839,11.9826422 10.2905708,11.8396654 10,11.8396654 C9.70720872,11.8396654 9.34658889,11.9851253 8.88447104,12.2745474 C8.54616131,12.4864291 8.53193417,12.4968417 7.51816965,13.2562507 C7.10972618,13.5622151 6.82837308,13.764152 6.54371247,13.9500524 C5.7789754,14.4494715 5.15815907,14.707834 4.59459459,14.707834 C3.56512233,14.707834 2.46006916,14.4146572 1.61891901,13.8567526 C0.588338933,13.1732059 0,12.1430145 0,10.7880036 C0,7.86703354 2.74303741,4.95606091 5.49549549,4.95606091 C6.67912677,4.95606091 7.46929329,5.43522798 8.32091478,6.42114772 C8.36617584,6.47354631 8.90427363,7.1250038 9.05275402,7.28389862 C9.39811406,7.65348232 9.67968324,7.82422945 10,7.82422945 C10.3203168,7.82422945 10.6018859,7.65348232 10.947246,7.28389862 C11.0957264,7.1250038 11.6338242,6.47354631 11.6790852,6.42114772 C12.5307067,5.43522798 13.3208732,4.95606091 14.5045045,4.95606091 C17.2569626,4.95606091 20,7.86703354 20,10.7880036 Z M9.99999996,7.91983506 C8.6486486,7.91983506 8.19819819,5.05166652 5.49549549,5.05166652 C2.79279279,5.05166652 0.0900900902,7.91983506 0.0900900902,10.7880036 C0.0900900902,13.6561721 2.79279279,14.6122284 4.59459459,14.6122284 C6.39639639,14.6122284 8.6486486,11.7440598 9.99999996,11.7440598 C11.3513513,11.7440598 13.1531532,14.6122284 15.4054054,14.6122284 C17.6576576,14.6122284 19.9099099,13.6561721 19.9099099,10.7880036 C19.9099099,7.91983506 17.2072072,5.05166652 14.5045045,5.05166652 C11.8018018,5.05166652 11.3513513,7.91983506 9.99999996,7.91983506 Z" fill="currentColor" fill-rule="nonzero"></path><g class="eyes"><ellipse fill="#000" cx="5.94594594" cy="9.83194741" rx="1.35135135" ry="1.43408427"></ellipse><ellipse fill="#000" cx="14.054054" cy="9.83194741" rx="1.35135135" ry="1.43408427"></ellipse></g><path d="M2.4646677,3.67499941 C2.78396697,3.47763431 3.0904521,3.30914338 3.38412311,3.1695266 C3.67422168,3.03160822 4.00356007,2.92267273 4.37213828,2.8427201 C4.83019363,2.74335795 5.0657008,2.72896537 5.19779709,2.58197655 C5.3130353,2.45374639 5.36508902,2.27675481 5.33969638,2.10289677 C5.31019639,1.9009165 5.10055713,1.68949281 4.64684925,1.31305911 C3.70913377,0.535052498 2.99257391,0.199834052 2.49716966,0.307403762 C1.97274503,0.421274819 1.58805162,1.20479949 1.34308943,2.65797777 C1.23755924,3.28400984 1.21279711,3.60203513 1.31097241,3.7704705 C1.39604509,3.91642622 1.53971738,4.0116011 1.70112995,4.03045362 C1.88724777,4.05219162 2.07422227,3.91634134 2.4646677,3.67499941 Z" fill="currentColor" transform="translate(3.2976, 2.1603) rotate(-5) translate(-3.2976, -2.1603)"></path><path d="M4.69729412,1.24433397 C5.2112824,1.67212145 5.39334237,1.87413502 5.42715536,2.09834197 C5.45788723,2.30211868 5.39777674,2.50881806 5.26400758,2.65792292 C5.17380233,2.75846955 5.05757762,2.80638543 4.82986488,2.85485957 C4.7831825,2.86479703 4.49326987,2.92084454 4.39241995,2.94222777 C4.03066588,3.01893061 3.70834156,3.12410264 3.42541277,3.25754724 C3.1356198,3.39422937 2.83296386,3.55961167 2.51748959,3.75371224 C1.9050556,4.13052199 1.88617917,4.14021245 1.70057886,4.11754156 C1.51152278,4.09444856 1.34319347,3.98183782 1.24307117,3.81084448 C1.13274187,3.62241919 1.14285115,3.33130422 1.25735924,2.63119583 C1.50091037,1.14211151 1.89619329,0.330105522 2.47025471,0.20826416 C2.99847242,0.0961528701 3.73694268,0.44504277 4.69729412,1.24433397 Z M2.50559094,0.395762203 C2.03240346,0.496193631 1.66648595,1.24787601 1.43488511,2.66389564 C1.32931752,3.30934135 1.3199252,3.5798104 1.39611205,3.70992572 C1.46712862,3.83121099 1.58661688,3.91114753 1.72118195,3.92758451 C1.84599232,3.94282997 1.87551191,3.92767571 2.42711665,3.58829211 C2.7479839,3.39087342 3.05634169,3.22237543 3.35223467,3.0828162 C3.64786713,2.94337987 3.98283964,2.83408082 4.357118,2.75472246 C4.45999404,2.73290962 4.74981631,2.67687958 4.79442786,2.66738294 C4.98802407,2.62617133 5.07639791,2.58973751 5.13351226,2.52607541 C5.22843409,2.42027145 5.27110446,2.27354266 5.24923936,2.12855974 C5.22586783,1.97358789 5.05881852,1.78823012 4.58610112,1.39479201 C3.66404951,0.62737738 2.96666991,0.297900741 2.50559094,0.395762203 Z" fill="currentColor" fill-rule="nonzero" transform="translate(3.3003, 2.1562) rotate(-5) translate(-3.3003, -2.1562)"></path><path d="M15.7550116,3.67499745 C16.0743108,3.47763235 16.380796,3.30914142 16.674467,3.16952464 C16.9645656,3.03160626 17.293904,2.92267077 17.6624822,2.84271815 C18.1205375,2.74335599 18.3560447,2.72896342 18.488141,2.5819746 C18.6033792,2.45374443 18.6554329,2.27675285 18.6300403,2.10289482 C18.6005403,1.90091454 18.390901,1.68949086 17.9371931,1.31305715 C16.9994777,0.535050544 16.2829178,0.199832098 15.7875136,0.307401808 C15.2630889,0.421272865 14.8783955,1.20479754 14.6334334,2.65797581 C14.5279031,3.28400789 14.503141,3.60203317 14.6013163,3.77046854 C14.686389,3.91642427 14.8300613,4.01159915 14.9914738,4.03045166 C15.1775917,4.05218966 15.3645662,3.91633938 15.7550116,3.67499745 Z" fill="currentColor" transform="translate(16.5879, 2.1603) scale(-1, 1) rotate(-5) translate(-16.5879, -2.1603)"></path><path d="M17.9821996,1.24433959 C18.4961879,1.67212706 18.6782478,1.87414064 18.7120608,2.09834759 C18.7427927,2.3021243 18.6826822,2.50882367 18.5489131,2.65792853 C18.4587078,2.75847516 18.3424831,2.80639104 18.1147704,2.85486518 C18.0680879,2.86480265 17.7781753,2.92085015 17.6773254,2.94223339 C17.3155714,3.01893622 16.993247,3.12410825 16.7103183,3.25755285 C16.4205253,3.39423498 16.1178693,3.55961729 15.802395,3.75371784 L15.7466951,3.78797843 C15.1886185,4.13110166 15.1652846,4.1395096 14.9854843,4.11754718 C14.7964282,4.09445417 14.6280989,3.98184343 14.5279766,3.8108501 C14.4176474,3.6224248 14.4277566,3.33130983 14.5422647,2.63120144 C14.7858158,1.14211712 15.1810988,0.330111137 15.7551602,0.208269775 C16.2833779,0.0961584851 17.0218481,0.445048385 17.9821996,1.24433959 Z M15.7904964,0.395767818 C15.3173089,0.496199246 14.9513914,1.24788163 14.7197906,2.66390125 C14.6142229,3.30934696 14.6048306,3.57981602 14.6810175,3.70993134 C14.7520341,3.83121661 14.8715223,3.91115314 15.0060874,3.92759013 C15.1308978,3.94283558 15.1604174,3.92768132 15.7120221,3.58829772 L15.9503277,3.44565662 C16.1862892,3.30843871 16.4152204,3.18749124 16.6371402,3.08282182 C16.9327726,2.94338548 17.2677451,2.83408644 17.6420235,2.75472808 C17.7448995,2.73291523 18.0347218,2.6768852 18.0793334,2.66738855 C18.2729295,2.62617695 18.3613034,2.58974313 18.4184177,2.52608102 C18.5133395,2.42027707 18.5560099,2.27354828 18.5341449,2.12856535 C18.5107733,1.97359351 18.343724,1.78823573 17.8710066,1.39479762 C16.948955,0.627382995 16.2515753,0.297906356 15.7904964,0.395767818 Z" fill="currentColor" fill-rule="nonzero" transform="translate(16.5853, 2.1562) scale(-1, 1) rotate(-5) translate(-16.5853, -2.1562)"></path><ellipse fill="currentColor" cx="9.99999996" cy="14.3844181" rx="1.71734234" ry="0.911241047"></ellipse></g></svg><div class="wire"><i id="racwire">x9Kq/f2</i></div><span id="racsay">No idea</span></div>
+          <div class="phone"><b>Friend</b><div class="log" id="racfriend"><div class="them">meet me by the trash cans</div></div></div>
         </div>
       </a>
       <a class="gel" href="/projects/gelectron.html">
@@ -450,6 +485,50 @@ footer p{align-self:center}
           <rect fill="#ff6a1f" x="452" y="20" width="64" height="64" class="hop" style="rotate:24deg"/>
         </svg>
       </a>
+      <a class="notching" href="/projects/notching-it-up.html">
+        <div>
+          <h3>Notching it up</h3>
+          <p>Makes your MacBook's notch useful. Music, volume, files, and timers, right at the top of your screen.</p>
+          <small>Active. Swift, GPL-3.0. A fork of Boring Notch.</small>
+        </div>
+        <div class="mac" aria-hidden="true">
+          <div class="menu"><span>Finder</span><span>9:41</span></div>
+          <div class="file" id="file">pancakes.png</div>
+          <div class="notch" id="notch" data-show="song">
+            <div class="song"><span class="art"></span><span><b>Machine Love</b><span>Jamie Paige</span></span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="meter" id="track"></span></div>
+            <div class="sound"><span>Volume</span><span class="meter" id="loud"></span><span id="loudsay">40</span></div>
+            <div class="shelf"><span id="shelf">Drop it here</span><span id="airdrop">AirDrop</span></div>
+            <div class="timer"><b id="clock">25:00</b><span>Focus</span></div>
+          </div>
+        </div>
+      </a>
+      <a class="omni" href="/projects/omniemu.html">
+        <div>
+          <h3>OmniEmu 2.0</h3>
+          <p>All your emulators in one place. Install 20+ emulators, scan your ROMs, and launch games without opening 15 different apps.</p>
+          <small>Active, v0.3.2. TypeScript. Windows, macOS, and Linux.</small>
+        </div>
+        <div class="app" aria-hidden="true">
+          <div class="tabs"><b>OmniEmu</b><span class="on">Emulators</span><span>Library</span><em id="omnisay">12 installed</em></div>
+          <div class="screens" id="omni">
+            <div class="cards">
+              <div class="card done"><b>Dolphin</b><small>GameCube, Wii</small><u>Installed</u></div>
+              <div class="card done"><b>RPCS3</b><small>PlayStation 3</small><u>Installed</u></div>
+              <div class="card done"><b>PCSX2</b><small>PlayStation 2</small><u>Installed</u></div>
+              <div class="card done"><b>DuckStation</b><small>PlayStation 1</small><u>Installed</u></div>
+              <div class="card done"><b>MAME</b><small>Arcade</small><u>Installed</u></div>
+              <div class="card done"><b>PPSSPP</b><small>PSP</small><u>Installed</u></div>
+              <div class="card done"><b>melonDS</b><small>Nintendo DS</small><u>Installed</u></div>
+              <div class="card done"><b>Cemu</b><small>Wii U</small><u>Installed</u></div>
+              <div class="card done"><b>xemu</b><small>Original Xbox</small><u>Installed</u></div>
+              <div class="card done"><b>Vita3K</b><small>PS Vita</small><u>Installed</u></div>
+              <div class="card done"><b>mGBA</b><small>Game Boy, GBA</small><u>Installed</u></div>
+              <div class="card done"><b>RetroArch</b><small>Multi-system</small><u>Installed</u></div>
+            </div>
+            <div class="cards library"></div>
+          </div>
+        </div>
+      </a>
     </div>
 
     <section class="group">
@@ -466,6 +545,10 @@ footer p{align-self:center}
     <section class="group">
       <h3>Apps</h3>
       <ul>
+        <li><a href="/projects/omniemu.html"><b>OmniEmu 2.0</b><span>All your emulators in one place. Install 20+ emulators, scan your ROMs, and launch games.</span><small>v0.3.2, TypeScript</small></a></li>
+        <li><a href="/projects/gelectron.html"><b>Gelectron</b><span>Drop-in replacement for Electron that uses native web views instead of bundling Chromium.</span><small>Early, Rust, MIT</small></a></li>
+        <li><a href="https://diskettelabs.github.io/vanilla-site/"><b>Vanilla</b><span>The local interface for all flavors of AI. Chat privately with local and cloud models.</span><small>Unreleased, Gelectron</small></a></li>
+        <li><a href="/blog/2027-devlog.html#terraria"><b>Terraria Launcher</b><span>Keeps every version of Terraria you own in one place, and gives each playthrough its own saves and mods.</span><small>Not out yet, Rust</small></a></li>
         <li><a href="/projects/command-move.html"><b>CommandMove</b><span>True cut-and-paste for Finder on macOS. What Apple forgot to build.</span><small>Swift, MIT</small></a></li>
         <li><a href="/projects/notching-it-up.html"><b>Notching it up</b><span>Notch utility for macOS.</span><small>Swift, GPL-3.0</small></a></li>
         <li><a href="/projects/noto.html"><b>Noto</b><span>Note-taking app with AI built in. Actually good at organizing my chaos.</span><small>Flutter, MIT</small></a></li>
@@ -476,9 +559,12 @@ footer p{align-self:center}
     <section class="group">
       <h3>Web</h3>
       <ul>
+        <li><a href="/projects/raccoon.html"><b>Raccoon</b><span>A gentler social network I&#x27;m making with Owen. Short videos, posts, and encrypted chats.</span><small>Beta, Node.js</small></a></li>
+        <li><a href="/projects/fedl.html"><b>FEDL</b><span>The demon list for Geometry Dash. Ranked levels, run submissions, and a community of people way better at the game than me.</span><small>HTML, JS</small></a></li>
         <li><a href="/tone.html"><b>Tone</b><span>Grounded, real techniques for anxiety, spiraling, and ADHD paralysis, for when your brain&#x27;s signal is all noise.</span><small>HTML, self-care</small></a></li>
         <li><a href="/projects/issue-tracker.html"><b>Issue Tracker</b><span>Built my own issue tracker because why not. No frameworks, just raw determination.</span><small>Node.js, MIT</small></a></li>
         <li><a href="/avengers%20chaklist.html"><b>Avengers: Doomsday Watchlist</b><span>Track what to watch before the big one, with a little why for each pick.</span><small>HTML, checklist</small></a></li>
+        <li><a href="/experiments.html"><b>Internet History</b><span>From four computers to billions of devices. A timeline of the network that changed how we live, work, and think.</span><small>HTML, timeline</small></a></li>
       </ul>
     </section>
   </section>
@@ -498,6 +584,7 @@ footer p{align-self:center}
       <h2>Devlog</h2>
       <p class="sub">Things I've learned, broken, and fixed.</p>
       <ul class="rows">
+      <li><a href="/blog/2027-devlog.html"><b>Happy New Year, It&#x27;s 2027</b><span>I restyled this site, raccoon is in beta, and I&#x27;m making a Terraria launcher.</span><small>2027</small></a></li>
       <li><a href="/blog/diskette-devlog.html"><b>Focusing on Diskette Labs</b><span>It&#x27;s where my focus is now, but I&#x27;m still open to collaborations.</span><small>2026</small></a></li>
       <li><a href="/blog/gelectron-devlog.html"><b>Why I Built Gelectron</b><span>Electron bundles Chromium with every app. Native web views fix that.</span><small>2026</small></a></li>
       <li><a href="/blog/omniemu-devlog.html"><b>Why I Built OmniEmu</b><span>I got tired of opening 15 different emulator apps.</span><small>2026</small></a></li>
@@ -523,7 +610,6 @@ footer p{align-self:center}
     <footer>
       <ul>
         <li><a href="/colophon.html">Colophon</a></li>
-        <li><a href="/experiments.html">Internet History</a></li>
         <li><a href="/dashboard.html">System status</a></li>
         <li><a href="/redesign/hub.html">Redesigns</a></li>
         <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
@@ -551,7 +637,7 @@ footer p{align-self:center}
     requestAnimationFrame(open);
   }
 
-  /* ---- The OmniEmu, Gelectron and Vanilla tiles ---- */
+  /* ---- The project tiles ---- */
   const FLAVORS = [  // from Vanilla's own theme files
     ['Strawberry', '#c84e68', '#faf5f6', '#302426', '#efd2d9', '#e3d2d6'],
     ['Mint', '#3d876d', '#f2f7f5', '#222b27', '#cfe5db', '#d2dfd9'],
@@ -569,8 +655,9 @@ footer p{align-self:center}
   const omni = document.querySelector('.omni'), screens = $('omni'), say$ = $('omnisay');
   const van = document.querySelector('.van'), gel = document.querySelector('.gel'), vlog = $('vanchat'), glog = $('gelchat'), typed$ = $('typed');
   const scoop = document.querySelector('.scoop');
+  const rac = document.querySelector('.rac'), notching = document.querySelector('.notching');
   const belief = $('pancakes');
-  const seen = new Map([[van, false], [gel, false], [omni, false], [belief, false]]);
+  const seen = new Map([[van, false], [gel, false], [omni, false], [rac, false], [notching, false], [belief, false]]);
   let halted = false;
   const pauses = document.querySelectorAll('.pause');
   const flavor = i => {
@@ -669,6 +756,93 @@ footer p{align-self:center}
     }
   };
 
+  /* Raccoon: the message is only readable on the two phones */
+  const NOTES = [  // you, then your friend
+    ['meet me by the trash cans', 'bringing snacks'],
+    ['did you save me any pizza?', 'just the crust'],
+    ['is cereal soup?', 'obviously'],
+  ];
+  const SHRUGS = ['No idea', 'Nope', 'Huh?', "Can't read it"];
+  const junk = n => Array.from({ length: n }, () => pick([...'ABCDEFGHKMNPQRSTXYZabcdefghkmnpqrstxyz23456789+/='])).join('');
+  const look$ = (x, y) => { document.querySelector('.eyes').style.transform = `translate(${x}px,${y}px)`; };
+  const pass = async (text, from, to, way) => {    // way: 1 goes right, -1 goes left
+    const out = el('me', text); from.append(out);
+    await nap(rac, 750);
+    const wire = $('racwire'), reach = wire.parentElement.offsetWidth / 2 + 50;
+    wire.style.visibility = 'visible';
+    for (let i = 0; i <= 44; i++) {
+      const x = way * (i / 22 - 1);
+      wire.style.transform = `translateX(${x * reach}px)`; wire.textContent = i % 4 ? wire.textContent : junk(7);
+      look$(x * .55, .5);
+      if (i === 22) { $('racsay').textContent = pick(SHRUGS.filter(s => s !== $('racsay').textContent)); await nap(rac, 650); }
+      await nap(rac, 26);
+    }
+    wire.style.visibility = 'hidden';
+    const got = el('them', text); to.append(got);
+    const box = got.getBoundingClientRect(); got.style.width = Math.ceil(box.width) + 'px'; got.style.height = got.offsetHeight + 'px';
+    for (let i = 0; i <= text.length; i++) {       // unscrambles from left to right
+      got.textContent = text.slice(0, i) + text.slice(i).replace(/\S/g, () => junk(1));
+      await nap(rac, 30);
+    }
+    got.style.width = got.style.height = '';
+    look$(0, 0);
+    for (const l of [from, to]) while (l.children.length > 4) l.firstElementChild.remove();
+  };
+  const raccoon = async () => {
+    const you = $('racyou'), friend = $('racfriend');
+    await nap(rac, 1800);
+    you.replaceChildren(); friend.replaceChildren(); $('racwire').style.visibility = 'hidden'; $('racsay').textContent = 'The server';
+    for (let n = 0; ; n++) {
+      const [ask, reply] = NOTES[n % NOTES.length];
+      await pass(ask, you, friend, 1); await nap(rac, 900);
+      await pass(reply, friend, you, -1); await nap(rac, 2200);
+    }
+  };
+
+  /* Notching it up: a song, the volume keys, a file for AirDrop, then a timer */
+  const notch = async () => {
+    const n = $('notch'), file = $('file'), shelf = $('shelf'), drop = $('airdrop'), bars = document.querySelectorAll('.bars i');
+    const show = async (name, ms = 600) => { n.dataset.show = name; await nap(notching, ms); };
+    let played = 18, loud = 40;
+    for (;;) {
+      await show('song');
+      for (let i = 0; i < 26; i++) {
+        for (const b of bars) b.style.setProperty('--h', .2 + Math.random() * .8);
+        $('track').style.setProperty('--v', (played = played > 96 ? 4 : played + .6) + '%');
+        await nap(notching, 140);
+      }
+      await show('', 700);
+      await show('sound', 500);
+      const goal = loud > 60 ? 30 : 80;
+      while (loud !== goal) {
+        loud += goal > loud ? 10 : -10;
+        $('loud').style.setProperty('--v', loud + '%'); $('loudsay').textContent = loud;
+        await nap(notching, 190);
+      }
+      await nap(notching, 800);
+      await show('', 700);
+
+      file.style.translate = '14px -6px'; await nap(notching, 350);
+      n.dataset.show = 'shelf';
+      const a = file.getBoundingClientRect(), b = n.parentElement.getBoundingClientRect();
+      const slot = Math.min(320, b.width * .88) / 4;
+      file.style.translate = `${b.left + b.width / 2 - slot - a.left - a.width / 2 + 14}px -126px`;
+      await nap(notching, 450); shelf.textContent = ''; await nap(notching, 450);
+      file.style.scale = '.3'; file.style.opacity = 0; await nap(notching, 250);
+      shelf.textContent = 'pancakes.png'; shelf.className = 'full'; await nap(notching, 1000);
+      drop.textContent = 'Sending...'; await nap(notching, 1000);
+      drop.textContent = 'Sent'; drop.className = 'full'; await nap(notching, 1300);
+      await show('', 700);
+      shelf.textContent = 'Drop it here'; drop.textContent = 'AirDrop'; shelf.className = drop.className = '';
+      file.style.translate = ''; await nap(notching, 850); file.style.scale = ''; file.style.opacity = '';
+
+      $('clock').textContent = '25:00';
+      await show('timer', 900);
+      for (let s = 59; s > 55; s--) { $('clock').textContent = '24:' + s; await nap(notching, 1000); }
+      await show('', 900);
+    }
+  };
+
   /* ---- Pancakes against a waffle: three short acts that repeat ---- */
   const pile = $('pile'), waf = $('waf'), dough = $('dough'), slam = $('slam'), wins = $('wins');
   const running = new Set();
@@ -755,7 +929,7 @@ footer p{align-self:center}
       b.hidden = false;
       b.addEventListener('click', () => { halted = !halted; for (const x of pauses) x.textContent = halted ? 'Play animations' : 'Pause animations'; sync(); });
     }
-    vanilla(); gelectron(); omniemu(); breakfast();
+    raccoon(); vanilla(); gelectron(); notch(); omniemu(); breakfast();
   }
 
   /* ---- The picture letters ---- */

@@ -57,37 +57,49 @@
 </header>
 
 <main id="main">
-  <article class="wrap split post">
-    <div>
+  <article class="wrap post">
+    <section>
       <h2>The problem</h2>
-      <p>I play a lot of retro games. Like, a lot. And over the years I've collected a ridiculous number of emulators — Dolphin for GameCube, PCSX2 for PS2, PPSSPP for PSP, melonDS for DS, RetroArch for everything else. The problem wasn't that these emulators were bad. Most of them are incredible. The problem was that I had 15+ apps installed, each with their own UI, their own update cycle, and their own way of handling things.</p>
-      <p>Every time I wanted to play a game, I had to remember which emulator handled which system, open that specific app, navigate its interface, find my ROM, and then launch it. On a Tuesday night when I just wanted to play something, this was exhausting.</p>
-
+      <div>
+        <p>I play a lot of retro games. Like, a lot. And over the years I've collected a ridiculous number of emulators — Dolphin for GameCube, PCSX2 for PS2, PPSSPP for PSP, melonDS for DS, RetroArch for everything else. The problem wasn't that these emulators were bad. Most of them are incredible. The problem was that I had 15+ apps installed, each with their own UI, their own update cycle, and their own way of handling things.</p>
+        <p>Every time I wanted to play a game, I had to remember which emulator handled which system, open that specific app, navigate its interface, find my ROM, and then launch it. On a Tuesday night when I just wanted to play something, this was exhausting.</p>
+      </div>
+    </section>
+    <section>
       <h2>The idea</h2>
-      <p>The idea was simple: one app to rule them all. A single place where I could see all my emulators, all my ROMs, and launch anything with one click. No more guessing which emulator handles PS2. No more opening RetroArch just to find out it doesn't have the right core installed.</p>
-      <p>But it went further than just launching. I wanted the app to <strong>install</strong> emulators for me. On Mac especially, setting up emulators is a pain. You download a DMG, drag it to Applications, figure out which core to install, configure paths... it's a whole thing. I wanted one-click install. Download, configure, done.</p>
-
+      <div>
+        <p>The idea was simple: one app to rule them all. A single place where I could see all my emulators, all my ROMs, and launch anything with one click. No more guessing which emulator handles PS2. No more opening RetroArch just to find out it doesn't have the right core installed.</p>
+        <p>But it went further than just launching. I wanted the app to <strong>install</strong> emulators for me. On Mac especially, setting up emulators is a pain. You download a DMG, drag it to Applications, figure out which core to install, configure paths... it's a whole thing. I wanted one-click install. Download, configure, done.</p>
+      </div>
+    </section>
+    <section>
       <h2>The Mac problem</h2>
-      <p>This is where OmniEmu really shines. On Windows, you can just download an exe and run it. On Mac? It's a nightmare. Half the emulators don't have native Mac builds. The ones that do require Homebrew or manual compilation. RPCS3 doesn't even work on Mac. And don't get me started on trying to get Wii U emulators running.</p>
-      <p>I built OmniEmu specifically because there was nothing out there that handled this gracefully. EmuDeck is great for Steam Deck. LaunchBox is Windows-only and costs money. RetroArch is... RetroArch. Nobody was solving the "I just want to click install and play" problem on Mac.</p>
-
+      <div>
+        <p>This is where OmniEmu really shines. On Windows, you can just download an exe and run it. On Mac? It's a nightmare. Half the emulators don't have native Mac builds. The ones that do require Homebrew or manual compilation. RPCS3 doesn't even work on Mac. And don't get me started on trying to get Wii U emulators running.</p>
+        <p>I built OmniEmu specifically because there was nothing out there that handled this gracefully. EmuDeck is great for Steam Deck. LaunchBox is Windows-only and costs money. RetroArch is... RetroArch. Nobody was solving the "I just want to click install and play" problem on Mac.</p>
+      </div>
+    </section>
+    <section>
       <h2>What it became</h2>
-      <p>What started as "I'll just make a quick launcher" turned into a full Electron app with TypeScript, a custom ROM library scanner, game art scraping from SteamGridDB, RetroAchievements integration, controller navigation, cloud save sync via Syncthing, and support for 20+ emulators across three platforms.</p>
-      <p>Sometimes the best projects come from the most selfish reasons. I just wanted to play my games without opening 15 apps. Now everyone can.</p>
-
+      <div>
+        <p>What started as "I'll just make a quick launcher" turned into a full Electron app with TypeScript, a custom ROM library scanner, game art scraping from SteamGridDB, RetroAchievements integration, controller navigation, cloud save sync via Syncthing, and support for 20+ emulators across three platforms.</p>
+        <p>Sometimes the best projects come from the most selfish reasons. I just wanted to play my games without opening 15 apps. Now everyone can.</p>
+      </div>
+    </section>
+    <section>
       <h2>Lessons learned</h2>
-      <ul>
-        <li>Electron gets a lot of hate, but it genuinely works for cross-platform desktop apps</li>
-        <li>AppleScript is both powerful and infuriating at the same time</li>
-        <li>Building for Mac means dealing with Accessibility permissions, code signing, and notarization</li>
-        <li>The hardest part isn't the code — it's keeping up with emulator updates across 20+ projects</li>
-        <li>User feedback is worth more than any design document</li>
-      </ul>
-
-      <blockquote>The best tool is the one you build because nothing else does what you need.</blockquote>
-
-      <p><a href="/#devlog">Back to Devlog</a></p>
-    </div>
+      <div>
+        <ul>
+          <li>Electron gets a lot of hate, but it genuinely works for cross-platform desktop apps</li>
+          <li>AppleScript is both powerful and infuriating at the same time</li>
+          <li>Building for Mac means dealing with Accessibility permissions, code signing, and notarization</li>
+          <li>The hardest part isn't the code — it's keeping up with emulator updates across 20+ projects</li>
+          <li>User feedback is worth more than any design document</li>
+        </ul>
+      </div>
+    </section>
+    <blockquote>The best tool is the one you build because nothing else does what you need.</blockquote>
+    <p class="back"><a href="/#devlog">Back to Devlog</a></p>
   </article>
 </main>
 
@@ -100,7 +112,6 @@
   <footer class="wrap">
     <ul>
       <li><a href="/colophon.html">Colophon</a></li>
-      <li><a href="/experiments.html">Internet History</a></li>
       <li><a href="/dashboard.html">System status</a></li>
       <li><a href="/redesign/hub.html">Redesigns</a></li>
       <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
