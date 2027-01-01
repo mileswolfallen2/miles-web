@@ -10,239 +10,130 @@
   <meta property="og:description" content="The hardware and software I use daily — M4 MacBook Air, VS Code, opencode, Firefox, Brave, and more.">
   <meta property="og:image" content="https://milesallen.site/og.png">
   <meta property="og:url" content="https://milesallen.site/uses.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="projects/style.css">
-  <style>
-.article-header{padding:100px 0 40px;}
-.article-eyebrow{font-family:var(--font-pixel);font-size:10px;color:var(--tape);margin-bottom:12px;text-transform:uppercase;letter-spacing:.1em;}
-.article-date{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:8px;}
-.article-header h1{font-family:var(--font-pixel);font-size:clamp(24px,5vw,44px);line-height:1.2;margin-bottom:16px;transform:rotate(-1deg);transform-origin:left center;text-shadow:3px 3px 0 var(--accent),-2px -2px 0 var(--tape);animation:glitch 5s ease-in-out infinite;}
-@keyframes glitch{0%,90%,100%{text-shadow:3px 3px 0 var(--accent),-2px -2px 0 var(--tape);}92%{text-shadow:3px 3px 0 var(--red),-2px -2px 0 var(--accent);transform:rotate(-1deg) translateX(2px);}94%{text-shadow:3px 3px 0 var(--accent),-2px -2px 0 var(--red);transform:rotate(-1deg) translateX(-2px);}}
-.article-tagline{font-size:16px;color:var(--muted);max-width:600px;line-height:1.7;font-family:var(--font-mono);margin-bottom:24px;}
-.article-body{max-width:720px;}
-.article-body h2{font-family:var(--font-pixel);font-size:16px;color:var(--accent);margin:40px 0 16px;text-transform:uppercase;}
-.article-body h3{font-family:var(--font-mono);font-weight:700;font-size:16px;margin:32px 0 12px;color:var(--text);}
-.article-body p{font-size:14px;color:#ccc;line-height:1.9;font-family:var(--font-mono);margin-bottom:16px;}
-.article-body code{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:2px 6px;font-size:12px;font-family:var(--font-mono);}
-.article-body blockquote{border-left:3px solid var(--accent);padding:12px 20px;margin:24px 0;background:rgba(255,255,255,0.02);font-style:italic;color:var(--muted);font-family:var(--font-mono);font-size:13px;}
-.article-body ul{margin:12px 0 16px 20px;font-family:var(--font-mono);font-size:13px;color:#ccc;line-height:1.8;}
-.article-body ul li{margin-bottom:6px;}
-.article-body ul li::marker{color:var(--accent);}
-.article-body ul li strong{color:var(--text);}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:40px;text-decoration:none;transition:color .2s;}
-.back-link:hover{color:var(--accent);}
-
-  .setup-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:8px 0 36px;align-items:stretch;}
-  .setup-shot{display:flex;flex-direction:column;margin:0;overflow:hidden;background:#080808;border:1px solid rgba(255,255,255,.10);transition:border-color .25s,box-shadow .25s;}
-  .setup-shot:nth-child(n){transform:none;}
-  .setup-shot::before{display:none;}
-  .setup-shot:hover{border-color:rgba(255,61,154,.55);box-shadow:0 10px 28px rgba(0,0,0,.28);}
-  .setup-shot a{display:flex;align-items:center;justify-content:center;width:100%;height:220px;overflow:hidden;background:#080808;}
-  .setup-shot img{display:block;width:100%;height:100%;object-fit:contain;filter:none;transition:filter .25s;}
-  .setup-shot:hover img{filter:saturate(1.03);}
-  .setup-shot figcaption{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding:12px 14px;border-top:1px solid rgba(255,255,255,.10);font-family:var(--font-mono);font-size:10px;color:var(--muted);}
-  .setup-shot figcaption strong{color:var(--text);font-size:12px;}
-  .setup-specs{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:0;padding:0;list-style:none;}
-  .setup-specs li{line-height:1.45;}
-  .setup-specs li::before{content:'›';color:var(--accent);margin-right:5px;}
-  @media(max-width:640px){.setup-gallery{grid-template-columns:1fr;gap:18px;}.setup-shot a{height:auto;aspect-ratio:16/10}.setup-specs{grid-template-columns:1fr;}}
-  @media(prefers-reduced-motion:reduce){.setup-shot,.setup-shot img{transition:none}}
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover white">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
     </div>
-  </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="projects/fedl.html">FEDL</a>
-    <a href="projects/omniemu.html">OmniEmu</a>
-    <a href="projects/command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
   </nav>
-
-  <div class="container">
-    <nav>
-      <a href="index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-      <div class="nav-links">
-        <a href="index.html#about">About</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
-    </nav>
-
-    <section class="article-header">
-      <div class="breadcrumb">
-        <a href="index.html">Home</a>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        <span>Uses</span>
-      </div>
-      <div class="article-eyebrow">// THE SETUP</div>
-      <div class="article-date">2026</div>
-      <h1>What I Use</h1>
-      <p class="article-tagline">The hardware, software, and tools I reach for every day. No sponsors, no affiliate links — just what actually works for me.</p>
-    </section>
-
-    <section class="reveal">
-      <div class="article-body">
-        <h2>Hardware</h2>
-        <h3>MacBook Air M4 (2024)</h3>
-        <p>The 13-inch MacBook Air runs macOS 27.3 on Apple M4 with 16 GB of unified memory, a 256 GB SSD, and a 2940×1912 built-in Liquid Retina display. It stays completely fanless while handling VS Code, terminal sessions, Docker, browsers, and development previews. This is my primary workstation.</p>
-
-        <h3>HP ProBook 440 G7</h3>
-        <p>My mobile Linux rig runs Omarchy 4.5.0 on Intel Core i5-10210U. It has 8 GB of RAM, an approximately 236 GB disk, a 1366×768 display, and enough speed for writing, development, system experiments, and work away from the Mac. It is the keyboard-first environment I take with me.</p>
-
-        <h3>Google Pixel 8A</h3>
-        <p>Stock Google Android. No bloat, no nonsense. Does what a phone should do and stays out of the way.</p>
-
-        <h3>Steam Deck</h3>
-        <p>My portable testing rig. I use it for game dev testing, tinkering with Linux, and sometimes actual gaming. Surprisingly capable for a handheld.</p>
-
-        <h2>Software</h2>
-        <h3>Omarchy</h3>
-        <p>My preferred Linux setup on the HP ProBook. Omarchy gives me a polished, opinionated environment right away while still leaving plenty of room to install tools and make the system my own. It is the setup I reach for when I want to stay focused and move quickly.</p>
-
-        <h3>VS Code</h3>
-        <p>My main editor. Cursor's AI features are nice, but VS Code with the right extensions is unbeatable. I run the GitHub Copilot extension, ESLint, Prettier, and a handful of theme and icon packs. My config is mostly default — I don't spend time tweaking my editor, I spend time writing code.</p>
-
-        <h3>opencode</h3>
-        <p>The CLI tool I use for AI-assisted development. It runs in the terminal, integrates with my workflow, and doesn't try to replace my editor. I use it for refactoring, code review, and bouncing off ideas when I'm stuck.</p>
-
-        <h3>Brave</h3>
-        <p>My main browser. Fast, Chromium-based, and the built-in ad blocking means I don't need extensions for the basics. Shields Up mode is the default everywhere. I use it for everything — dev work, browsing, media, you name it.</p>
-
-        <h3>Firefox</h3>
-        <p>I keep Firefox around for testing and for a few extensions that work better in its ecosystem. The container tabs are great for separating work/personal stuff when I need it. Still respect what Mozilla does, just not my daily driver anymore.</p>
-
-        <h2>Terminal</h2>
-        <p><strong>Ghostty.</strong> Fast, native-style terminal that looks good out of the box. GPU-accelerated, no config nonsense. I keep my prompt clean with a few aliases and git integration — spent years customizing and realized I was just procrastinating.</p>
-
-        <h2>Linux</h2>
-        <p><strong>Omarchy</strong> on the HP ProBook is my current mobile Linux setup. The rest of my Linux experience has been useful too: <strong>Debian</strong> with <strong>KDE Plasma</strong> was solid and predictable, while <strong>Arch</strong> with <strong>Hyprland</strong> showed me how much I enjoy a tiling, keyboard-driven workflow. I use Linux to understand more about the machines I work on and to have another environment for development.</p>
-
-        <h2>macOS</h2>
-        <p>The MacBook Air is my primary desktop-class workstation. I use <strong>macOS</strong> for its polished ecosystem, battery life, and quiet performance, and I keep the setup straightforward. Terminal tools, VS Code, browsers, Git, Docker, and local servers cover most of my day-to-day work.</p>
-
-        <h2>Other Tools</h2>
-        <ul>
-          <li><strong>GitHub:</strong> Where everything lives. 147+ repos and counting.</li>
-          <li><strong>Git:</strong> For version control, branches, commits, pull requests, and keeping experiments recoverable.</li>
-          <li><strong>Docker:</strong> Useful for reproducible local environments and services that are easier to keep isolated.</li>
-          <li><strong>Cloudflare:</strong> DNS, domain management, and some worker scripts.</li>
-          <li><strong>Blender:</strong> For 3D modeling when I need it.</li>
-          <li><strong>Unity / Unreal:</strong> Game engines I dip into for prototypes.</li>
-        </ul>
-
-        <blockquote>The best tool is the one you don't notice using.</blockquote>
-
-        <div style="margin-top:40px;padding-top:20px;border-top:2px solid rgba(255,255,255,0.12);font-family:var(--font-mono);font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;">
-          <a href="now.html" style="color:var(--accent);text-decoration:none;">→ What I'm doing now</a>
-          <a href="colophon.html" style="color:var(--accent);text-decoration:none;">→ How this site is built</a>
-        </div>
-
-        <a href="index.html" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
-          Back to Home
-        </a>
-      </div>
-    </section>
-
-    <div class="setup-gallery reveal" aria-label="Screenshots of my desktop setups">
-      <figure class="setup-shot">
-        <a href="photos/Screenshot%202026-11-21%20at%209.18.07%E2%80%AFPM.png" target="_blank" rel="noopener" aria-label="Open the macOS setup screenshot">
-          <img src="photos/Screenshot%202026-11-21%20at%209.18.07%E2%80%AFPM.png" alt="macOS setup showing a colorful fastfetch system summary on the MacBook Air" loading="eager">
-        </a>
-        <figcaption>
-          <strong>MacBook Air M4 · macOS</strong>
-          <ul class="setup-specs">
-            <li>13-inch, M4</li>
-            <li>4.46 GHz CPU</li>
-            <li>16 GB unified memory</li>
-            <li>228 GB storage available</li>
-            <li>2940×1912 display</li>
-            <li>macOS 27.3</li>
-          </ul>
-        </figcaption>
-      </figure>
-
-      <figure class="setup-shot">
-        <a href="photos/screenshot-2026-11-21_21-16-34-about.png" target="_blank" rel="noopener" aria-label="Open the Omarchy setup screenshot">
-          <img src="photos/screenshot-2026-11-21_21-16-34-about.png" alt="Omarchy Linux setup showing system details for an HP ProBook" loading="eager">
-        </a>
-        <figcaption>
-          <strong>HP ProBook · Omarchy</strong>
-          <ul class="setup-specs">
-            <li>Intel Core i5-10210U</li>
-            <li>4.20 GHz CPU</li>
-            <li>16 GB DDR4 memory</li>
-            <li>236.46 GB disk</li>
-            <li>1366×768 display</li>
-            <li>Linux 7.2.15-1</li>
-          </ul>
-        </figcaption>
-      </figure>
+  <div class="wrap">
+    <h1>What I use</h1>
+    <div class="split">
+      <p class="facts">2026</p>
+      <p class="lead">The hardware, software, and tools I reach for every day. No sponsors, no affiliate links — just what actually works for me.</p>
     </div>
-
-    <footer>
-      <div class="footer-links" style="margin-bottom: 12px;">
-        <a href="uses.html" style="color:var(--muted);text-decoration:none;">Uses</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="now.html" style="color:var(--muted);text-decoration:none;">Now</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="colophon.html" style="color:var(--muted);text-decoration:none;">Colophon</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="experiments.html" style="color:var(--accent);text-decoration:none;">Internet History</a>
-      </div>
-      Built by Miles · 2026 · Powered by too much coffee and the Konami code
-    </footer>
   </div>
-<script src="projects/script.js"></script>
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.breadcrumb', { x: -30, opacity: 0, duration: 0.6 })
-      .from('.article-header h1', { y: 50, opacity: 0, duration: 0.8 }, '-=0.3')
-      .from('.article-tagline', { y: 30, opacity: 0, duration: 0.7 }, '-=0.4');
-    gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-    document.querySelectorAll('.article-body h2').forEach(title => {
-      gsap.from(title, { scrollTrigger: { trigger: title, start: 'top 85%' }, y: 30, opacity: 0, duration: 0.7, ease: 'power3.out' });
-    });
-    document.querySelectorAll('.article-body p, .article-body ul, .article-body blockquote').forEach(el => {
-      gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 88%' }, y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' });
-    });
-    gsap.from('footer', { scrollTrigger: { trigger: 'footer', start: 'top 95%' }, opacity: 0, duration: 0.8 });
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-  </script>
-<script>
-window.addEventListener('keydown',function(e){
-  if(e.key==='h'||e.key==='H')window.location.href='index.html';
-  if(e.key==='g'||e.key==='G')window.location.href='https://github.com/mileswolfallen2';
-});
-</script>
+</header>
+
+<main class="wrap about" id="main">
+  <div class="shots" role="group" aria-label="Screenshots of my desktop setups">
+    <figure style="--w:1.686">
+      <a href="/photos/Screenshot%202026-11-21%20at%209.18.07%E2%80%AFPM.png" target="_blank" rel="noopener" aria-label="Open the macOS setup screenshot"><img src="/photos/Screenshot%202026-11-21%20at%209.18.07%E2%80%AFPM.png" width="1440" height="854" alt="macOS setup showing a colorful fastfetch system summary on the MacBook Air"></a>
+      <figcaption><strong>MacBook Air M4, macOS</strong>
+        <ul><li>13-inch, M4</li><li>4.46 GHz CPU</li><li>16 GB unified memory</li><li>228 GB storage available</li><li>2940×1912 display</li><li>macOS 27.3</li></ul>
+      </figcaption>
+    </figure>
+    <figure style="--w:1.514">
+      <a href="/photos/screenshot-2026-11-21_21-16-34-about.png" target="_blank" rel="noopener" aria-label="Open the Omarchy setup screenshot"><img src="/photos/screenshot-2026-11-21_21-16-34-about.png" width="748" height="494" alt="Omarchy Linux setup showing system details for an HP ProBook"></a>
+      <figcaption><strong>HP ProBook, Omarchy</strong>
+        <ul><li>Intel Core i5-10210U</li><li>4.20 GHz CPU</li><li>16 GB DDR4 memory</li><li>236.46 GB disk</li><li>1366×768 display</li><li>Linux 7.2.15-1</li></ul>
+      </figcaption>
+    </figure>
+  </div>
+  <section class="split">
+    <h2>Hardware</h2>
+    <div>
+      <h3>MacBook Air M4 (2024)</h3>
+      <p>The 13-inch MacBook Air runs macOS 27.3 on Apple M4 with 16 GB of unified memory, a 256 GB SSD, and a 2940×1912 built-in Liquid Retina display. It stays completely fanless while handling VS Code, terminal sessions, Docker, browsers, and development previews. This is my primary workstation.</p>
+      <h3>HP ProBook 440 G7</h3>
+      <p>My mobile Linux rig runs Omarchy 4.5.0 on Intel Core i5-10210U. It has 8 GB of RAM, an approximately 236 GB disk, a 1366×768 display, and enough speed for writing, development, system experiments, and work away from the Mac. It is the keyboard-first environment I take with me.</p>
+      <h3>Google Pixel 8A</h3>
+      <p>Stock Google Android. No bloat, no nonsense. Does what a phone should do and stays out of the way.</p>
+      <h3>Steam Deck</h3>
+      <p>My portable testing rig. I use it for game dev testing, tinkering with Linux, and sometimes actual gaming. Surprisingly capable for a handheld.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>Software</h2>
+    <div>
+      <h3>Omarchy</h3>
+      <p>My preferred Linux setup on the HP ProBook. Omarchy gives me a polished, opinionated environment right away while still leaving plenty of room to install tools and make the system my own. It is the setup I reach for when I want to stay focused and move quickly.</p>
+      <h3>VS Code</h3>
+      <p>My main editor. Cursor's AI features are nice, but VS Code with the right extensions is unbeatable. I run the GitHub Copilot extension, ESLint, Prettier, and a handful of theme and icon packs. My config is mostly default — I don't spend time tweaking my editor, I spend time writing code.</p>
+      <h3>opencode</h3>
+      <p>The CLI tool I use for AI-assisted development. It runs in the terminal, integrates with my workflow, and doesn't try to replace my editor. I use it for refactoring, code review, and bouncing off ideas when I'm stuck.</p>
+      <h3>Brave</h3>
+      <p>My main browser. Fast, Chromium-based, and the built-in ad blocking means I don't need extensions for the basics. Shields Up mode is the default everywhere. I use it for everything — dev work, browsing, media, you name it.</p>
+      <h3>Firefox</h3>
+      <p>I keep Firefox around for testing and for a few extensions that work better in its ecosystem. The container tabs are great for separating work/personal stuff when I need it. Still respect what Mozilla does, just not my daily driver anymore.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>Terminal</h2>
+    <div>
+      <p><strong>Ghostty.</strong> Fast, native-style terminal that looks good out of the box. GPU-accelerated, no config nonsense. I keep my prompt clean with a few aliases and git integration — spent years customizing and realized I was just procrastinating.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>Linux</h2>
+    <div>
+      <p><strong>Omarchy</strong> on the HP ProBook is my current mobile Linux setup. The rest of my Linux experience has been useful too: <strong>Debian</strong> with <strong>KDE Plasma</strong> was solid and predictable, while <strong>Arch</strong> with <strong>Hyprland</strong> showed me how much I enjoy a tiling, keyboard-driven workflow. I use Linux to understand more about the machines I work on and to have another environment for development.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>macOS</h2>
+    <div>
+      <p>The MacBook Air is my primary desktop-class workstation. I use <strong>macOS</strong> for its polished ecosystem, battery life, and quiet performance, and I keep the setup straightforward. Terminal tools, VS Code, browsers, Git, Docker, and local servers cover most of my day-to-day work.</p>
+    </div>
+  </section>
+  <section class="split">
+    <h2>Other tools</h2>
+    <div>
+      <dl class="facet">
+        <div><dt>GitHub</dt><dd>Where everything lives. 147+ repos and counting.</dd></div>
+        <div><dt>Git</dt><dd>For version control, branches, commits, pull requests, and keeping experiments recoverable.</dd></div>
+        <div><dt>Docker</dt><dd>Useful for reproducible local environments and services that are easier to keep isolated.</dd></div>
+        <div><dt>Cloudflare</dt><dd>DNS, domain management, and some worker scripts.</dd></div>
+        <div><dt>Blender</dt><dd>For 3D modeling when I need it.</dd></div>
+        <div><dt>Unity / Unreal</dt><dd>Game engines I dip into for prototypes.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="split">
+    <blockquote>The best tool is the one you don't notice using.</blockquote>
+    <ul class="rows short">
+      <li><a href="/now.html"><b>What I'm doing now</b></a></li>
+      <li><a href="/colophon.html"><b>How this site is built</b></a></li>
+      <li><a href="/"><b>Back to home</b></a></li>
+    </ul>
+  </div>
+</main>
+
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/experiments.html">Internet History</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 </body>
 </html>
