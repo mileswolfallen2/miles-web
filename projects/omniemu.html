@@ -9,349 +9,285 @@
   <meta property="og:title" content="OmniEmu 2.0 | Miles Wolf Allen">
   <meta property="og:description" content="Cross-platform emulator manager, game launcher, and ROM library. Install 20+ emulators with one click.">
   <meta property="og:image" content="https://milesallen.site/og.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <style>
+/* OmniEmu: a small copy of the app, in its own colours */
+.app{background:#12121a;color:#f0f0f5;border:1px solid #33334a;border-radius:16px;padding:12px;font-size:14px;line-height:1.3}
+.tabs{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.tabs b{font-size:16px;margin-right:8px}
+.tabs span{padding:6px 11px;border-radius:10px;color:#a9a9c0;transition:background .2s}
+.tabs .on{background:#6a48f0;color:#fff}
+.tabs em{margin-left:auto;font-style:normal;color:#a9a9c0;white-space:nowrap}
+.screens{display:grid}
+.cards{grid-area:1/1;display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;transition:opacity .25s}
+.screens.lib .cards:first-child,.screens:not(.lib) .library{opacity:0}
+.card{position:relative;background:#1a1a25;border-radius:10px;padding:10px 11px 9px;box-shadow:0 0 0 1px #2b2b3d;overflow:hidden}
+.card.at{box-shadow:0 0 0 2px #9b80ff}
+.card b{display:block;font-size:15px;white-space:nowrap}
+.card small{display:block;margin:0!important;font-size:13px!important;font-weight:400!important;color:#a9a9c0;white-space:nowrap}
+.card u{display:block;text-decoration:none;margin-top:8px;font-weight:600;font-size:13px;color:#b9a6ff;white-space:nowrap}
+.card.done u{color:#34d399}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:#7c5cfc}
+.card.done::after{background:none}
+.game{border-radius:10px;padding:10px 11px;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:flex-end;min-height:60px;background:var(--g)}
+.game.chosen{box-shadow:0 0 0 3px #fff}
+.pop{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(16px) scale(.94);opacity:0}}
+@media(min-width:561px) and (max-width:1120px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card:nth-child(n+10){display:none}}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(n+7){display:none}.tabs b{display:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.app+.pause{margin-top:8px}
+  </style>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover black">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <div class="title" style="--ems:7.51"><h1>OmniEmu 2.0</h1></div>
+    <div class="split">
+      <div>
+        <p class="lead">All your games. One place. A cross-platform emulator manager, game launcher, and ROM library for Windows, macOS, and Linux.</p>
+        <p class="facts">Active development, v0.3.2. TypeScript, MIT License.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/mileswolfallen2/OmniEmu2.0" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="https://om.milesallen.site" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+      <div>
+        <!-- The same little app as the homepage tile -->
+        <div class="app" aria-hidden="true">
+          <div class="tabs"><b>OmniEmu</b><span class="on">Emulators</span><span>Library</span><em id="omnisay">12 installed</em></div>
+          <div class="screens" id="omni">
+            <div class="cards">
+              <div class="card done"><b>Dolphin</b><small>GameCube, Wii</small><u>Installed</u></div>
+              <div class="card done"><b>RPCS3</b><small>PlayStation 3</small><u>Installed</u></div>
+              <div class="card done"><b>PCSX2</b><small>PlayStation 2</small><u>Installed</u></div>
+              <div class="card done"><b>DuckStation</b><small>PlayStation 1</small><u>Installed</u></div>
+              <div class="card done"><b>MAME</b><small>Arcade</small><u>Installed</u></div>
+              <div class="card done"><b>PPSSPP</b><small>PSP</small><u>Installed</u></div>
+              <div class="card done"><b>melonDS</b><small>Nintendo DS</small><u>Installed</u></div>
+              <div class="card done"><b>Cemu</b><small>Wii U</small><u>Installed</u></div>
+              <div class="card done"><b>xemu</b><small>Original Xbox</small><u>Installed</u></div>
+              <div class="card done"><b>Vita3K</b><small>PS Vita</small><u>Installed</u></div>
+              <div class="card done"><b>mGBA</b><small>Game Boy, GBA</small><u>Installed</u></div>
+              <div class="card done"><b>RetroArch</b><small>Multi-system</small><u>Installed</u></div>
+            </div>
+            <div class="cards library"></div>
+          </div>
+        </div>
+        <button class="pause" type="button" hidden>Pause animation</button>
+      </div>
     </div>
   </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="../index.html">Home</a>
-    <a href="fedl.html">FEDL</a>
-    <a href="omniemu.html" class="active">OmniEmu</a>
-    <a href="command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
-  </nav>
+</header>
 
-  <div class="container">
-    <nav>
-      <a href="../index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-      <div class="nav-links">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
-      </div>
-    </nav>
+<main class="wrap" id="main">
+  <section class="part" id="numbers" aria-label="GitHub numbers" hidden>
+    <dl class="nums">
+      <div hidden><dt>Stars</dt><dd id="gh-stars"></dd></div>
+      <div hidden><dt>Forks</dt><dd id="gh-forks"></dd></div>
+      <div hidden><dt>Issues</dt><dd id="gh-issues"></dd></div>
+      <div class="word" hidden><dt>Language</dt><dd id="gh-lang"></dd></div>
+    </dl>
+  </section>
 
-    <section class="project-hero">
-      <div class="breadcrumb">
-        <a href="../index.html">Home</a>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        <span>OmniEmu 2.0</span>
-      </div>
+  <section class="part">
+    <h2>Features</h2>
+    <p class="sub">Everything you need to manage your game library</p>
+    <dl class="facet">
+      <div><dt>One-click emulator setup</dt><dd>Download, install, and auto-configure 20+ emulators from inside the app. No terminal required.</dd></div>
+      <div><dt>ROM library</dt><dd>Scan your ROMs, browse by platform, and launch games directly from a unified library.</dd></div>
+      <div><dt>Game art scraping</dt><dd>Automatically fetches covers, screenshots, and metadata from SteamGridDB and libretro-thumbnails.</dd></div>
+      <div><dt>RetroAchievements</dt><dd>View per-game achievements in the game detail modal. Supports RetroArch, PCSX2, DuckStation, and more.</dd></div>
+      <div><dt>Controller navigation</dt><dd>Navigate the entire UI with a gamepad. Apply PS/Xbox-aware controller bindings to installed emulators.</dd></div>
+      <div><dt>Cloud sync</dt><dd>Sync save files between devices with built-in Syncthing integration. BIOS manager included.</dd></div>
+      <div><dt>Decomp projects</dt><dd>Install and manage PC port projects like Ship of Harkinian, SM64, and more.</dd></div>
+      <div><dt>Light &amp; dark mode</dt><dd>Choose your theme or follow system preference. Cross-platform with identical experience everywhere.</dd></div>
+    </dl>
+  </section>
 
-      <h1>OmniEmu 2.0</h1>
-      <p class="tagline">All your games. One place. A cross-platform emulator manager, game launcher, and ROM library for Windows, macOS, and Linux.</p>
+  <section class="part">
+    <h2>Supported emulators</h2>
+    <p class="sub">20+ emulators across Windows, macOS, and Linux</p>
+    <div class="scroll pin" tabindex="0" role="region" aria-label="Supported emulators">
+      <table>
+        <thead>
+          <tr><th>Emulator</th><th>Systems</th><th>Windows</th><th>macOS</th><th>Linux</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dolphin</td><td>GameCube, Wii</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>RPCS3</td><td>PlayStation 3</td><td class="check">Yes</td><td class="cross">No</td><td class="check">Yes</td></tr>
+          <tr><td>Eden</td><td>Nintendo Switch</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>PCSX2</td><td>PlayStation 2</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>DuckStation</td><td>PlayStation 1</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Mednafen</td><td>PS1, PC Engine, Lynx, Neo Geo Pocket</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>MAME</td><td>Arcade</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>PPSSPP</td><td>PSP</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>melonDS</td><td>Nintendo DS</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Flycast</td><td>Dreamcast, Naomi</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Cemu</td><td>Wii U</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>xemu</td><td>Original Xbox</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Vita3K</td><td>PS Vita</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Azahar</td><td>Nintendo 3DS</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Project64</td><td>Nintendo 64</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td></tr>
+          <tr><td>Snes9x</td><td>SNES</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>mGBA</td><td>Game Boy, GBA</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>Mesen2</td><td>NES, SNES, GB, GBA, PC Engine</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+          <tr><td>RetroArch</td><td>Multi-system</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-      <div class="project-meta-bar">
-        <a href="https://github.com/mileswolfallen2/OmniEmu2.0" class="meta-chip primary" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-          View on GitHub
-        </a>
-        <a href="https://om.milesallen.site" class="meta-chip" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-          Website
-        </a>
-        <span class="meta-chip" style="border-color: var(--green); color: var(--green);">Active Development</span>
-        <span class="meta-chip">TypeScript</span>
-        <span class="meta-chip">MIT License</span>
-        <span class="meta-chip">v0.3.2</span>
-      </div>
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-value accent" id="gh-stars">--</div>
-          <div class="stat-label">Stars</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value green" id="gh-forks">--</div>
-          <div class="stat-label">Forks</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value orange" id="gh-issues">--</div>
-          <div class="stat-label">Issues</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="gh-lang">--</div>
-          <div class="stat-label">Language</div>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>How it compares</h2>
+    <p class="sub">OmniEmu vs other emulator managers</p>
+    <div class="scroll pin" tabindex="0" role="region" aria-label="How it compares">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>OmniEmu</th><th>EmuDeck</th><th>LaunchBox</th><th>RetroArch</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cross-platform</td><td class="check">Win/Mac/Linux</td><td class="check">Win/Mac/Linux/SteamOS</td><td class="cross">Windows only</td><td class="check">Win/Mac/Linux</td></tr>
+          <tr><td>One-click emulator install</td><td class="check">Yes</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td></tr>
+          <tr><td>ROM library browsing</td><td class="check">Yes</td><td class="cross">No</td><td class="check">Yes</td><td class="cross">No</td></tr>
+          <tr><td>Auto game art scraping</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Paid</td><td class="cross">No</td></tr>
+          <tr><td>RetroAchievements</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td><td class="check">Yes</td></tr>
+          <tr><td>Controller navigation</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td><td class="check">Yes</td></tr>
+          <tr><td>Cloud save sync</td><td class="check">Yes</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td></tr>
+          <tr><td>Decomp project installer</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td><td class="cross">No</td></tr>
+          <tr><td>Free &amp; open source</td><td class="check">Yes</td><td class="check">Yes</td><td class="cross">Paid</td><td class="check">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Features</h2>
-      <p class="section-subtitle">Everything you need to manage your game library</p>
+  <section class="part">
+    <h2>Tech stack</h2>
+    <ul class="stack"><li>TypeScript (91.4%)</li><li>CSS (6.8%)</li><li>JavaScript (0.8%)</li><li>Shell (0.6%)</li><li>Python (0.2%)</li><li>HTML (0.1%)</li><li>Vite</li><li>Electron</li></ul>
+  </section>
 
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            One-Click Emulator Setup
-          </h3>
-          <p>Download, install, and auto-configure 20+ emulators from inside the app. No terminal required.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            ROM Library
-          </h3>
-          <p>Scan your ROMs, browse by platform, and launch games directly from a unified library.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
-            Game Art Scraping
-          </h3>
-          <p>Automatically fetches covers, screenshots, and metadata from SteamGridDB and libretro-thumbnails.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            RetroAchievements
-          </h3>
-          <p>View per-game achievements in the game detail modal. Supports RetroArch, PCSX2, DuckStation, and more.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
-            Controller Navigation
-          </h3>
-          <p>Navigate the entire UI with a gamepad. Apply PS/Xbox-aware controller bindings to installed emulators.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-            Cloud Sync
-          </h3>
-          <p>Sync save files between devices with built-in Syncthing integration. BIOS manager included.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-            Decomp Projects
-          </h3>
-          <p>Install and manage PC port projects like Ship of Harkinian, SM64, and more.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            Light & Dark Mode
-          </h3>
-          <p>Choose your theme or follow system preference. Cross-platform with identical experience everywhere.</p>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>Quick start</h2>
+    <p>Download the latest release for your platform, launch OmniEmu, install an emulator from the Library, set your ROMs directory, and start playing.</p>
+    <pre class="code scroll" tabindex="0" role="region" aria-label="Install commands"><code><span class="comment"># macOS</span>
+sudo xattr -rd com.apple.quarantine /Applications/OmniEmu.app
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Supported Emulators</h2>
-      <p class="section-subtitle">20+ emulators across Windows, macOS, and Linux</p>
+<span class="comment"># Linux</span>
+chmod +x OmniEmu*.AppImage &amp;&amp; ./OmniEmu*.AppImage
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr><th>Emulator</th><th>Systems</th><th>Windows</th><th>macOS</th><th>Linux</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Dolphin</td><td>GameCube, Wii</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>RPCS3</td><td>PlayStation 3</td><td class="check">Yes</td><td class="cross">No</td><td class="check">Yes</td></tr>
-            <tr><td>Eden</td><td>Nintendo Switch</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>PCSX2</td><td>PlayStation 2</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>DuckStation</td><td>PlayStation 1</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Mednafen</td><td>PS1, PC Engine, Lynx, Neo Geo Pocket</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>MAME</td><td>Arcade</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>PPSSPP</td><td>PSP</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>melonDS</td><td>Nintendo DS</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Flycast</td><td>Dreamcast, Naomi</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Cemu</td><td>Wii U</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>xemu</td><td>Original Xbox</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Vita3K</td><td>PS Vita</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Azahar</td><td>Nintendo 3DS</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Project64</td><td>Nintendo 64</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td></tr>
-            <tr><td>Snes9x</td><td>SNES</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>mGBA</td><td>Game Boy, GBA</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>Mesen2</td><td>NES, SNES, GB, GBA, PC Engine</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-            <tr><td>RetroArch</td><td>Multi-system</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Yes</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<span class="comment"># Build from source</span>
+npm install
+npm run start</code></pre>
+  </section>
+</main>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">How It Compares</h2>
-      <p class="section-subtitle">OmniEmu vs other emulator managers</p>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr><th>Feature</th><th>OmniEmu</th><th>EmuDeck</th><th>LaunchBox</th><th>RetroArch</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Cross-platform</td><td class="check">Win/Mac/Linux</td><td class="check">Win/Mac/Linux/SteamOS</td><td class="cross">Windows only</td><td class="check">Win/Mac/Linux</td></tr>
-            <tr><td>One-click emulator install</td><td class="check">Yes</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td></tr>
-            <tr><td>ROM library browsing</td><td class="check">Yes</td><td class="cross">No</td><td class="check">Yes</td><td class="cross">No</td></tr>
-            <tr><td>Auto game art scraping</td><td class="check">Yes</td><td class="check">Yes</td><td class="check">Paid</td><td class="cross">No</td></tr>
-            <tr><td>RetroAchievements</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td><td class="check">Yes</td></tr>
-            <tr><td>Controller navigation</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td><td class="check">Yes</td></tr>
-            <tr><td>Cloud save sync</td><td class="check">Yes</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td></tr>
-            <tr><td>Decomp project installer</td><td class="check">Yes</td><td class="cross">No</td><td class="cross">No</td><td class="cross">No</td></tr>
-            <tr><td>Free & open source</td><td class="check">Yes</td><td class="check">Yes</td><td class="cross">Paid</td><td class="check">Yes</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<div class="next"><a href="/projects/gelectron.html"><b>Next: Gelectron</b></a></div>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Tech Stack</h2>
-      <div class="tech-stack">
-        <span class="tech-badge">TypeScript (91.4%)</span>
-        <span class="tech-badge">CSS (6.8%)</span>
-        <span class="tech-badge">JavaScript (0.8%)</span>
-        <span class="tech-badge">Shell (0.6%)</span>
-        <span class="tech-badge">Python (0.2%)</span>
-        <span class="tech-badge">HTML (0.1%)</span>
-        <span class="tech-badge">Vite</span>
-        <span class="tech-badge">Electron</span>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Quick Start</h2>
-      <div class="desc-text">
-        <p>Download the latest release for your platform, launch OmniEmu, install an emulator from the Library, set your ROMs directory, and start playing.</p>
-      </div>
-      <div class="code-block">
-        <span class="comment"># macOS</span><br>
-        sudo xattr -rd com.apple.quarantine /Applications/OmniEmu.app<br><br>
-        <span class="comment"># Linux</span><br>
-        chmod +x OmniEmu*.AppImage && ./OmniEmu*.AppImage<br><br>
-        <span class="comment"># Build from source</span><br>
-        <span class="cmd">npm install</span><br>
-        <span class="cmd">npm run start</span>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footer-links" style="margin-bottom: 12px;">
-        <a href="../uses.html" style="color:var(--muted);text-decoration:none;">Uses</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../now.html" style="color:var(--muted);text-decoration:none;">Now</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../colophon.html" style="color:var(--muted);text-decoration:none;">Colophon</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../experiments.html" style="color:var(--accent);text-decoration:none;">Internet History</a>
-      </div>
-      Built by Miles · 2026 · Powered by too much coffee and the Konami code
-    </footer>
-  </div>
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/experiments.html">Internet History</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 <script>
-    fetch('https://api.github.com/repos/mileswolfallen2/OmniEmu2.0')
-      .then(r => r.json())
-      .then(d => {
-        if (d.stargazers_count != null) document.getElementById('gh-stars').textContent = d.stargazers_count;
-        if (d.forks_count != null) document.getElementById('gh-forks').textContent = d.forks_count;
-        if (d.open_issues_count != null) document.getElementById('gh-issues').textContent = d.open_issues_count;
-        if (d.language) document.getElementById('gh-lang').textContent = d.language;
-      })
-      .catch(() => {});
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+{
+  const $ = id => document.getElementById(id);
+
+  /* ---- Live GitHub numbers. Each one stays hidden until it loads. ---- */
+  const fill = (id, value) => {
+    if (value == null || value === '') return;
+    $(id).textContent = value; $(id).parentElement.hidden = false; $('numbers').hidden = false;
+  };
+  fetch('https://api.github.com/repos/mileswolfallen2/OmniEmu2.0')
+    .then(r => r.json())
+    .then(d => {
+      fill('gh-stars', d.stargazers_count);
+      fill('gh-forks', d.forks_count);
+      fill('gh-issues', d.open_issues_count);
+      fill('gh-lang', d.language);
+    })
+    .catch(() => {});
+
+  /* ---- The OmniEmu animation, copied from the homepage tile ---- */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const omni = document.querySelector('.app'), screens = $('omni'), say$ = $('omnisay'), pause = document.querySelector('.pause');
+  let seen = false, halted = false;
+  // Waits, and keeps waiting while the app is off screen, paused, or the tab is hidden.
+  const nap = async (tile, ms) => {
+    do await new Promise(r => setTimeout(r, ms)); while ((ms = 150) && (!seen || halted || document.hidden));
+  };
+  const el = (kind, text = '') => { const d = document.createElement('div'); d.className = kind + ' pop'; d.textContent = text; return d; };
+  const SYSTEMS = [['GameCube', '#5b3df0'], ['PlayStation 3', '#1f2f8f'], ['PlayStation 2', '#0038ff'], ['PlayStation 1', '#55556e'], ['Arcade', '#b3261e'], ['PSP', '#2b2b3d'],
+    ['Nintendo DS', '#0b6e99'], ['Wii U', '#00707a'], ['Xbox', '#1d7a3a'], ['PS Vita', '#2746b8'], ['Game Boy', '#6b6a1f'], ['SNES', '#7a3f9d']];
+  const tab = name => document.querySelectorAll('.tabs span').forEach(t => t.classList.toggle('on', t.textContent === name));
+  const install = async card => {
+    const label = card.querySelector('u');
+    for (let p = 0; p < 100; p = Math.min(100, p + 6 + Math.random() * 14)) {
+      card.style.setProperty('--p', p + '%'); label.textContent = `Downloading ${Math.round(p)}%`;
+      await nap(omni, 70);
+    }
+    label.textContent = 'Installed'; card.classList.add('done');
+  };
+  const omniemu = async () => {
+    const library = screens.querySelector('.library');
+    for (;;) {
+      await nap(omni, 3600);
+      const cards = [...screens.querySelectorAll('.card')].filter(c => c.offsetParent);   // phones show fewer
+      screens.classList.remove('lib'); tab('Emulators');
+      for (const c of screens.querySelectorAll('.card')) { c.className = 'card'; c.style.removeProperty('--p'); c.querySelector('u').textContent = 'Install'; }
+      say$.textContent = '0 installed';
+      await nap(omni, 900);
+      let done = 0;
+      const jobs = [];
+      for (const c of cards) {
+        c.classList.add('at');
+        await nap(omni, 300);
+        jobs.push(install(c).then(() => { say$.textContent = `${++done} installed`; }));
+        c.classList.remove('at');
+      }
+      await Promise.all(jobs);
+      await nap(omni, 1300);
+      tab('Library'); library.replaceChildren(); screens.classList.add('lib'); say$.textContent = 'Scanning for games...';
+      await nap(omni, 900);
+      for (const [name, colour] of SYSTEMS.slice(0, cards.length)) {
+        const g = el('game', name); g.style.setProperty('--g', colour); library.append(g);
+        await nap(omni, 110);
+      }
+      say$.textContent = 'All in one place';
+      await nap(omni, 900);
+      const choice = pick([...library.children]); choice.classList.add('chosen'); say$.textContent = 'Launching...';
+    }
+  };
+  if (!still.matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; }, { threshold: .35 }).observe(omni);
+    pause.hidden = false;
+    pause.addEventListener('click', () => { halted = !halted; pause.textContent = halted ? 'Play animation' : 'Pause animation'; });
+    omniemu();
+  }
+}
 </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero entrance
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.breadcrumb', { x: -30, opacity: 0, duration: 0.6 })
-      .from('.project-hero h1', { y: 50, opacity: 0, duration: 0.8 }, '-=0.3')
-      .from('.tagline', { y: 30, opacity: 0, duration: 0.7 }, '-=0.4')
-      .from('.meta-chip', { y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.06 }, '-=0.3')
-      .from('.stats-bar', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
-      .from('.stat-item', { y: 20, opacity: 0, scale: 0.9, duration: 0.4, stagger: 0.08, ease: 'back.out(1.5)' }, '-=0.3');
-
-    // Nav entrance
-    gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-
-    // Section titles
-    document.querySelectorAll('.section-title').forEach(title => {
-      gsap.from(title, {
-        scrollTrigger: { trigger: title, start: 'top 85%' },
-        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'
-      });
-    });
-
-    // Section dividers
-    document.querySelectorAll('.section-divider').forEach(div => {
-      gsap.from(div, {
-        scrollTrigger: { trigger: div, start: 'top 90%' },
-        width: 0, duration: 0.6, ease: 'power2.out'
-      });
-    });
-
-    // Feature cards stagger
-    document.querySelectorAll('.feature-grid').forEach(grid => {
-      gsap.from(grid.querySelectorAll('.feature-card'), {
-        scrollTrigger: { trigger: grid, start: 'top 85%' },
-        y: 50, opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.1, ease: 'power3.out'
-      });
-    });
-
-    // Tech badges
-    document.querySelectorAll('.tech-stack').forEach(stack => {
-      gsap.from(stack.querySelectorAll('.tech-badge'), {
-        scrollTrigger: { trigger: stack, start: 'top 88%' },
-        y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.05, ease: 'back.out(1.5)'
-      });
-    });
-
-    // Tables
-    document.querySelectorAll('.table-wrapper').forEach(wrapper => {
-      gsap.from(wrapper, {
-        scrollTrigger: { trigger: wrapper, start: 'top 85%' },
-        y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
-      });
-    });
-
-    // Code blocks
-    document.querySelectorAll('code-block').forEach(block => {
-      gsap.from(block, {
-        scrollTrigger: { trigger: block, start: 'top 88%' },
-        y: 30, opacity: 0, duration: 0.6, ease: 'power3.out'
-      });
-    });
-
-    // Footer
-    gsap.from('footer', {
-      scrollTrigger: { trigger: 'footer', start: 'top 95%' },
-      opacity: 0, duration: 0.8
-    });
-
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-  </script>
-  <script src="script.js"></script>
 </body>
 </html>

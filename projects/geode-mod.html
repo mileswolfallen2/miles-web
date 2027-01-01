@@ -9,276 +9,125 @@
   <meta property="og:title" content="Geode Mod | Miles Wolf Allen">
   <meta property="og:description" content="A mod for Geometry Dash built with the Geode mod loader.">
   <meta property="og:image" content="https://milesallen.site/og.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <div class="title" style="--ems:9.9"><h1>FEDL Geode Mod</h1></div>
+    <div class="split">
+      <p class="lead">Official FEDL mod for Geometry Dash using the Geode modding framework. View the ranked demon list, play roulette, and detect banned mods in-game.</p>
+      <div>
+        <p class="facts">Work in progress. C++, MIT License.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/mileswolfallen2/FEDL-Geode-mod" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="../index.html">Home</a>
-    <a href="fedl.html">FEDL</a>
-    <a href="geode-mod.html" class="active">Geode Mod</a>
-    <a href="command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
-  </nav>
+</header>
 
-  <div class="container">
-    <nav>
-      <a href="../index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-      <div class="nav-links">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
-      </div>
-    </nav>
+<main class="wrap" id="main">
+  <section class="part" id="numbers" aria-label="GitHub numbers" hidden>
+    <dl class="nums">
+      <div hidden><dt>Stars</dt><dd id="gh-stars"></dd></div>
+      <div hidden><dt>Forks</dt><dd id="gh-forks"></dd></div>
+      <div hidden><dt>Issues</dt><dd id="gh-issues"></dd></div>
+      <div class="word" hidden><dt>Language</dt><dd id="gh-lang"></dd></div>
+    </dl>
+  </section>
 
-    <section class="project-hero">
-      <div class="breadcrumb">
-        <a href="../index.html">Home</a>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        <span>FEDL Geode Mod</span>
-      </div>
+  <section class="part">
+    <h2>Features</h2>
+    <dl class="facet">
+      <div><dt>Integrated login</dt><dd>Login and signup with your FEDL account directly inside Geometry Dash.</dd></div>
+      <div><dt>Demon list</dt><dd>View the complete ranked demon list with filtering, right inside the game.</dd></div>
+      <div><dt>Roulette</dt><dd>Play demon roulette to randomly select a level from the list to attempt.</dd></div>
+      <div><dt>Mod ban detection</dt><dd>Configurable list of banned mods that logs warnings when they are detected running.</dd></div>
+    </dl>
+  </section>
 
-      <h1>FEDL Geode Mod</h1>
-      <p class="tagline">Official FEDL mod for Geometry Dash using the Geode modding framework. View the ranked demon list, play roulette, and detect banned mods in-game.</p>
+  <section class="part">
+    <h2>Settings</h2>
+    <p>Configure the mod in Geode mod settings:</p>
+    <dl class="facet">
+      <div><dt>FEDL API URL</dt><dd>Base URL for FEDL API (default: <code>https://fedl.site</code>)</dd></div>
+      <div><dt>Mod ban list</dt><dd>Comma-separated list of mod names to detect and warn about.</dd></div>
+      <div><dt>Auto login</dt><dd>Automatically log in using saved credentials on game launch.</dd></div>
+    </dl>
+  </section>
 
-      <div class="project-meta-bar">
-        <a href="https://github.com/mileswolfallen2/FEDL-Geode-mod" class="meta-chip primary" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-          View on GitHub
-        </a>
-        <span class="meta-chip" style="border-color: #f59e0b; color: #f59e0b;">WIP</span>
-        <span class="meta-chip">C++</span>
-        <span class="meta-chip">MIT License</span>
-      </div>
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-value accent" id="gh-stars">--</div>
-          <div class="stat-label">Stars</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value green" id="gh-forks">--</div>
-          <div class="stat-label">Forks</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value orange" id="gh-issues">--</div>
-          <div class="stat-label">Issues</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="gh-lang">--</div>
-          <div class="stat-label">Language</div>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>API integration</h2>
+    <p>Connects to the FEDL server API at <code>fedl.site</code> with endpoints for login, signup, user state, and the demon list.</p>
+  </section>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Features</h2>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-            Integrated Login
-          </h3>
-          <p>Login and signup with your FEDL account directly inside Geometry Dash.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            Demon List
-          </h3>
-          <p>View the complete ranked demon list with filtering, right inside the game.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
-            Roulette
-          </h3>
-          <p>Play demon roulette to randomly select a level from the list to attempt.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Mod Ban Detection
-          </h3>
-          <p>Configurable list of banned mods that logs warnings when they are detected running.</p>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>Tech stack</h2>
+    <ul class="stack"><li>C++ (98.2%)</li><li>CMake (1.2%)</li><li>Geode SDK</li><li>Geometry Dash</li></ul>
+  </section>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Settings</h2>
-      <div class="desc-text">
-        <p>Configure the mod in Geode mod settings:</p>
-      </div>
-      <div class="feature-grid" style="margin-top: 16px;">
-        <div class="feature-card">
-          <h3>FEDL API URL</h3>
-          <p>Base URL for FEDL API (default: <code>https://fedl.site</code>)</p>
-        </div>
-        <div class="feature-card">
-          <h3>Mod Ban List</h3>
-          <p>Comma-separated list of mod names to detect and warn about.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Auto Login</h3>
-          <p>Automatically log in using saved credentials on game launch.</p>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>Build</h2>
+    <pre class="code scroll" tabindex="0" role="region" aria-label="Build commands"><code><span class="comment"># Install Geode CLI if you haven't already</span>
+geode install
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">API Integration</h2>
-      <div class="desc-text">
-        <p>Connects to the FEDL server API at <code>fedl.site</code> with endpoints for login, signup, user state, and the demon list.</p>
-      </div>
-    </section>
+<span class="comment"># Build the mod</span>
+geode build
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Tech Stack</h2>
-      <div class="tech-stack">
-        <span class="tech-badge">C++ (98.2%)</span>
-        <span class="tech-badge">CMake (1.2%)</span>
-        <span class="tech-badge">Geode SDK</span>
-        <span class="tech-badge">Geometry Dash</span>
-      </div>
-    </section>
+<span class="comment"># Output: bin/fedl.geode</span></code></pre>
+  </section>
+</main>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Build</h2>
-      <div class="code-block">
-        <span class="comment"># Install Geode CLI if you haven't already</span><br>
-        <span class="cmd">geode install</span><br><br>
-        <span class="comment"># Build the mod</span><br>
-        <span class="cmd">geode build</span><br><br>
-        <span class="comment"># Output: bin/fedl.geode</span>
-      </div>
-    </section>
+<div class="next"><a href="/projects/decompilations.html"><b>Next: Decompilations</b></a></div>
 
-    <footer>
-      <div class="footer-links" style="margin-bottom: 12px;">
-        <a href="../uses.html" style="color:var(--muted);text-decoration:none;">Uses</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../now.html" style="color:var(--muted);text-decoration:none;">Now</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../colophon.html" style="color:var(--muted);text-decoration:none;">Colophon</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../experiments.html" style="color:var(--accent);text-decoration:none;">Internet History</a>
-      </div>
-      Built by Miles · 2026 · Powered by too much coffee and the Konami code
-    </footer>
-  </div>
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/experiments.html">Internet History</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 <script>
-    fetch('https://api.github.com/repos/mileswolfallen2/FEDL-Geode-mod')
-      .then(r => r.json())
-      .then(d => {
-        if (d.stargazers_count != null) document.getElementById('gh-stars').textContent = d.stargazers_count;
-        if (d.forks_count != null) document.getElementById('gh-forks').textContent = d.forks_count;
-        if (d.open_issues_count != null) document.getElementById('gh-issues').textContent = d.open_issues_count;
-        if (d.language) document.getElementById('gh-lang').textContent = d.language;
-      })
-      .catch(() => {});
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+{
+  const $ = id => document.getElementById(id);
+
+  /* ---- Live numbers. Each one stays hidden until it loads. ---- */
+  const fill = (id, value) => {
+    if (value == null || value === '') return;
+    $(id).textContent = value; $(id).parentElement.hidden = false; $('numbers').hidden = false;
+  };
+  fetch('https://api.github.com/repos/mileswolfallen2/FEDL-Geode-mod')
+    .then(r => r.json())
+    .then(d => {
+      fill('gh-stars', d.stargazers_count);
+      fill('gh-forks', d.forks_count);
+      fill('gh-issues', d.open_issues_count);
+      fill('gh-lang', d.language);
+    })
+    .catch(() => {});
+}
 </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero entrance
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.breadcrumb', { x: -30, opacity: 0, duration: 0.6 })
-      .from('.project-hero h1', { y: 50, opacity: 0, duration: 0.8 }, '-=0.3')
-      .from('.tagline', { y: 30, opacity: 0, duration: 0.7 }, '-=0.4')
-      .from('.meta-chip', { y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.06 }, '-=0.3')
-      .from('.stats-bar', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
-      .from('.stat-item', { y: 20, opacity: 0, scale: 0.9, duration: 0.4, stagger: 0.08, ease: 'back.out(1.5)' }, '-=0.3');
-
-    // Nav entrance
-    gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-
-    // Section titles
-    document.querySelectorAll('.section-title').forEach(title => {
-      gsap.from(title, {
-        scrollTrigger: { trigger: title, start: 'top 85%' },
-        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'
-      });
-    });
-
-    // Section dividers
-    document.querySelectorAll('.section-divider').forEach(div => {
-      gsap.from(div, {
-        scrollTrigger: { trigger: div, start: 'top 90%' },
-        width: 0, duration: 0.6, ease: 'power2.out'
-      });
-    });
-
-    // Feature cards stagger
-    document.querySelectorAll('.feature-grid').forEach(grid => {
-      gsap.from(grid.querySelectorAll('.feature-card'), {
-        scrollTrigger: { trigger: grid, start: 'top 85%' },
-        y: 50, opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.1, ease: 'power3.out'
-      });
-    });
-
-    // Tech badges
-    document.querySelectorAll('.tech-stack').forEach(stack => {
-      gsap.from(stack.querySelectorAll('.tech-badge'), {
-        scrollTrigger: { trigger: stack, start: 'top 88%' },
-        y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.05, ease: 'back.out(1.5)'
-      });
-    });
-
-    // Tables
-    document.querySelectorAll('.table-wrapper').forEach(wrapper => {
-      gsap.from(wrapper, {
-        scrollTrigger: { trigger: wrapper, start: 'top 85%' },
-        y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
-      });
-    });
-
-    // Code blocks
-    document.querySelectorAll('code-block').forEach(block => {
-      gsap.from(block, {
-        scrollTrigger: { trigger: block, start: 'top 88%' },
-        y: 30, opacity: 0, duration: 0.6, ease: 'power3.out'
-      });
-    });
-
-    // Footer
-    gsap.from('footer', {
-      scrollTrigger: { trigger: 'footer', start: 'top 95%' },
-      opacity: 0, duration: 0.8
-    });
-
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-  </script>
-  <script src="script.js"></script>
 </body>
 </html>

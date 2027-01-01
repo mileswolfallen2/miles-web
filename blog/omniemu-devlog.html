@@ -27,162 +27,86 @@
     "mainEntityOfPage": "https://milesallen.site/blog/omniemu-devlog.html"
   }
   </script>
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="stylesheet" href="../projects/style.css">
-  <style>
-.article-header{padding:100px 0 40px;}
-.article-eyebrow{font-family:var(--font-pixel);font-size:10px;color:var(--tape);margin-bottom:12px;text-transform:uppercase;letter-spacing:.1em;}
-.article-date{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:8px;}
-.article-header h1{font-family:var(--font-pixel);font-size:clamp(24px,5vw,44px);line-height:1.2;margin-bottom:16px;transform:rotate(-1deg);transform-origin:left center;text-shadow:3px 3px 0 var(--accent),-2px -2px 0 var(--tape);animation:glitch 5s ease-in-out infinite;}
-@keyframes glitch{0%,90%,100%{text-shadow:3px 3px 0 var(--accent),-2px -2px 0 var(--tape);}92%{text-shadow:3px 3px 0 var(--red),-2px -2px 0 var(--accent);transform:rotate(-1deg) translateX(2px);}94%{text-shadow:3px 3px 0 var(--accent),-2px -2px 0 var(--red);transform:rotate(-1deg) translateX(-2px);}}
-.article-tagline{font-size:16px;color:var(--muted);max-width:600px;line-height:1.7;font-family:var(--font-mono);margin-bottom:24px;}
-.article-tags{display:flex;gap:8px;flex-wrap:wrap;}
-.article-tag{font-family:var(--font-pixel);font-size:8px;padding:6px 12px;background:var(--accent);color:#000;text-transform:uppercase;}
-.article-body{max-width:720px;}
-.article-body h2{font-family:var(--font-pixel);font-size:16px;color:var(--accent);margin:40px 0 16px;text-transform:uppercase;}
-.article-body h3{font-family:var(--font-mono);font-weight:700;font-size:16px;margin:32px 0 12px;color:var(--text);}
-.article-body p{font-size:14px;color:#ccc;line-height:1.9;font-family:var(--font-mono);margin-bottom:16px;}
-.article-body code{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:2px 6px;font-size:12px;font-family:var(--font-mono);}
-.article-body blockquote{border-left:3px solid var(--accent);padding:12px 20px;margin:24px 0;background:rgba(255,255,255,0.02);font-style:italic;color:var(--muted);font-family:var(--font-mono);font-size:13px;}
-.article-body ul{margin:12px 0 16px 20px;font-family:var(--font-mono);font-size:13px;color:#ccc;line-height:1.8;}
-.article-body ul li{margin-bottom:6px;}
-.article-body ul li::marker{color:var(--accent);}
-.back-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:40px;text-decoration:none;transition:color .2s;}
-.back-link:hover{color:var(--accent);}
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover black">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <h1>Why I built OmniEmu</h1>
+    <div class="split">
+      <p class="facts">2026. TypeScript, Electron.</p>
+      <p class="lead">I got tired of opening 15 different emulator apps. So I built one that manages them all.</p>
     </div>
   </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="../index.html">Home</a>
-    <a href="fedl.html">FEDL</a>
-    <a href="omniemu.html">OmniEmu</a>
-    <a href="command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
-  </nav>
+</header>
 
-  <div class="container">
-    <nav>
-      <a href="../index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-      <div class="nav-links">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
-      </div>
-    </nav>
+<main id="main">
+  <article class="wrap split post">
+    <div>
+      <h2>The problem</h2>
+      <p>I play a lot of retro games. Like, a lot. And over the years I've collected a ridiculous number of emulators — Dolphin for GameCube, PCSX2 for PS2, PPSSPP for PSP, melonDS for DS, RetroArch for everything else. The problem wasn't that these emulators were bad. Most of them are incredible. The problem was that I had 15+ apps installed, each with their own UI, their own update cycle, and their own way of handling things.</p>
+      <p>Every time I wanted to play a game, I had to remember which emulator handled which system, open that specific app, navigate its interface, find my ROM, and then launch it. On a Tuesday night when I just wanted to play something, this was exhausting.</p>
 
-    <section class="article-header">
-  <div class="breadcrumb">
-    <a href="../index.html">Home</a>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-    <a href="../index.html#blog">Devlog</a>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-    <span>Why I Built OmniEmu</span>
-  </div>
-  <div class="article-eyebrow">// DEVLOG 001</div>
-  <div class="article-date">2026</div>
-  <h1>Why I Built OmniEmu</h1>
-  <p class="article-tagline">I got tired of opening 15 different emulator apps. So I built one that manages them all.</p>
-  <div class="article-tags">
-    <span class="article-tag">TypeScript</span>
-    <span class="article-tag">Electron</span>
-  </div>
-</section>
+      <h2>The idea</h2>
+      <p>The idea was simple: one app to rule them all. A single place where I could see all my emulators, all my ROMs, and launch anything with one click. No more guessing which emulator handles PS2. No more opening RetroArch just to find out it doesn't have the right core installed.</p>
+      <p>But it went further than just launching. I wanted the app to <strong>install</strong> emulators for me. On Mac especially, setting up emulators is a pain. You download a DMG, drag it to Applications, figure out which core to install, configure paths... it's a whole thing. I wanted one-click install. Download, configure, done.</p>
 
-<section class="reveal">
-  <div class="article-body">
-    <h2>The Problem</h2>
-    <p>I play a lot of retro games. Like, a lot. And over the years I've collected a ridiculous number of emulators — Dolphin for GameCube, PCSX2 for PS2, PPSSPP for PSP, melonDS for DS, RetroArch for everything else. The problem wasn't that these emulators were bad. Most of them are incredible. The problem was that I had 15+ apps installed, each with their own UI, their own update cycle, and their own way of handling things.</p>
-    <p>Every time I wanted to play a game, I had to remember which emulator handled which system, open that specific app, navigate its interface, find my ROM, and then launch it. On a Tuesday night when I just wanted to play something, this was exhausting.</p>
+      <h2>The Mac problem</h2>
+      <p>This is where OmniEmu really shines. On Windows, you can just download an exe and run it. On Mac? It's a nightmare. Half the emulators don't have native Mac builds. The ones that do require Homebrew or manual compilation. RPCS3 doesn't even work on Mac. And don't get me started on trying to get Wii U emulators running.</p>
+      <p>I built OmniEmu specifically because there was nothing out there that handled this gracefully. EmuDeck is great for Steam Deck. LaunchBox is Windows-only and costs money. RetroArch is... RetroArch. Nobody was solving the "I just want to click install and play" problem on Mac.</p>
 
-    <h2>The Idea</h2>
-    <p>The idea was simple: one app to rule them all. A single place where I could see all my emulators, all my ROMs, and launch anything with one click. No more guessing which emulator handles PS2. No more opening RetroArch just to find out it doesn't have the right core installed.</p>
-    <p>But it went further than just launching. I wanted the app to <strong>install</strong> emulators for me. On Mac especially, setting up emulators is a pain. You download a DMG, drag it to Applications, figure out which core to install, configure paths... it's a whole thing. I wanted one-click install. Download, configure, done.</p>
+      <h2>What it became</h2>
+      <p>What started as "I'll just make a quick launcher" turned into a full Electron app with TypeScript, a custom ROM library scanner, game art scraping from SteamGridDB, RetroAchievements integration, controller navigation, cloud save sync via Syncthing, and support for 20+ emulators across three platforms.</p>
+      <p>Sometimes the best projects come from the most selfish reasons. I just wanted to play my games without opening 15 apps. Now everyone can.</p>
 
-    <h2>The Mac Problem</h2>
-    <p>This is where OmniEmu really shines. On Windows, you can just download an exe and run it. On Mac? It's a nightmare. Half the emulators don't have native Mac builds. The ones that do require Homebrew or manual compilation. RPCS3 doesn't even work on Mac. And don't get me started on trying to get Wii U emulators running.</p>
-    <p>I built OmniEmu specifically because there was nothing out there that handled this gracefully. EmuDeck is great for Steam Deck. LaunchBox is Windows-only and costs money. RetroArch is... RetroArch. Nobody was solving the "I just want to click install and play" problem on Mac.</p>
+      <h2>Lessons learned</h2>
+      <ul>
+        <li>Electron gets a lot of hate, but it genuinely works for cross-platform desktop apps</li>
+        <li>AppleScript is both powerful and infuriating at the same time</li>
+        <li>Building for Mac means dealing with Accessibility permissions, code signing, and notarization</li>
+        <li>The hardest part isn't the code — it's keeping up with emulator updates across 20+ projects</li>
+        <li>User feedback is worth more than any design document</li>
+      </ul>
 
-    <h2>What It Became</h2>
-    <p>What started as "I'll just make a quick launcher" turned into a full Electron app with TypeScript, a custom ROM library scanner, game art scraping from SteamGridDB, RetroAchievements integration, controller navigation, cloud save sync via Syncthing, and support for 20+ emulators across three platforms.</p>
-    <p>Sometimes the best projects come from the most selfish reasons. I just wanted to play my games without opening 15 apps. Now everyone can.</p>
+      <blockquote>The best tool is the one you build because nothing else does what you need.</blockquote>
 
-    <h2>Lessons Learned</h2>
+      <p><a href="/#devlog">Back to Devlog</a></p>
+    </div>
+  </article>
+</main>
+
+<div class="next">
+  <a href="/projects/omniemu.html"><b>Project: OmniEmu 2.0</b></a>
+  <a href="/blog/command-move-devlog.html"><b>Next post: CommandMove: cut &amp; paste on Mac</b></a>
+</div>
+
+<div class="foot">
+  <footer class="wrap">
     <ul>
-      <li>Electron gets a lot of hate, but it genuinely works for cross-platform desktop apps</li>
-      <li>AppleScript is both powerful and infuriating at the same time</li>
-      <li>Building for Mac means dealing with Accessibility permissions, code signing, and notarization</li>
-      <li>The hardest part isn't the code — it's keeping up with emulator updates across 20+ projects</li>
-      <li>User feedback is worth more than any design document</li>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/experiments.html">Internet History</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
     </ul>
-
-    <blockquote>The best tool is the one you build because nothing else does what you need.</blockquote>
-
-    <a href="../index.html#blog" class="back-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
-      Back to Devlog
-    </a>
-  </div>
-</section>
-
-    <footer>
-      <div class="footer-links" style="margin-bottom: 12px;">
-        <a href="../uses.html" style="color:var(--muted);text-decoration:none;">Uses</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../now.html" style="color:var(--muted);text-decoration:none;">Now</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../colophon.html" style="color:var(--muted);text-decoration:none;">Colophon</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../experiments.html" style="color:var(--accent);text-decoration:none;">Internet History</a>
-      </div>
-      Built by Miles · 2026 · Powered by too much coffee and the Konami code
-    </footer>
-  </div>
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
-  <script src="../projects/script.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.breadcrumb', { x: -30, opacity: 0, duration: 0.6 })
-      .from('.article-header h1', { y: 50, opacity: 0, duration: 0.8 }, '-=0.3')
-      .from('.article-tagline', { y: 30, opacity: 0, duration: 0.7 }, '-=0.4')
-      .from('.article-tag', { y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.06 }, '-=0.3');
-    gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-    document.querySelectorAll('.article-body h2').forEach(title => {
-      gsap.from(title, { scrollTrigger: { trigger: title, start: 'top 85%' }, y: 30, opacity: 0, duration: 0.7, ease: 'power3.out' });
-    });
-    document.querySelectorAll('.article-body p, .article-body ul, .article-body blockquote').forEach(el => {
-      gsap.from(el, { scrollTrigger: { trigger: el, start: 'top 88%' }, y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' });
-    });
-    gsap.from('footer', { scrollTrigger: { trigger: 'footer', start: 'top 95%' }, opacity: 0, duration: 0.8 });
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-  </script>
-
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 </body>
 </html>

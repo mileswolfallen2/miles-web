@@ -9,308 +9,210 @@
   <meta property="og:title" content="Gelectron | Miles Wolf Allen">
   <meta property="og:description" content="Gelectron — drop-in replacement for Electron using native web views (WKWebView / WebView2 / WebKitGTK) instead of bundling Chromium.">
   <meta property="og:image" content="https://milesallen.site/og.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <style>
+/* The chat from the homepage tile */
+.chat{display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.35}
+.log{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden}
+.me{align-self:flex-end;max-width:86%;padding:10px 16px;border-radius:20px 20px 4px 20px}
+.pop{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(16px) scale(.94);opacity:0}}
+.gel .log{height:272px}
+.gel .me{background:#000;color:#fff;font-weight:600}
+.size{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;font-weight:600}
+.size::before{content:"";order:1;flex-basis:100%;height:0;margin-top:-8px}
+.size .bar{display:block;height:34px;width:var(--w);min-width:5px;background:#000}
+.size .big,.size .big+span{order:2}
+.size .big{font:400 clamp(24px,2.3vw,32px)/1 var(--display)}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:16px;font-size:15px;font-weight:600}
+  </style>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover orange">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <div class="title" style="--ems:5.78"><h1>Gelectron</h1></div>
+    <div class="split">
+      <div>
+        <p class="lead">Drop-in replacement for Electron using native web views (WKWebView / WebView2 / WebKitGTK) instead of bundling Chromium. Just run gelectron . instead of electron .</p>
+        <p class="facts">Early development. Rust and Node.js, MIT License.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/mileswolfallen2/gelectron" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn" href="https://gelectron.milesallen.site/" target="_blank" rel="noopener">Website</a>
+        </div>
+      </div>
+      <div>
+        <div class="chat gel" role="img" aria-label="electron . takes 296 MB and 580 MB of memory. gelectron . takes 4 MB and 139 MB of memory.">
+          <div class="log" id="gelchat">
+            <div class="me">electron .</div>
+            <div class="size"><span class="bar" style="--w:100%"></span><span class="big">296 MB</span><span>580 MB memory</span></div>
+            <div class="me">gelectron .</div>
+            <div class="size"><span class="bar" style="--w:1.35%"></span><span class="big">4 MB</span><span>139 MB memory</span></div>
+          </div>
+        </div>
+        <div class="under"><p>Measured on macOS.</p><button class="pause" type="button" hidden>Pause animation</button></div>
+      </div>
     </div>
   </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="../index.html">Home</a>
-    <a href="fedl.html">FEDL</a>
-    <a href="gelectron.html" class="active">Gelectron</a>
-    <a href="omniemu.html">OmniEmu</a>
-    <a href="command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
-  </nav>
+</header>
 
-  <div class="container">
-    <nav>
-      <a href="../index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-      <div class="nav-links">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#skills">Skills</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
-      </div>
-    </nav>
+<main class="wrap" id="main">
+  <section class="part" id="numbers" aria-label="GitHub numbers" hidden>
+    <dl class="nums">
+      <div hidden><dt>Stars</dt><dd id="gh-stars"></dd></div>
+      <div hidden><dt>Forks</dt><dd id="gh-forks"></dd></div>
+      <div hidden><dt>Issues</dt><dd id="gh-issues"></dd></div>
+      <div class="word" hidden><dt>Language</dt><dd id="gh-lang"></dd></div>
+    </dl>
+  </section>
 
-    <section class="project-hero">
-      <div class="breadcrumb">
-        <a href="../index.html">Home</a>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-        <span>Gelectron</span>
-      </div>
+  <section class="part">
+    <h2>Features</h2>
+    <p class="sub">Why Gelectron exists</p>
+    <dl class="facet">
+      <div><dt>Drop-in replacement</dt><dd>Run gelectron . instead of electron . and your app just works. Same Node.js code, same require('electron') imports, zero changes needed.</dd></div>
+      <div><dt>Native web views</dt><dd>Uses the OS-native renderer on every platform — WKWebView on macOS/iOS, WebView2 on Windows, WebKitGTK on Linux. No bundled browser engine.</dd></div>
+      <div><dt>Electron API compat</dt><dd>Implements core Electron APIs: app, BrowserWindow, ipcMain/ipcRenderer, Menu, Tray, Dialog, Shell, Notification, nativeImage, contextBridge, and more.</dd></div>
+      <div><dt>Smaller binaries</dt><dd>No Chromium bundle means binaries are a fraction of Electron's size. Rust static linking keeps them lean. No more 150MB+ apps.</dd></div>
+      <div><dt>Lower memory</dt><dd>Native web views don't need a separate Chromium process per window. Less overhead, less RAM, snappier feel. Your users will notice.</dd></div>
+      <div><dt>Built with Rust</dt><dd>Core engine written in Rust for safety and performance. N-API addon bridges Rust and Node.js seamlessly.</dd></div>
+    </dl>
+  </section>
 
-      <h1>Gelectron</h1>
-      <p class="tagline">Drop-in replacement for Electron using native web views (WKWebView / WebView2 / WebKitGTK) instead of bundling Chromium. Just run gelectron . instead of electron .</p>
+  <section class="part">
+    <h2>Tech stack</h2>
+    <ul class="stack"><li>Rust (core engine, N-API addon)</li><li>Node.js (CLI, Electron compat layer)</li><li>Servo (rendering engine)</li><li>winit (window management)</li><li>muda (native menus)</li><li>tray-icon (system tray)</li><li>rfd (file dialogs)</li><li>Stylo (CSS engine)</li><li>WebRender (GPU compositor)</li></ul>
+  </section>
 
-      <div class="project-meta-bar">
-        <a href="https://github.com/mileswolfallen2/gelectron" class="meta-chip primary" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-          View on GitHub
-        </a>
-        <a href="https://gelectron.milesallen.site/" class="meta-chip" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-          Website
-        </a>
-        <span class="meta-chip" style="border-color: #e6a817; color: #e6a817;">Early Development</span>
-        <span class="meta-chip">Rust + Node.js</span>
-        <span class="meta-chip">MIT License</span>
-      </div>
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-value accent" id="gh-stars">--</div>
-          <div class="stat-label">Stars</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value green" id="gh-forks">--</div>
-          <div class="stat-label">Forks</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value orange" id="gh-issues">--</div>
-          <div class="stat-label">Issues</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="gh-lang">--</div>
-          <div class="stat-label">Language</div>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>Status</h2>
+    <p>Gelectron is in very early development. This is an experiment — a proof of concept that Electron apps can run using native web views instead of bundling Chromium. Many Electron APIs are currently stubs or incomplete. Some things will break. Some things don't exist yet.</p>
+    <p>The goal right now isn't to replace Electron for production apps. It's to explore whether this is possible, learn how Electron's internals work, and build a foundation that could grow into something real.</p>
+    <p>If you're curious, try it out with a simple Electron app. If you find bugs, open an issue. If you want to contribute, even better.</p>
+  </section>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Features</h2>
-      <p class="section-subtitle">Why Gelectron exists</p>
+  <section class="part">
+    <h2>Known limitations</h2>
+    <ul class="lines">
+      <li>Servo is still in active development; some web APIs may be missing</li>
+      <li>electron-updater requires custom implementation (not yet included)</li>
+      <li>Some Electron APIs are stubs</li>
+      <li>Native menu integration is platform-dependent</li>
+      <li>Auto-updater not yet implemented</li>
+      <li>Single-window only in initial version</li>
+    </ul>
+  </section>
 
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            Drop-in Replacement
-          </h3>
-          <p>Run gelectron . instead of electron . and your app just works. Same Node.js code, same require('electron') imports, zero changes needed.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-            Native Web Views
-          </h3>
-          <p>Uses the OS-native renderer on every platform — WKWebView on macOS/iOS, WebView2 on Windows, WebKitGTK on Linux. No bundled browser engine.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Electron API Compat
-          </h3>
-          <p>Implements core Electron APIs: app, BrowserWindow, ipcMain/ipcRenderer, Menu, Tray, Dialog, Shell, Notification, nativeImage, contextBridge, and more.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
-            Smaller Binaries
-          </h3>
-          <p>No Chromium bundle means binaries are a fraction of Electron's size. Rust static linking keeps them lean. No more 150MB+ apps.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Lower Memory
-          </h3>
-          <p>Native web views don't need a separate Chromium process per window. Less overhead, less RAM, snappier feel. Your users will notice.</p>
-        </div>
-        <div class="feature-card">
-          <h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-            Built with Rust
-          </h3>
-          <p>Core engine written in Rust for safety and performance. N-API addon bridges Rust and Node.js seamlessly.</p>
-        </div>
-      </div>
-    </section>
+  <section class="part">
+    <h2>Roadmap</h2>
+    <ul class="lines">
+      <li>Full Servo integration</li>
+      <li>Multi-window support</li>
+      <li>Custom protocol handlers (gelectron://)</li>
+      <li>Auto-updater implementation</li>
+      <li>DevTools integration</li>
+      <li>Build/package tools for distribution</li>
+      <li>App sandboxing</li>
+      <li>Performance optimizations</li>
+    </ul>
+  </section>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Tech Stack</h2>
-      <ul>
-        <li>Rust (core engine, N-API addon)</li>
-        <li>Node.js (CLI, Electron compat layer)</li>
-        <li>Servo (rendering engine)</li>
-        <li>winit (window management)</li>
-        <li>muda (native menus)</li>
-        <li>tray-icon (system tray)</li>
-        <li>rfd (file dialogs)</li>
-        <li>Stylo (CSS engine)</li>
-        <li>WebRender (GPU compositor)</li>
-      </ul>
-    </section>
+  <section class="part">
+    <div class="links">
+      <a class="btn" href="https://github.com/mileswolfallen2/gelectron" target="_blank" rel="noopener">View on GitHub</a>
+      <a href="/#projects">Back to Projects</a>
+    </div>
+  </section>
+</main>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Status</h2>
-      <div class="desc-text">
-        <p>Gelectron is in very early development. This is an experiment — a proof of concept that Electron apps can run using native web views instead of bundling Chromium. Many Electron APIs are currently stubs or incomplete. Some things will break. Some things don't exist yet.</p>
-        <p>The goal right now isn't to replace Electron for production apps. It's to explore whether this is possible, learn how Electron's internals work, and build a foundation that could grow into something real.</p>
-        <p>If you're curious, try it out with a simple Electron app. If you find bugs, open an issue. If you want to contribute, even better.</p>
-      </div>
-    </section>
+<div class="next"><a href="/projects/fedl.html"><b>Next: FEDL</b></a></div>
 
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Known Limitations</h2>
-      <ul>
-        <li>Servo is still in active development; some web APIs may be missing</li>
-        <li>electron-updater requires custom implementation (not yet included)</li>
-        <li>Some Electron APIs are stubs</li>
-        <li>Native menu integration is platform-dependent</li>
-        <li>Auto-updater not yet implemented</li>
-        <li>Single-window only in initial version</li>
-      </ul>
-    </section>
-
-    <section class="reveal">
-      <div class="section-divider"></div>
-      <h2 class="section-title">Roadmap</h2>
-      <ul>
-        <li>Full Servo integration</li>
-        <li>Multi-window support</li>
-        <li>Custom protocol handlers (gelectron://)</li>
-        <li>Auto-updater implementation</li>
-        <li>DevTools integration</li>
-        <li>Build/package tools for distribution</li>
-        <li>App sandboxing</li>
-        <li>Performance optimizations</li>
-      </ul>
-    </section>
-
-    <section class="reveal">
-      <div class="cta-group">
-        <a href="https://github.com/mileswolfallen2/gelectron" class="meta-chip primary" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-          View on GitHub
-        </a>
-        <a href="../index.html#projects" class="meta-chip">Back to Projects</a>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footer-links" style="margin-bottom: 12px;">
-        <a href="../uses.html" style="color:var(--muted);text-decoration:none;">Uses</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../now.html" style="color:var(--muted);text-decoration:none;">Now</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../colophon.html" style="color:var(--muted);text-decoration:none;">Colophon</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="../experiments.html" style="color:var(--accent);text-decoration:none;">Internet History</a>
-      </div>
-      Built by Miles · 2026 · Powered by too much coffee and the Konami code
-    </footer>
-  </div>
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/experiments.html">Internet History</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 <script>
-    fetch('https://api.github.com/repos/mileswolfallen2/gelectron')
-      .then(r => r.json())
-      .then(d => {
-        if (d.stargazers_count != null) document.getElementById('gh-stars').textContent = d.stargazers_count;
-        if (d.forks_count != null) document.getElementById('gh-forks').textContent = d.forks_count;
-        if (d.open_issues_count != null) document.getElementById('gh-issues').textContent = d.open_issues_count;
-        if (d.language) document.getElementById('gh-lang').textContent = d.language;
-      })
-      .catch(() => {});
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+{
+  const $ = id => document.getElementById(id);
+
+  /* ---- Live numbers. Each one stays hidden until it loads. ---- */
+  const fill = (id, value) => {
+    if (value == null || value === '') return;
+    $(id).textContent = value; $(id).parentElement.hidden = false; $('numbers').hidden = false;
+  };
+  fetch('https://api.github.com/repos/mileswolfallen2/gelectron')
+    .then(r => r.json())
+    .then(d => {
+      fill('gh-stars', d.stargazers_count);
+      fill('gh-forks', d.forks_count);
+      fill('gh-issues', d.open_issues_count);
+      fill('gh-lang', d.language);
+    })
+    .catch(() => {});
+
+  /* ---- The chat animation, copied from the homepage tile ---- */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const gel = document.querySelector('.gel'), glog = $('gelchat'), pause = document.querySelector('.pause');
+  let seen = false, halted = false;
+  // Waits, and keeps waiting while the chat is off screen, paused, or the tab is hidden.
+  const nap = async (tile, ms) => {
+    do await new Promise(r => setTimeout(r, ms)); while ((ms = 150) && (!seen || halted || document.hidden));
+  };
+  const el = (kind, text = '') => { const d = document.createElement('div'); d.className = kind + ' pop'; d.textContent = text; return d; };
+  const boot = async (command, size, memory, ms) => {
+    glog.append(el('me', command));
+    await nap(gel, 550);
+    const out = el('size'), bar = document.createElement('span'), big = document.createElement('span'), more = document.createElement('span');
+    bar.className = 'bar'; big.className = 'big'; more.textContent = '\u00a0'; out.append(bar, big, more); glog.append(out);
+    const steps = Math.max(1, Math.round(ms / 40));
+    for (let i = 1; i <= steps; i++) {
+      const mb = Math.round(size * i / steps);
+      bar.style.setProperty('--w', mb / 296 * 100 + '%'); big.textContent = mb + ' MB';
+      await nap(gel, 40);
+    }
+    more.textContent = `${memory} MB memory`;
+  };
+  const gelectron = async () => {
+    for (;;) {
+      await nap(gel, 5200);
+      glog.replaceChildren();
+      await nap(gel, 500);
+      await boot('electron .', 296, 580, 2600);
+      await nap(gel, 1100);
+      await boot('gelectron .', 4, 139, 120);
+    }
+  };
+  if (!still.matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; }, { threshold: .35 }).observe(gel);
+    pause.hidden = false;
+    pause.addEventListener('click', () => { halted = !halted; pause.textContent = halted ? 'Play animation' : 'Pause animation'; });
+    gelectron();
+  }
+}
 </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap@3.12.5/ScrollTrigger.min.js"></script>
-  <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Hero entrance
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.breadcrumb', { x: -30, opacity: 0, duration: 0.6 })
-      .from('.project-hero h1', { y: 50, opacity: 0, duration: 0.8 }, '-=0.3')
-      .from('.tagline', { y: 30, opacity: 0, duration: 0.7 }, '-=0.4')
-      .from('.meta-chip', { y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.06 }, '-=0.3')
-      .from('.stats-bar', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
-      .from('.stat-item', { y: 20, opacity: 0, scale: 0.9, duration: 0.4, stagger: 0.08, ease: 'back.out(1.5)' }, '-=0.3');
-
-    // Nav entrance
-    gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-
-    // Section titles
-    document.querySelectorAll('.section-title').forEach(title => {
-      gsap.from(title, {
-        scrollTrigger: { trigger: title, start: 'top 85%' },
-        y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'
-      });
-    });
-
-    // Section dividers
-    document.querySelectorAll('.section-divider').forEach(div => {
-      gsap.from(div, {
-        scrollTrigger: { trigger: div, start: 'top 90%' },
-        width: 0, duration: 0.6, ease: 'power2.out'
-      });
-    });
-
-    // Feature cards stagger
-    document.querySelectorAll('.feature-grid').forEach(grid => {
-      gsap.from(grid.querySelectorAll('.feature-card'), {
-        scrollTrigger: { trigger: grid, start: 'top 85%' },
-        y: 50, opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.1, ease: 'power3.out'
-      });
-    });
-
-    // Tech badges
-    document.querySelectorAll('.tech-stack').forEach(stack => {
-      gsap.from(stack.querySelectorAll('.tech-badge'), {
-        scrollTrigger: { trigger: stack, start: 'top 88%' },
-        y: 20, opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.05, ease: 'back.out(1.5)'
-      });
-    });
-
-    // Tables
-    document.querySelectorAll('.table-wrapper').forEach(wrapper => {
-      gsap.from(wrapper, {
-        scrollTrigger: { trigger: wrapper, start: 'top 85%' },
-        y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
-      });
-    });
-
-    // Code blocks
-    document.querySelectorAll('code-block').forEach(block => {
-      gsap.from(block, {
-        scrollTrigger: { trigger: block, start: 'top 88%' },
-        y: 30, opacity: 0, duration: 0.6, ease: 'power3.out'
-      });
-    });
-
-    // Footer
-    gsap.from('footer', {
-      scrollTrigger: { trigger: 'footer', start: 'top 95%' },
-      opacity: 0, duration: 0.8
-    });
-
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-  </script>
-  <script src="script.js"></script>
 </body>
 </html>
