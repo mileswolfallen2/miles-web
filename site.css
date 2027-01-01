@@ -161,6 +161,7 @@ blockquote{margin:0;padding:1.1em 1.2em;background:var(--orange);font:400 clamp(
 .about p+p{margin-top:14px}
 .about h3{font:700 21px/1.25 var(--text);letter-spacing:0;margin:32px 0 6px}
 .about h3:first-child{margin-top:0}
+.about p+.facet{margin-top:28px}
 .about .facet div:first-child{border-top:0;padding-top:0}
 .about .facet div:last-child{border-bottom:0;padding-bottom:0}
 .about .split:last-child{padding-block:0}
