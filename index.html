@@ -74,7 +74,7 @@ nav div{display:flex;gap:clamp(16px,2.6vw,36px)}
 .links a:hover{text-decoration-thickness:4px}
 .links .btn{background:var(--orange);color:#000;padding:0 24px;text-decoration:none}
 .links .btn:hover{background:#000;color:#fff}
-.mark{display:block;width:100%;height:auto;fill:#fff;margin-bottom:-1px}
+.mark{display:block;width:100%;height:auto;fill:#fff;margin-bottom:-1px;overflow:visible}
 button{font:600 17px/1.2 var(--text);color:inherit;cursor:pointer;border:0;border-radius:0;min-height:48px;padding:0 24px}
 
 /* Projects */
@@ -315,12 +315,54 @@ footer p{align-self:center}
     </div>
   </div>
   <div class="wrap">
-    <!-- The M is the favicon's M. Its left leg kicks out once on load. -->
-    <svg class="mark" viewBox="0 0 1200 345" aria-hidden="true">
-      <polygon id="m" points="0,345 156,0 207,0 221,248 326,0 380,0 380,345 333,345 333,104 240,345 174,345 160,104 61,345"/>
-      <path d="M424 0h58v345h-58zM526 0h58v287h127v58H526zM751 0h189v58H809v85h118v58H809v86h131v58H751z"/>
-      <polygon points="1200,0 980,0 980,158 1140,232 1140,287 980,287 980,345 1200,345 1200,190 1040,116 1040,58 1200,58"/>
+    <!-- The M is the favicon's M. The name starts folded up and opens letter by letter once on load. -->
+    <svg class="mark" id="mark" viewBox="0 0 1200 345" aria-hidden="true">
+      <path d="M0 345L156 0L207 0L221 248L326 0L380 0L380 345L333 345L333 104L240 345L174 345L160 104L61 345z"/>
+      <path d="M424 0h58v345h-58z"/>
+      <path d="M526 0h58v287h127v58H526z"/>
+      <path d="M751 0h189v58H809v85h118v58H809v86h131v58H751z"/>
+      <path d="M1200 0L980 0L980 158L1140 232L1140 287L980 287L980 345L1200 345L1200 190L1040 116L1040 58L1200 58z"/>
     </svg>
+    <script>
+    /* Runs right here, not at the end of the page, so the finished name never flashes first. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const letters = [...document.querySelectorAll('#mark path')], finished = letters.map(l => l.getAttribute('d'));
+      // Both go from 0 (folded) to 1 (open). One overshoots and settles, the other falls and bounces. t is in seconds.
+      const spring = t => t <= 0 ? 0 : 1 - Math.exp(-8 * t) * Math.cos(10 * t);
+      const drop = t => t <= 0 ? 0 : t < .34 ? (t / .34) ** 2 : t < .6 ? 1 - .6 * (t - .34) / .26 * (1 - (t - .34) / .26) : t < .76 ? 1 - .16 * (t - .6) / .16 * (1 - (t - .6) / .16) : 1;
+      const shape = (...points) => 'M' + points.map(p => p.map(n => n.toFixed(2)).join(' ')).join('L') + 'z';
+      const box = (x0, y0, x1, y1) => shape([x0, y0], [x1, y0], [x1, y1], [x0, y1]);
+      // A stroke from top to bottom: where its left edge is and how wide it is, at each end.
+      const leg = (top, topWide, foot, footWide) => shape([top, 0], [top + topWide, 0], [foot + footWide, 345], [foot, 345]);
+      // A 58 thick arm pinned at (x, y), turned by some degrees. 0 points right, 90 points down.
+      const arm = (x, y, long, deg) => {
+        const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+        return shape(...[[0, -29], [long - 29, -29], [long - 29, 29], [0, 29]].map(([a, b]) => [x + a * c - b * s, y + a * s + b * c]));
+      };
+      const draw = [
+        t => {                                     // M: an accordion that ends in a kick
+          const k = spring(t), a = 333 - 159 * k, b = a - 20 * spring(t - .12), c = b - 154 * spring(t - .2);
+          return box(333, 0, 380, 345) + leg(333 - 7 * k, 47, a + 6 * k, 47 + 13 * k) + leg(b, 47 + 6 * k, a, 47 + 5.5 * k) + leg(b + 2 * k, 47, c, 47 + 14 * k);
+        },
+        t => box(424, 287 - 287 * spring(t - .24), 482, 345),                                     // I: shoots up
+        t => box(526, 0, 584, 345) + arm(555, 316, 185, 90 * drop(t - .34) - 90),                 // L: drops its foot
+        t => box(751, 0, 809, 345) + arm(780, 29, 189, 90 - 90 * spring(t - .56))                 // E: swings its arms out
+          + arm(780, 172, 176, 90 - 90 * spring(t - .64)) + arm(780, 316, 189, 90 * drop(t - .6) - 90),
+        t => {                                     // S: a coil
+          const k = spring(t - .8), top = 287 - 287 * k, left = 316 - 193 * k, right = 316 - 91 * k, half = 29 + 5.9 * Math.min(1, k);
+          return box(980, top, 1200, top + 58) + box(980, top, 1040, left + half) + shape([980, left - half], [1200, right - half], [1200, right + half], [980, left + half])
+            + box(1140, right - half, 1200, 345) + box(980, 287, 1200, 345);
+        },
+      ];
+      const pose = t => letters.forEach((l, i) => l.setAttribute('d', draw[i](t)));
+      let start;
+      const open = now => {
+        const t = (now - (start ??= now + 300)) / 1000;
+        if (t < 1.9) { pose(t); requestAnimationFrame(open); } else letters.forEach((l, i) => l.setAttribute('d', finished[i]));
+      };
+      pose(0); requestAnimationFrame(open);
+    }
+    </script>
   </div>
 </header>
 
@@ -624,18 +666,6 @@ footer p{align-self:center}
   const $ = id => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const pick = list => list[Math.floor(Math.random() * list.length)];
-
-  /* ---- The M kicks its left leg out once on load ---- */
-  const drawM = k => $('m').setAttribute('points', `${156 - k},345 156,0 207,0 221,248 326,0 380,0 380,345 333,345 333,104 240,345 174,345 160,104 ${217 - k},345`);
-  if (!still.matches) {
-    drawM(50); const start = performance.now() + 250;
-    const open = now => {
-      const t = Math.max(0, (now - start) / 900);
-      drawM(t >= 1 ? 156 : Math.min(156, 50 + 106 * (1 - Math.exp(-6 * t) * Math.cos(9 * t))));
-      if (t < 1) requestAnimationFrame(open);
-    };
-    requestAnimationFrame(open);
-  }
 
   /* ---- The project tiles ---- */
   const FLAVORS = [  // from Vanilla's own theme files
