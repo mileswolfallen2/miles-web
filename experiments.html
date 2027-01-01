@@ -10,834 +10,550 @@
   <meta property="og:description" content="A cinematic visual timeline of the Internet's story, from the first packet-switched network to today's AI-powered web.">
   <meta property="og:image" content="https://milesallen.site/og.png">
   <meta property="og:url" content="https://milesallen.site/experiments.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="projects/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
   <style>
-:root{--exp-bg:#0a0a0f;}
-body{background:var(--exp-bg);color:#f4f4f8;font-size:15px;min-height:100vh;}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(18px);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);}
-.nav-logo{font-family:var(--font-pixel);font-size:10px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px;}
-.nav-logo .logo-dot{width:10px;height:10px;background:var(--accent);display:inline-block;}
-.nav-links{display:flex;gap:18px;}
-.nav-links a{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;}
-.nav-links a:hover{color:var(--accent);}
-.scroll-content{position:relative;z-index:1;padding-top:60px;}
-.hist-hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;perspective:1200px;text-align:center;padding:60px 5vw 80px;}
-.globe-wrap{width:260px;height:260px;position:relative;margin-bottom:32px;animation:globeFloat 6s ease-in-out infinite;transform-style:preserve-3d;}
-.hist-hero{background:radial-gradient(circle at top center, rgba(255,61,154,0.12), transparent 40%);}
-.hist-hero h1{max-width:780px;line-height:1.1;}
-.hist-hero .sub{font-family:var(--font-mono);font-size:14px;color:var(--muted);margin-top:24px;z-index:2;max-width:680px;line-height:1.8;}
-@keyframes globeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
-.globe-ring{position:absolute;width:100%;height:100%;border:2px solid rgba(255,61,154,0.2);border-radius:50%;left:0;top:0;transform-style:preserve-3d;}
-.globe-ring:nth-child(1){transform:rotateY(0deg);border-color:rgba(255,61,154,0.3);}
-.globe-ring:nth-child(2){transform:rotateY(30deg);border-color:rgba(255,61,154,0.2);}
-.globe-ring:nth-child(3){transform:rotateY(60deg);border-color:rgba(255,61,154,0.15);}
-.globe-ring:nth-child(4){transform:rotateY(90deg);border-color:rgba(255,61,154,0.2);}
-.globe-ring:nth-child(5){transform:rotateY(120deg);border-color:rgba(255,61,154,0.15);}
-.globe-ring:nth-child(6){transform:rotateX(60deg);border-color:rgba(255,61,154,0.12);}
-.globe-ring:nth-child(7){transform:rotateX(-60deg);border-color:rgba(255,61,154,0.12);}
-.hist-hero h1{font-family:var(--font-pixel);font-size:clamp(20px,5vw,42px);color:var(--text);text-shadow:4px 4px 0 var(--accent);z-index:2;line-height:1.3;}
-.hist-hero .sub{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:16px;z-index:2;max-width:500px;}
-.hist-progress{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;}
-.hist-progress a{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.12);transition:all .3s;display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative;}
-.hist-progress a .dot-label{position:absolute;left:22px;font-family:var(--font-mono);font-size:9px;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;background:rgba(10,10,15,0.94);padding:6px 10px;border:1px solid rgba(255,255,255,0.08);border-radius:999px;}
-.hist-progress a:hover .dot-label,.hist-progress a.active .dot-label{opacity:1;}
-.hist-progress a.active{background:var(--accent);transform:scale(1.35);box-shadow:0 0 18px rgba(255,61,154,0.35);}
-.hist-progress a:hover{background:rgba(255,61,154,0.5);transform:scale(1.15);}
-.hist-progress a .dot-dot{width:8px;height:8px;border-radius:50%;background:inherit;flex-shrink:0;}
-.era-indicator{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:50;text-align:right;pointer-events:none;transition:opacity .5s;}
-.era-indicator .ei-year{font-family:var(--font-pixel);font-size:9px;color:var(--accent);letter-spacing:.12em;}
-.era-indicator .ei-name{font-family:var(--font-mono);font-size:11px;color:var(--text);margin-top:2px;}
-.era-indicator .ei-bar{width:2px;height:30px;background:var(--accent);margin-left:auto;margin-top:6px;border-radius:1px;}
-.era{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:80px 5vw;position:relative;overflow:hidden;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:28px;box-shadow:0 30px 100px rgba(0,0,0,0.18);margin:0 auto 40px;max-width:1180px;}
-.era-header{text-align:center;margin-bottom:34px;z-index:2;width:100%;}
-.era-header .year{font-family:var(--font-pixel);font-size:11px;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;}
-.era-header h2{font-family:var(--font-pixel);font-size:clamp(24px,4vw,42px);color:var(--text);margin-top:12px;text-transform:uppercase;letter-spacing:.08em;}
-.era-header p{font-family:var(--font-mono);font-size:14px;color:#c4c4d1;max-width:700px;margin:14px auto 0;line-height:1.85;}
-.era-content{position:relative;z-index:2;width:100%;max-width:920px;padding-top:18px;}
+/* Each era is a band of color */
+.era{position:relative;padding-block:var(--gap);padding-inline:max(var(--gutter),calc((100% - 1360px)/2 + var(--gutter)));scroll-margin-top:48px;overflow:clip}
+.era-header{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:12px clamp(32px,6vw,96px)}
+.era-header .year{grid-row:span 2;font:400 clamp(34px,5vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.era-header h2{font-size:clamp(26px,3vw,42px)}
+.era-header p{font-size:clamp(18px,1.6vw,22px);max-width:33em}
+.era-content{position:relative;margin-top:clamp(36px,5vw,72px)}
+.era h3{font:700 21px/1.25 var(--text);letter-spacing:0}
+.era-70s,.era-www,.era-dotcom,.era-web2,.era-cloud,.era-inventions{background:var(--blue);color:#fff}
+.era-83,.era-90s,.era-js,.era-phone,.era-2010s{background:var(--orange)}
+.era-69,.era-80s,.era-crash,.era-streaming,.era-2020s{background:#000;color:#fff}
 
-.era-50s .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
-.era-50s .node-card{border:2px solid rgba(0,255,65,0.15);background:rgba(0,255,65,0.03);padding:24px;text-align:center;position:relative;font-family:var(--font-mono);font-size:12px;color:#aaa;}
-.era-50s .node-card .pulse{position:absolute;width:100%;height:100%;top:0;left:0;border:2px solid rgba(0,255,65,0.1);animation:nodePulse 2s ease-out infinite;pointer-events:none;}
-.era-50s .node-card:nth-child(2) .pulse{animation-delay:.5s;}
-.era-50s .node-card:nth-child(3) .pulse{animation-delay:1s;}
-.era-50s .node-card:nth-child(4) .pulse{animation-delay:1.5s;}
-@keyframes nodePulse{0%{transform:scale(1);opacity:1;}100%{transform:scale(1.15);opacity:0;}}
-.era-50s .node-card .label{color:var(--green, #39FF14);font-size:10px;font-family:var(--font-pixel);text-transform:uppercase;margin-bottom:8px;display:block;}
-.era-50s .network-lines{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+/* Top of the page */
+.hist-hero{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px clamp(32px,5vw,72px);align-items:end}
+.hist-hero .lead{margin-top:clamp(24px,3vw,40px)}
+.globe-wrap{position:relative;width:100%;max-width:340px;aspect-ratio:1;justify-self:end}
+.globe-ring{position:absolute;inset:0;border:3px solid #fff;border-radius:50%}
+.globe-ring:nth-child(2){inset:0 14%}
+.globe-ring:nth-child(3){inset:0 32%}
+.globe-ring:nth-child(4){inset:0 auto 0 calc(50% - 1.5px);width:0;border-width:0 0 0 3px;border-radius:0}
+.globe-ring:nth-child(5){inset:calc(50% - 1.5px) 0 auto;height:0;border-width:3px 0 0;border-radius:0}
+.globe-ring:nth-child(6){inset:calc(25% - 1.5px) 6.7% auto;height:0;border-width:3px 0 0;border-radius:0}
+.globe-ring:nth-child(7){inset:calc(75% - 1.5px) 6.7% auto;height:0;border-width:3px 0 0;border-radius:0}
 
-.era-69 .terminal-box{background:#0d0d0d;border:2px solid #33ff33;padding:28px;font-family:var(--font-mono);font-size:14px;color:#33ff33;max-width:600px;margin:0 auto;position:relative;box-shadow:0 0 30px rgba(51,255,51,0.05);}
-.era-69 .terminal-box .prompt{color:#888;}
-.era-69 .terminal-box .cursor{animation:blink 1s step-end infinite;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
-.era-69 .terminal-box .crash-text{color:#ff3333;font-weight:700;}
-.era-69 .scanlines{position:absolute;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,0.03) 2px,rgba(0,255,0,0.03) 4px);pointer-events:none;}
+/* The timeline bar that follows you down */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);height:48px;padding-inline:max(var(--gutter),calc((100% - 1360px)/2 + var(--gutter)));background:#000;color:#fff;border-bottom:2px solid #fff}
+.era-indicator{display:flex;gap:10px;flex:0 0 17em;font-weight:600;white-space:nowrap}
+.ei-year{font-variant-numeric:tabular-nums}
+.ei-name{font-weight:400}
+.hist-progress{display:flex;flex:1}
+.hist-progress a{position:relative;flex:1;height:46px;padding:15px 2px;color:#fff}
+.dot-dot{display:block;height:100%;background:#fff;border:2px solid #fff}
+.hist-progress a.active .dot-dot{background:var(--orange);border-color:var(--orange)}
+.hist-progress a.active~a .dot-dot{background:none}
+.hist-progress a:hover .dot-dot,.hist-progress a.active~a:hover .dot-dot{background:var(--blue)}
+.hist-progress a:focus-visible{outline-offset:-4px}
+.dot-label{position:absolute;top:100%;left:0;display:none;padding:8px 14px;background:#fff;color:#000;border:2px solid #000;font-weight:600;white-space:nowrap}
+.hist-progress a:nth-last-child(-n+12) .dot-label{left:auto;right:0}
+.hist-progress a:hover .dot-label,.hist-progress a:focus-visible .dot-label{display:block}
+.bar .pause{flex:none;min-width:4em}
 
-.era-70s .net-canvas{width:100%;height:400px;border:2px solid rgba(255,61,154,0.1);background:rgba(255,61,154,0.02);position:relative;overflow:hidden;}
-.era-70s .net-label{font-family:var(--font-pixel);font-size:8px;color:var(--muted);text-align:center;margin-top:8px;text-transform:uppercase;}
+/* 1950s: packets hopping between four ideas */
+.network-lines,.social-lines-canvas{position:absolute;inset:0;pointer-events:none}
+.network-lines canvas,.social-lines-canvas canvas{display:block;width:100%;height:100%}
+.era-50s .grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,8vw,110px) clamp(56px,16vw,240px)}
+.node-card{padding:clamp(18px,2.4vw,32px);background:var(--blue);color:#fff;font-size:18px}
+.node-card .label{display:block;margin-bottom:6px;font:400 clamp(20px,2.4vw,34px)/1.05 var(--display);letter-spacing:-.01em}
 
-.era-83 .countdown{text-align:center;}
-.era-83 .big-date{font-family:var(--font-pixel);font-size:clamp(32px,8vw,72px);color:var(--accent);text-shadow:0 0 40px rgba(255,61,154,0.3);}
-.era-83 .big-date .hl{color:var(--tape);}
-.era-83 .bday-particles{position:relative;height:200px;overflow:hidden;}
-.era-83 .confetti{position:absolute;width:8px;height:8px;animation:confettiFall linear infinite;}
-@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(200px) rotate(720deg);opacity:0;}}
+/* 1969 and the 1980s: terminals */
+.terminal-box{border:4px solid #fff;padding:clamp(20px,3.4vw,48px);font-size:clamp(17px,2vw,26px);line-height:1.5;font-weight:600}
+.terminal-box p+p{margin-top:0}
+.terminal-box .gap{margin-top:1em}
+.crash-text{width:max-content;max-width:100%;margin-top:.4em;padding:2px .5em;background:var(--orange);color:#000}
+.cursor,.blink-cursor,.c-bar{animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.crt-box{border:4px solid #fff;padding:clamp(20px,3.4vw,48px);min-height:clamp(150px,22vw,300px)}
+.crt-text{font-size:clamp(20px,3.3vw,46px);line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.crt-text .prompt{display:block;font-size:clamp(17px,1.8vw,24px);font-weight:400}
+.blink-cursor{display:inline-block;width:.55em;height:1em;margin-left:.1em;background:var(--orange);vertical-align:-.15em}
 
-.era-80s .crt-box{background:#0a0a0a;border:4px solid #333;border-radius:8px;padding:32px;max-width:600px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,0.5),inset 0 0 60px rgba(0,255,0,0.02);position:relative;}
-.era-80s .crt-box::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,0,0.04) 2px,rgba(0,255,0,0.04) 4px);pointer-events:none;border-radius:4px;}
-.era-80s .crt-text{font-family:var(--font-mono);font-size:13px;color:#33ff33;line-height:1.9;}
-.era-80s .crt-text .prompt{color:#888;}
-.era-80s .crt-text .blink-cursor{animation:blink2 1s step-end infinite;background:#33ff33;display:inline-block;width:8px;height:14px;vertical-align:text-bottom;}
-@keyframes blink2{0%,100%{opacity:1;}50%{opacity:0;}}
+/* 1970s: networks joining up */
+.net-canvas{height:clamp(300px,36vw,480px);border:4px solid #fff;overflow:hidden}
+.net-canvas canvas{display:block}
+.net-label,.badge{margin-top:14px;font-weight:600}
 
-.era-dns .dns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;}
-.era-dns .dns-card{background:rgba(255,255,255,0.03);border:2px solid rgba(255,255,255,0.1);padding:24px 16px;text-align:center;font-family:var(--font-pixel);font-size:9px;text-transform:uppercase;transition:all .3s;}
-.era-dns .dns-card:hover{border-color:var(--accent);background:rgba(255,61,154,0.06);transform:translateY(-4px);}
-.era-dns .dns-card .domain{color:var(--text);font-size:12px;font-family:var(--font-mono);font-weight:700;text-transform:none;}
-.era-dns .dns-card .tld{color:var(--accent);font-size:18px;display:block;margin-bottom:6px;}
-.era-dns .dns-card .desc{margin-top:8px;color:var(--muted);font-family:var(--font-mono);font-size:10px;text-transform:none;}
+/* 1983 */
+.big-date{position:relative;font:400 clamp(48px,16.4vw,232px)/.9 var(--display);letter-spacing:-.03em}
+.date-note{position:relative;margin-top:24px;font-size:clamp(18px,2vw,26px);font-weight:600}
+.era-83 .era-content{padding-bottom:40px}
+.bday-particles{position:absolute;inset:-60px 0 90px;overflow:hidden}
+.confetti{position:absolute;top:0;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(560px) rotate(720deg)}}
 
-.era-www .first-page{background:#fff;color:#000;padding:40px;max-width:600px;margin:0 auto;font-family:'Times New Roman',serif;}
-.era-www .first-page h1{font-size:24px;font-weight:700;margin-bottom:16px;}
-.era-www .first-page p{font-size:16px;line-height:1.5;margin-bottom:12px;}
-.era-www .first-page a{color:#00e;text-decoration:underline;}
-.era-www .first-page hr{border:none;border-top:1px solid #000;margin:16px 0;}
-.era-www .first-page address{font-style:italic;font-size:14px;margin-top:16px;}
-.era-www .badge{font-family:var(--font-pixel);font-size:8px;color:var(--muted);text-align:center;margin-top:12px;}
+/* Domain names */
+.dns-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid #000}
+.dns-card{padding:clamp(14px,2vw,26px);outline:1px solid #000}
+.dns-card .tld{display:block;margin-bottom:10px;font:400 clamp(28px,5vw,68px)/1 var(--display);letter-spacing:-.02em}
+.dns-card .domain{font-weight:700}
+.dns-card.active{background:var(--blue);color:#fff}
+.dns-resolver{display:flex;flex-wrap:wrap;gap:0 .5em;margin-top:28px;font-size:clamp(20px,2.8vw,38px);font-weight:600;line-height:1.3}
 
-.era-90s .retro-box{background:#fff;padding:40px;max-width:600px;margin:0 auto;border:2px solid #ccc;}
-.era-90s .retro-box h1{font-family:'Times New Roman',serif;font-size:28px;color:#000;margin-bottom:16px;}
-.era-90s .retro-box p{font-family:'Times New Roman',serif;font-size:16px;color:#000;line-height:1.5;margin-bottom:12px;}
-.era-90s .retro-box a{color:#00e;text-decoration:underline;}
-.era-90s .retro-box hr{border:none;border-top:2px solid #ccc;margin:16px 0;}
-.era-90s .retro-box .tag{background:#ccc;color:#000;padding:2px 6px;font-family:var(--font-mono);font-size:10px;display:inline-block;margin:2px;}
+/* The first web pages keep their own look, because that is the point of them */
+.first-page,.retro-box{max-width:820px;background:#fff;color:#000;padding:clamp(22px,4vw,56px);font:400 19px/1.45 "Times New Roman",Times,serif}
+.first-page h1,.retro-box h1{font:700 clamp(26px,3vw,36px)/1.15 "Times New Roman",Times,serif;letter-spacing:0;margin-bottom:16px}
+.first-page p+p,.retro-box p+p{margin-top:14px}
+.first-page a,.retro-box a{color:#00e;text-decoration:underline}
+.first-page :focus-visible,.retro-box :focus-visible{outline-color:#00e}
+.first-page hr,.retro-box hr{margin:20px 0;border:0;border-top:1px solid #000}
+.first-page address{margin-top:18px}
+.tag-blink{margin-right:14px;font-size:17px;font-weight:700;animation:blink 1.2s step-end infinite}
 
-.era-browsers .browser-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
-.era-browsers .browser-card{background:rgba(255,255,255,0.02);border:2px solid rgba(255,255,255,0.1);padding:24px;position:relative;transition:border-color .3s;}
-.era-browsers .browser-card:hover{border-color:var(--accent);}
-.era-browsers .browser-card .logo{font-size:32px;display:block;margin-bottom:12px;}
-.era-browsers .browser-card h3{font-family:var(--font-pixel);font-size:9px;color:var(--text);text-transform:uppercase;margin-bottom:8px;}
-.era-browsers .browser-card p{font-family:var(--font-mono);font-size:11px;color:#999;line-height:1.6;}
-.era-browsers .browser-window{background:#c0c0c0;border:2px solid #000;padding:4px;max-width:450px;margin:20px auto;}
-.era-browsers .browser-window .title-bar{background:#000080;color:#fff;padding:4px 8px;font-family:var(--font-mono);font-size:11px;display:flex;justify-content:space-between;}
-.era-browsers .browser-window .body{background:#fff;color:#000;padding:16px;min-height:100px;font-family:'Times New Roman',serif;font-size:14px;}
+/* Browsers */
+.browsers{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.browser-card{padding-block:18px;border-top:2px solid #000}
+.browser-card:last-child{border-bottom:2px solid #000}
+.browser-card p{margin-top:6px;font-size:18px}
+.browser-window{border:4px solid #000}
+.title-bar{display:flex;justify-content:space-between;padding:10px 16px;background:var(--blue);color:#fff;font-weight:600}
+.browser-window .body{display:flex;flex-direction:column;justify-content:center;gap:28px;min-height:clamp(200px,24vw,330px);padding:24px;font:400 clamp(34px,5.6vw,80px)/1 var(--display);letter-spacing:-.02em;text-align:center}
+.loading-bar-track{height:24px;border:2px solid #000}
+.loading-bar-fill{width:0;height:100%;background:var(--orange)}
 
-.era-dotcom .boom-text{text-align:center;font-family:var(--font-pixel);font-size:clamp(32px,8vw,80px);color:var(--green, #39FF14);text-shadow:0 0 60px rgba(57,255,20,0.2);position:relative;}
-.era-dotcom .boom-text .dot{color:var(--accent);}
-.era-dotcom .sub-text{font-family:var(--font-mono);font-size:11px;color:var(--muted);text-align:center;margin-top:12px;}
-.era-dotcom .money-rain{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
-.era-dotcom .money-rain span{position:absolute;font-family:var(--font-pixel);font-size:14px;color:var(--green);animation:moneyFall 3s linear infinite;opacity:.3;}
-@keyframes moneyFall{0%{transform:translateY(-20px) rotate(0deg);opacity:0.3;}100%{transform:translateY(100vh) rotate(360deg);opacity:0;}}
+/* Dot-com boom */
+.boom-text{position:relative;font:400 clamp(92px,28vw,390px)/.8 var(--display);letter-spacing:-.04em}
+.sub-text{position:relative;margin-top:clamp(28px,4vw,56px);font-size:clamp(18px,2vw,26px);font-weight:600}
+.money-rain{position:absolute;inset:-40px 0 70px;overflow:hidden}
+.money-rain span{position:absolute;top:0;font-family:var(--display);color:#000;animation:fall 3s linear infinite}
 
-.era-search .search-stack{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:8px;}
-.era-search .search-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.02);transition:all .3s;}
-.era-search .search-bar:hover{border-color:var(--accent);}
-.era-search .search-bar .name{font-family:var(--font-pixel);font-size:8px;color:var(--accent);min-width:70px;text-transform:uppercase;}
-.era-search .search-bar .bar{flex:1;height:20px;background:rgba(255,255,255,0.05);position:relative;overflow:hidden;}
-.era-search .search-bar .bar .fill{height:100%;background:var(--accent);animation:searchFill 2s ease-in-out infinite;width:60%;}
-@keyframes searchFill{0%{width:20%;}50%{width:80%;}100%{width:20%;}}
-.era-search .search-bar .bar .fill.g{background:var(--green, #39FF14);}
-.era-search .search-bar .bar .fill.y{background:var(--tape);}
+/* Search engines */
+.search{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px)}
+.search-bar{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;padding-block:14px;border-top:2px solid #000}
+.search-bar:last-child{border-bottom:2px solid #000}
+.search-bar .name{font-size:19px;font-weight:700}
+.search-bar .bar-track{height:22px}
+.search-bar .fill{width:60%;height:100%;background:#000;animation:seek 2s ease-in-out infinite}
+.search-bar .fill.g{background:var(--blue)}
+@keyframes seek{0%,100%{width:20%}50%{width:80%}}
+.search-out{min-height:270px}
+.search-query-box{padding:16px 20px;border:4px solid #000;font-size:clamp(19px,2.2vw,28px);font-weight:600;min-height:4.1em;line-height:1.3}
+@media(min-width:900px){.search-query-box{min-height:0}}
+.c-bar{display:inline-block;width:3px;height:1.1em;margin-left:2px;background:var(--blue);vertical-align:-.2em}
+.search-res{display:none;padding-top:20px;font-size:18px}
+.sr-t{font-size:21px;font-weight:700;color:var(--blue)}
+.sr-u{font-size:15px;color:var(--grey);overflow-wrap:anywhere;margin:2px 0 6px}
 
-.era-js .js-box{text-align:center;padding:40px;border:2px solid rgba(255,255,255,0.1);max-width:450px;margin:0 auto;}
-.era-js .js-box .counter{font-family:var(--font-mono);font-size:clamp(48px,10vw,96px);font-weight:700;color:var(--accent);}
-.era-js .js-box .js-buttons{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
-.era-js .js-box .js-btn{padding:10px 20px;background:transparent;border:2px solid var(--accent);color:var(--accent);font-family:var(--font-pixel);font-size:8px;text-transform:uppercase;letter-spacing:.06em;}
-.era-js .js-box .js-btn:hover{background:var(--accent);color:var(--exp-bg);}
-.era-js .js-box .timestamp{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:16px;}
+/* JavaScript: the counter really counts */
+.js-box{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px 60px}
+.counter{font:400 clamp(110px,22vw,300px)/.8 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.js-label{margin-top:24px;font-size:20px;font-weight:600}
+.js-buttons{display:flex;gap:10px}
+.js-btn{min-width:84px;min-height:72px;background:#000;color:#fff;font-size:26px}
+.js-btn:hover{background:var(--blue)}
+.js-btn:focus-visible{outline-color:#000}
+.timestamp{margin-top:14px}
 
-.era-crash .crash-visual{position:relative;text-align:center;}
-.era-crash .crash-num{font-family:var(--font-pixel);font-size:clamp(40px,10vw,100px);color:#ff0000;animation:crashShake .15s infinite;display:inline-block;}
-@keyframes crashShake{0%{transform:translate(0,0) rotate(0deg);}25%{transform:translate(2px,-1px) rotate(1deg);}50%{transform:translate(-1px,2px) rotate(-1deg);}75%{transform:translate(2px,1px) rotate(0deg);}100%{transform:translate(-2px,-1px) rotate(1deg);}}
-.era-crash .crash-sub{font-family:var(--font-mono);font-size:12px;color:#ff0000;margin-top:12px;opacity:.6;}
-.era-crash .crash-bars{display:flex;gap:4px;justify-content:center;margin-top:24px;height:80px;align-items:flex-end;}
-.era-crash .crash-bars .bar{width:20px;background:#ff0000;animation:barDrop 3s ease-in-out infinite;opacity:.3;}
-.era-crash .crash-bars .bar:nth-child(1){height:80px;animation-delay:0s;}
-.era-crash .crash-bars .bar:nth-child(2){height:50px;animation-delay:.2s;}
-.era-crash .crash-bars .bar:nth-child(3){height:20px;animation-delay:.4s;}
-.era-crash .crash-bars .bar:nth-child(4){height:10px;animation-delay:.6s;}
-.era-crash .crash-bars .bar:nth-child(5){height:5px;animation-delay:.8s;}
-.era-crash .crash-bars .bar:nth-child(6){height:3px;animation-delay:1s;}
-.era-crash .crash-bars .bar:nth-child(7){height:2px;animation-delay:1.2s;}
-@keyframes barDrop{0%,100%{opacity:0.3;}50%{opacity:1;}}
+/* Crash */
+.crash-visual{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px);align-items:end}
+.crash-num{font:400 clamp(84px,17vw,240px)/.85 var(--display);letter-spacing:-.04em;color:var(--orange)}
+.crash-sub{margin-top:24px;font-size:20px;font-weight:600}
+.crash-bars{display:flex;align-items:flex-end;gap:10px;height:clamp(160px,22vw,300px);border-bottom:2px solid #fff}
+.crash-bars .bar-drop{flex:1;height:100%;background:#fff}
+.bar-drop:nth-child(2){height:62.5%}.bar-drop:nth-child(3){height:25%}.bar-drop:nth-child(4){height:12.5%}.bar-drop:nth-child(5){height:6.25%}.bar-drop:nth-child(6){height:3.75%}.bar-drop:nth-child(7){height:2.5%}
 
-.era-broadband .speed-meter{width:300px;height:300px;border-radius:50%;border:4px solid rgba(255,255,255,0.1);position:relative;margin:0 auto;}
-.era-broadband .speed-meter .needle{position:absolute;bottom:50%;left:50%;width:4px;height:45%;background:var(--accent);transform-origin:bottom center;transform:translateX(-50%) rotate(-90deg);animation:needleSweep 4s ease-in-out infinite;border-radius:2px;}
-@keyframes needleSweep{0%{transform:translateX(-50%) rotate(-80deg);}50%{transform:translateX(-50%) rotate(80deg);}100%{transform:translateX(-50%) rotate(-80deg);}}
-.era-broadband .speed-meter .label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-pixel);font-size:12px;color:var(--text);text-align:center;}
-.era-broadband .speed-meter .label .val{display:block;font-size:24px;color:var(--accent);margin-bottom:4px;}
-.era-broadband .speed-steps{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
-.era-broadband .speed-step{padding:10px 18px;border:1px solid rgba(255,255,255,0.08);font-family:var(--font-mono);font-size:11px;color:var(--muted);}
-.era-broadband .speed-step .hl{color:var(--text);font-weight:700;}
+/* Broadband */
+.broadband{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.dial{position:relative;max-width:420px;aspect-ratio:2;border:4px solid #000;border-radius:999px 999px 0 0;overflow:hidden}
+.needle{position:absolute;bottom:0;left:calc(50% - 5px);width:10px;height:88%;background:var(--orange);transform-origin:bottom center;transform:rotate(-70deg);animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(80deg)}}
+.speed-meter .label{display:flex;align-items:baseline;gap:14px;margin-top:16px;font-size:20px;font-weight:600}
+.speed-meter .val{font:400 clamp(40px,5vw,68px)/1 var(--display);letter-spacing:-.02em}
+.speed-step{display:flex;justify-content:space-between;gap:20px;padding-block:16px;border-top:2px solid #000;font-size:clamp(20px,2.2vw,28px)}
+.speed-step:last-child{border-bottom:2px solid #000}
+.hl{font-weight:700}
 
-.era-web2 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
-.era-web2 .w2-card{border:1px solid rgba(255,255,255,0.08);padding:20px;background:rgba(255,255,255,0.02);text-align:center;transition:border-color .3s,transform .3s;}
-.era-web2 .w2-card:hover{border-color:var(--accent);transform:translateY(-3px);}
-.era-web2 .w2-card .emoji{font-size:28px;margin-bottom:8px;display:block;}
-.era-web2 .w2-card h3{font-family:var(--font-pixel);font-size:8px;color:var(--text);text-transform:uppercase;margin-bottom:6px;}
-.era-web2 .w2-card p{font-family:var(--font-mono);font-size:11px;color:#888;line-height:1.5;}
+/* Web 2.0 */
+.w2-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px clamp(32px,6vw,96px);align-items:baseline;padding-block:18px;border-top:2px solid #fff}
+.w2-card:last-child{border-bottom:2px solid #fff}
+.w2-card h3{font:400 clamp(24px,2.8vw,38px)/1.05 var(--display);letter-spacing:-.015em}
+.w2-card p{font-size:19px}
 
-.era-social .platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;}
-.era-social .platform-card{padding:24px 16px;border:2px solid rgba(255,255,255,0.08);text-align:center;transition:all .3s;position:relative;overflow:hidden;}
-.era-social .platform-card:hover{border-color:var(--accent);transform:scale(1.03);}
-.era-social .platform-card .icon{font-size:32px;margin-bottom:10px;display:block;}
-.era-social .platform-card .name{font-family:var(--font-pixel);font-size:8px;text-transform:uppercase;color:var(--text);}
-.era-social .platform-card .year{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:4px;}
-.era-social .platform-card .glow{position:absolute;width:100%;height:2px;bottom:0;left:0;animation:glowPulse 2s ease-in-out infinite;}
-@keyframes glowPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+/* Social */
+.platform-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,8vw,110px) clamp(32px,10vw,150px)}
+.platform-card{padding:clamp(14px,2vw,26px);background:#000;color:#fff}
+.platform-card .name{display:block;font:400 clamp(17px,2.3vw,32px)/1.1 var(--display);letter-spacing:-.015em}
+.platform-card .year{display:block;margin-top:6px}
 
-.era-phone .phone-frame{width:220px;height:440px;border:4px solid #333;border-radius:36px;margin:0 auto;padding:12px;position:relative;background:#000;box-shadow:0 0 60px rgba(255,61,154,0.1);}
-.era-phone .phone-frame .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:#111;border-radius:0 0 12px 12px;}
-.era-phone .phone-frame .screen{width:100%;height:100%;background:var(--exp-bg);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:16px;text-align:center;}
-.era-phone .phone-frame .screen .app-icon{width:40px;height:40px;background:var(--accent);margin:4px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border-radius:10px;}
-.era-phone .phone-frame .screen .app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-bottom:12px;}
-.era-phone .phone-frame .screen .status-bar{font-family:var(--font-mono);font-size:7px;color:var(--muted);width:100%;display:flex;justify-content:space-between;margin-bottom:8px;}
+/* Phone */
+.era-phone{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.era-phone .era-header{display:block}
+.era-phone .era-header>*+*{margin-top:20px}
+.era-phone .era-content{margin:0}
+.phone-frame{width:min(100%,280px);margin-inline:auto;padding:14px 14px 20px;background:#000}
+.notch{width:60px;height:6px;margin:4px auto 16px;background:#fff}
+.screen{padding:12px 14px 20px;background:#fff;color:#000;text-align:center;font-weight:600}
+.status-bar{margin-bottom:20px;font-variant-numeric:tabular-nums}
+.screen .app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:clamp(60px,8vw,110px)}
+.app-icon{aspect-ratio:1;background:var(--blue)}
+.app-icon:nth-child(3n+2){background:#000}
+.app-icon:nth-child(4n+3){background:var(--orange)}
 
-.era-cloud .cloud-canvas{width:100%;height:350px;border:2px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.01);position:relative;overflow:hidden;}
-.era-cloud .cloud-node{position:absolute;border:2px solid rgba(255,255,255,0.1);padding:8px 16px;font-family:var(--font-pixel);font-size:7px;color:var(--muted);text-transform:uppercase;background:rgba(10,10,15,0.9);}
-.era-cloud .cloud-node .hl{color:var(--accent);}
-.era-cloud .cloud-shape{position:absolute;width:120px;height:60px;background:rgba(255,61,154,0.04);border:2px solid rgba(255,61,154,0.1);border-radius:60px;animation:cloudDrift 8s ease-in-out infinite;}
-@keyframes cloudDrift{0%,100%{transform:translateX(0);}50%{transform:translateX(20px);}}
+/* Cloud */
+.cloud-canvas{position:relative;height:clamp(360px,36vw,480px);border:4px solid #fff;overflow:hidden}
+.cloud-shape{position:absolute;background:#fff;border-radius:99px}
+.cloud-node{position:absolute;padding:10px 18px;background:#000;color:#fff;font-size:20px;white-space:nowrap}
 
-.era-streaming .player-box{max-width:450px;margin:0 auto;background:#111;border:2px solid rgba(255,255,255,0.1);padding:24px;}
-.era-streaming .player-box .track{display:flex;align-items:center;gap:16px;margin-bottom:16px;}
-.era-streaming .player-box .track .art{width:48px;height:48px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;}
-.era-streaming .player-box .track .info .name{font-family:var(--font-mono);font-size:13px;color:var(--text);}
-.era-streaming .player-box .track .info .artist{font-family:var(--font-mono);font-size:10px;color:var(--muted);}
-.era-streaming .player-box .waveform{display:flex;gap:3px;height:40px;align-items:center;justify-content:center;}
-.era-streaming .player-box .waveform .bar{width:4px;background:var(--accent);animation:waveAnim .6s ease-in-out infinite;border-radius:2px;}
-.era-streaming .player-box .waveform .bar:nth-child(1){height:20px;animation-delay:0s;}
-.era-streaming .player-box .waveform .bar:nth-child(2){height:30px;animation-delay:.1s;}
-.era-streaming .player-box .waveform .bar:nth-child(3){height:40px;animation-delay:.2s;}
-.era-streaming .player-box .waveform .bar:nth-child(4){height:25px;animation-delay:.3s;}
-.era-streaming .player-box .waveform .bar:nth-child(5){height:35px;animation-delay:.4s;}
-.era-streaming .player-box .waveform .bar:nth-child(6){height:15px;animation-delay:.15s;}
-.era-streaming .player-box .waveform .bar:nth-child(7){height:30px;animation-delay:.35s;}
-.era-streaming .player-box .waveform .bar:nth-child(8){height:22px;animation-delay:.05s;}
-.era-streaming .player-box .controls{display:flex;gap:20px;justify-content:center;margin-top:16px;}
-.era-streaming .player-box .controls .ctrl{font-size:24px;cursor:default;transition:color .2s;}
-.era-streaming .player-box .controls .ctrl:hover{color:var(--accent);}
+/* Streaming */
+.player-box{border:4px solid #fff;padding:clamp(20px,3.4vw,48px)}
+.track{display:flex;align-items:center;gap:20px}
+.art{flex:none;width:clamp(64px,8vw,110px);aspect-ratio:1;background:var(--orange)}
+.track .name{font:400 clamp(21px,3.3vw,46px)/1.05 var(--display);letter-spacing:-.015em}
+.track .artist{margin-top:8px;font-size:19px}
+.waveform{display:flex;align-items:center;gap:clamp(6px,1vw,14px);height:clamp(90px,12vw,160px);margin-block:28px}
+.wave{flex:0 0 clamp(14px,2.4vw,30px);background:#fff;animation:wave .6s ease-in-out infinite alternate}
+.wave:nth-child(1){height:50%}.wave:nth-child(2){height:75%;animation-delay:-.1s}.wave:nth-child(3){height:100%;animation-delay:-.2s}.wave:nth-child(4){height:62%;animation-delay:-.3s}.wave:nth-child(5){height:88%;animation-delay:-.4s}.wave:nth-child(6){height:38%;animation-delay:-.15s}.wave:nth-child(7){height:75%;animation-delay:-.35s}.wave:nth-child(8){height:55%;animation-delay:-.05s}
+@keyframes wave{to{transform:scaleY(.4)}}
+.controls{display:flex;gap:36px;fill:#fff}
+.services{margin-top:24px;font-size:18px}
+.services a{text-decoration:none}
+.services a:hover{text-decoration:underline}
 
-.era-modern .app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;max-width:600px;margin:0 auto;}
-.era-modern .app-item{padding:16px;border:1px solid rgba(255,255,255,0.06);text-align:center;transition:all .2s;background:rgba(255,255,255,0.02);}
-.era-modern .app-item:hover{border-color:var(--accent);transform:translateY(-3px);}
-.era-modern .app-item .emoji{font-size:22px;display:block;margin-bottom:4px;}
-.era-modern .app-item .name{font-family:var(--font-mono);font-size:9px;color:var(--text);}
-.era-modern .app-item .cat{font-family:var(--font-pixel);font-size:6px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+/* Web apps */
+.era-modern .app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid #000}
+.app-item{padding:clamp(14px,2vw,26px);outline:1px solid #000}
+.app-item .name{display:block;font:400 clamp(18px,2.3vw,31px)/1.05 var(--display);letter-spacing:-.015em}
+.app-item .cat{display:block;margin-top:8px;color:var(--grey)}
 
-.era-2010s .timeline{position:relative;padding-left:30px;max-width:600px;margin:0 auto;}
-.era-2010s .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(255,61,154,0.2);}
-.era-2010s .tl-item{position:relative;margin-bottom:24px;padding-left:20px;font-family:var(--font-mono);font-size:12px;color:#999;line-height:1.6;}
-.era-2010s .tl-item::before{content:'';position:absolute;left:-26px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--exp-bg);}
-.era-2010s .tl-item .yr{font-family:var(--font-pixel);font-size:9px;color:var(--accent);display:block;margin-bottom:2px;}
-.era-2010s .tl-item .hl{color:var(--text);}
+/* 2010s */
+.tl-item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px clamp(32px,6vw,96px);align-items:baseline;padding-block:16px;border-top:2px solid #000;font-size:clamp(18px,1.6vw,22px)}
+.tl-item:last-child{border-bottom:2px solid #000}
+.tl-item .yr{font:400 clamp(28px,3.4vw,46px)/1 var(--display);letter-spacing:-.02em}
 
-.era-2020s .ai-visual{position:relative;height:300px;display:flex;align-items:center;justify-content:center;}
-.era-2020s .ai-node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);animation:aiPulse 2s ease-in-out infinite;}
-.era-2020s .ai-node:nth-child(1){top:20%;left:30%;animation-delay:0s;}
-.era-2020s .ai-node:nth-child(2){top:60%;left:20%;animation-delay:.3s;}
-.era-2020s .ai-node:nth-child(3){top:30%;left:60%;animation-delay:.6s;}
-.era-2020s .ai-node:nth-child(4){top:70%;left:70%;animation-delay:.9s;}
-.era-2020s .ai-node:nth-child(5){top:10%;left:80%;animation-delay:1.2s;}
-.era-2020s .ai-node:nth-child(6){top:80%;left:40%;animation-delay:1.5s;}
-.era-2020s .ai-node:nth-child(7){top:50%;left:50%;width:20px;height:20px;background:var(--tape);animation-delay:.5s;}
-@keyframes aiPulse{0%,100%{transform:scale(1);opacity:.4;box-shadow:0 0 0 0 rgba(255,61,154,0.4);}50%{transform:scale(1.3);opacity:1;box-shadow:0 0 20px 10px rgba(255,61,154,0.1);}}
-.era-2020s .ai-text{text-align:center;font-family:var(--font-mono);font-size:12px;color:#999;margin-top:16px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;}
+/* AI */
+.ai-visual{position:relative;height:clamp(260px,32vw,420px);border:4px solid #fff}
+.ai-visual svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff}
+.ai-node{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff;animation:think 2s ease-in-out infinite}
+.ai-node:nth-of-type(1){top:20%;left:30%}.ai-node:nth-of-type(2){top:60%;left:20%;animation-delay:-.3s}.ai-node:nth-of-type(3){top:30%;left:60%;animation-delay:-.6s}.ai-node:nth-of-type(4){top:70%;left:70%;animation-delay:-.9s}.ai-node:nth-of-type(5){top:16%;left:80%;animation-delay:-1.2s}.ai-node:nth-of-type(6){top:80%;left:40%;animation-delay:-1.5s}
+.ai-node:nth-of-type(7){top:50%;left:50%;width:64px;height:64px;margin:-32px;background:var(--orange);animation-delay:-.5s}
+@keyframes think{50%{transform:scale(.6)}}
+.ai-text{margin-top:24px;font-size:clamp(18px,2vw,26px);font-weight:600}
 
-.era-flow .flow-diagram{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:500px;margin:0 auto;}
-.era-flow .flow-diagram .flow-row{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;}
-.era-flow .flow-diagram .flow-box{padding:8px 16px;border:2px solid rgba(255,255,255,0.1);font-family:var(--font-mono);font-size:10px;color:#aaa;text-align:center;background:rgba(255,255,255,0.02);}
-.era-flow .flow-diagram .flow-box.hl{border-color:var(--accent);color:var(--accent);}
-.era-flow .flow-diagram .flow-box.tl{border-color:var(--tape);color:var(--tape);}
-.era-flow .flow-diagram .flow-arrow{color:var(--muted);font-size:14px;opacity:.5;}
-.era-flow .flow-note{font-family:var(--font-mono);font-size:10px;color:var(--muted);background:rgba(255,255,255,0.03);padding:16px;max-width:500px;margin:16px auto 0;line-height:1.8;}
+/* How it works: the page load walks through the boxes */
+.flow-diagram{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.flow-row{display:flex;align-items:center;gap:10px;width:100%}
+.flow-box{flex:0 0 27%;padding:16px 10px;border:3px solid #000;text-align:center;font-size:clamp(17px,1.9vw,25px);font-weight:700}
+.flow-arrow{flex:0 0 34px;text-align:center;font-size:28px;line-height:1}
+.flow-row .flow-arrow:not(.end,.screen-out){transform:rotate(-90deg)}
+.screen-out{flex-basis:44px}
+.flow-diagram>.flow-arrow{width:27%;flex:none}
+.flow-box.hl{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow-box.tl{background:var(--orange);border-color:var(--orange)}
+.flow-box.flow-glow{background:#000;border-color:#000;color:#fff}
+.flow-steps{margin-top:clamp(36px,5vw,64px);max-width:none}
+.flow-note{margin-top:24px;font-size:clamp(18px,1.6vw,22px)}
+.secret{margin-top:12px;font-size:15px;color:var(--grey)}
 
-.era-inventions .inv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
-.era-inventions .inv-item{padding:12px;border:1px solid rgba(255,255,255,0.06);font-family:var(--font-mono);font-size:10px;color:#999;text-align:center;transition:all .2s;}
-.era-inventions .inv-item:hover{border-color:var(--accent);color:var(--text);background:rgba(255,61,154,0.04);}
+/* Inventions */
+.inv-grid{display:flex;flex-wrap:wrap;gap:10px}
+.inv-item{padding:12px 18px;background:#fff;color:#000;font:400 clamp(19px,2.9vw,40px)/1.05 var(--display);letter-spacing:-.015em}
+.inv-item:hover{background:var(--orange)}
+.inv-item.code-hint{background:none;color:#fff;font:400 17px/1.6 var(--text);letter-spacing:.2em}
 
-footer{text-align:center;padding:40px 5vw;border-top:1px solid rgba(255,255,255,0.04);margin-top:0;}
-footer .footer-text{font-family:var(--font-mono);font-size:10px;color:var(--muted);line-height:1.8;}
+.closing{padding-block:var(--gap)}
+.closing p{font:400 clamp(26px,3.5vw,48px)/1.08 var(--display);letter-spacing:-.015em;max-width:22em;text-wrap:balance}
 
-/* 50s packet traveling dots */
-.era-50s .packet-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--green, #39FF14);opacity:0;pointer-events:none;z-index:1;box-shadow:0 0 8px var(--green, #39FF14);}
-.era-50s .packet-trail{position:absolute;height:2px;background:linear-gradient(90deg,var(--green, #39FF14),transparent);opacity:0;pointer-events:none;z-index:1;}
-/* DNS cycling highlight */
-.dns-card.active{border-color:var(--accent) !important;background:rgba(255,61,154,0.12) !important;transform:translateY(-6px) !important;}
-.dns-card.popping{animation:cardPop .6s cubic-bezier(.68,-.55,.27,1.55);}
-@keyframes cardPop{0%{transform:scale(1);}50%{transform:scale(1.1);box-shadow:0 0 30px rgba(255,61,154,0.3);}100%{transform:scale(1);}}
-.dns-resolver{margin-top:20px;padding:16px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);text-align:center;min-height:60px;font-family:var(--font-mono);font-size:13px;line-height:1.8;}
-.dns-resolver .query{color:var(--tape);}
-.dns-resolver .arrow{color:var(--muted);margin:0 8px;}
-.dns-resolver .result{color:var(--green, #39FF14);}
-/* WWW scan line */
-.www-scan-wrap{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:2;overflow:hidden;}
-.www-scan-line{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;}
-/* 90s blink */
-.tag-blink{animation:tagBlink 1.2s ease-in-out infinite;}
-@keyframes tagBlink{0%,100%{opacity:1;}50%{opacity:0.3;}}
-/* Browser loading */
-.loading-bar-track{width:100%;height:6px;background:rgba(0,0,0,0.1);margin-top:12px;overflow:hidden;}
-.loading-bar-fill{height:100%;background:#000080;width:0%;}
-/* Web 2.0 bounce */
-.w2-bounce{animation:w2Bounce 2.5s ease-in-out infinite;}
-@keyframes w2Bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-/* Phone screen breathe */
-.phone-breathe{animation:phoneBreathe 3s ease-in-out infinite;}
-@keyframes phoneBreathe{0%,100%{box-shadow:0 0 60px rgba(255,61,154,0.08);}50%{box-shadow:0 0 90px rgba(255,61,154,0.2);}}
-/* App grid float */
-.app-item.float-app{animation:appFloat 4s ease-in-out infinite;}
-.app-item.float-app:nth-child(2n){animation-delay:.5s;}
-.app-item.float-app:nth-child(3n){animation-delay:1s;}
-.app-item.float-app:nth-child(4n){animation-delay:1.5s;}
-@keyframes appFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
-/* Timeline grow */
-.tl-dot-pop{animation:tlPop .4s cubic-bezier(.68,-.55,.27,1.55) forwards;}
-@keyframes tlPop{0%{transform:scale(0);}100%{transform:scale(1);}}
-.tl-line-draw{animation:tlDraw 1.5s ease-out forwards;}
-@keyframes tlDraw{from{height:0;}to{height:100%;}}
-/* Flow sequential pulse */
-.flow-glow{animation:flowGlow 2.5s ease-in-out infinite;}
-@keyframes flowGlow{0%,100%{border-color:rgba(255,255,255,0.1);background:rgba(255,255,255,0.02);}50%{border-color:var(--accent);background:rgba(255,61,154,0.1);color:var(--accent);}}
-/* Inventions spark */
-.inv-spark{animation:invSpark 1.5s ease-in-out;}
-@keyframes invSpark{0%,100%{background:transparent;border-color:rgba(255,255,255,0.06);}50%{background:rgba(255,61,154,0.1);border-color:var(--accent);color:var(--accent);}}
-/* Search typing */
-.search-query-box{font-family:var(--font-mono);font-size:13px;color:var(--text);text-align:center;margin-top:16px;min-height:50px;line-height:1.8;}
-.search-query-box .c-bar{animation:sc 1s step-end infinite;display:inline-block;width:2px;height:15px;background:var(--accent);vertical-align:text-bottom;}
-@keyframes sc{0%,100%{opacity:1;}50%{opacity:0;}}
-.searched{color:var(--tape);}
-.search-res{font-family:var(--font-mono);font-size:11px;color:#999;text-align:left;max-width:400px;margin:12px auto 0;padding:14px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);min-height:50px;display:none;}
-.search-res .sr-t{color:var(--text);font-size:13px;}
-.search-res .sr-u{color:var(--green, #39FF14);font-size:10px;margin:2px 0;}
-.search-res .sr-s{color:#888;font-size:10px;line-height:1.5;}
-/* Social canvas */
-.social-lines-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
-.platform-card.spark-card{animation:cardSpark .8s ease-in-out;}
-@keyframes cardSpark{0%{transform:scale(1);}30%{transform:scale(1.06);box-shadow:0 0 25px rgba(255,61,154,0.15);}100%{transform:scale(1);}}
-/* App ecosystem */
-.app-item.strong-f{animation:strongF 1.8s ease-in-out infinite;}
-@keyframes strongF{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}}
-
-@media(max-width:720px){
-  .nav-links{display:none;}
-  .hist-progress{left:8px;}
-  .hist-progress a{width:8px;height:8px;}
-  .era-indicator,.hist-progress{display:none;}
-  .globe-wrap{width:180px;height:180px;}
-  .era{padding:60px 4vw;min-height:auto;max-width:none;border-radius:0;border:none;box-shadow:none;margin-bottom:24px;}
-  .era-header h2{font-size:clamp(22px,6vw,32px);}
-  .era-header p{font-size:14px;}
-  .era-phone .phone-frame{width:180px;height:360px;}
-  .era-broadband .speed-meter{width:200px;height:200px;}
+@media(max-width:1000px){.era-indicator{flex-basis:auto}.hist-progress{display:none}.bar{justify-content:space-between}}
+@media(max-width:820px){
+  .era-header,.browsers,.search,.crash-visual,.broadband,.w2-card,.tl-item,.era-phone,.hist-hero{grid-template-columns:minmax(0,1fr)}
+  .era-header .year{grid-row:auto}
+  .globe-wrap{max-width:200px;justify-self:start}
+  .dns-grid,.platform-grid,.era-modern .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cloud-canvas{display:flex;flex-wrap:wrap;gap:12px;height:auto;padding:20px}
+  .cloud-node{position:static}
+  .cloud-shape{display:none}
+  .flow-row{flex-direction:column}
+  .flow-box,.flow-diagram>.flow-arrow{flex:none;width:100%}
+  .flow-row .flow-arrow:not(.end,.screen-out){transform:none}
+  .flow-arrow.end{transform:rotate(90deg)}
 }
-
-body.clean{--bg:#18181e;--text:#e4e0eb;--muted:#7b7890;--accent:#b8a9ff;}
-body.clean::before,body.clean::after{display:none!important;}
-body.clean nav{background:rgba(34,32,42,0.9);backdrop-filter:blur(8px);border-color:#333045;}
-body.clean .nav-logo{font-size:13px;font-weight:600;font-family:'Inter',sans-serif;}
-body.clean .nav-links a{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);}
-body.clean .nav-links a:hover{color:var(--text);}
-body.clean body{background:var(--bg);color:var(--text);}
-body.clean .scroll-content{padding-top:56px;}
-body.clean .hist-hero{min-height:auto;padding:80px 24px;background:none!important;}
-body.clean .hist-hero h1{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(28px,5vw,42px);color:var(--text);text-shadow:none!important;}
-body.clean .hist-hero .sub{font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);}
-body.clean .era{background:var(--bg)!important;border:1px solid #333045!important;border-radius:12px!important;box-shadow:none!important;padding:32px!important;margin-bottom:16px!important;}
-body.clean .era-header .year{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;color:var(--accent);}
-body.clean .era-header h2{font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(18px,3vw,24px);color:var(--text);text-shadow:none!important;}
-body.clean .era-header p{font-family:'Inter',sans-serif;color:var(--muted);}
-body.clean .era *{animation:none!important;text-shadow:none!important;border-color:#333045!important;background-image:none!important;}
-body.clean .era .globe-wrap,body.clean .era .globe-ring,body.clean .era .network-lines,body.clean .era .net-canvas,body.clean .era .crt-box,body.clean .era .social-lines-canvas,body.clean .era .cloud-canvas,body.clean .era .packet-dot,body.clean .era .packet-trail,body.clean .era .money-rain,body.clean .era .confetti,body.clean .era .scanlines,body.clean .era .www-scan-wrap,body.clean .era .timeline,body.clean .era .phone-breathe{display:none!important;}
-body.clean .era .era-content{grid-template-columns:1fr!important;gap:12px!important;}
-body.clean .era .node-card,body.clean .era .terminal-box,body.clean .era .dns-card,body.clean .era .retro-box,body.clean .era .browser-card,body.clean .era .w2-card,body.clean .era .platform-card,body.clean .era .app-item,body.clean .era .ai-node{background:#22202a!important;border:1px solid #333045!important;border-radius:10px!important;padding:16px!important;box-shadow:none!important;color:var(--text)!important;font-family:'Inter',sans-serif!important;}
-body.clean .era .dns-card .query,body.clean .era .dns-card .result{color:var(--muted)!important;}
-body.clean .era .speed-meter .needle{display:none!important;}
-body.clean .era .money-rain span{display:none!important;}
-body.clean .era .big-date{font-family:'Inter',sans-serif!important;font-weight:700!important;font-size:20px!important;text-shadow:none!important;color:var(--text)!important;}
-body.clean .era .boom-text{font-family:'Inter',sans-serif!important;font-size:14px!important;text-shadow:none!important;color:var(--muted)!important;}
-body.clean footer .footer-text{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);}
-body.clean .hist-progress{display:none!important;}
-body.clean .era .tag-blink,body.clean .era .loading-bar-track{display:none!important;}
-body.clean .era .phone-frame{border-color:#333045!important;box-shadow:none!important;}
-body.clean .era .phone-frame .screen{background:var(--bg)!important;}
-  body.clean .era .platform-card.spark-card{display:none!important;}
-  /* ============ MAXIMALIST (experiments-specific) ============ */
-  body.maximalist nav{background:var(--bg);backdrop-filter:none;border-bottom:6px solid var(--black);padding:14px 24px;}
-  body.maximalist .scroll-content{padding-top:56px;}
-  body.maximalist .hist-hero{min-height:auto;padding:90px 24px 60px;background:var(--tape)!important;position:relative;}
-  body.maximalist .hist-hero::before{content:'GIT PUSH THE PAST';position:absolute;right:14px;bottom:14px;font-family:var(--shout);font-size:clamp(40px,10vw,90px);color:var(--red);transform:rotate(-4deg);opacity:.35;pointer-events:none;white-space:nowrap;}
-  body.maximalist .globe-wrap{display:none;}
-  body.maximalist .hist-hero h1{font-family:var(--shout);font-size:clamp(30px,6vw,64px);color:var(--black);text-shadow:none;text-transform:uppercase;line-height:.95;}
-  body.maximalist .hist-hero h1::after{content:'';display:block;width:140px;height:16px;background:var(--red);margin-top:14px;transform:rotate(-2deg);}
-  body.maximalist .hist-hero .sub{font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--black);margin-top:18px;}
-  body.maximalist .era{background:var(--bg)!important;border:6px solid var(--white)!important;border-radius:0!important;box-shadow:12px 12px 0 var(--blue)!important;padding:40px!important;margin-bottom:40px!important;}
-  body.maximalist .era:nth-child(odd){box-shadow:12px 12px 0 var(--pink)!important;}
-  body.maximalist .era:hover{transform:translate(-3px,-3px);box-shadow:15px 15px 0 var(--tape)!important;}
-  body.maximalist .era-header .year{font-family:var(--font-pixel);font-size:13px;color:var(--tape);letter-spacing:2px;}
-  body.maximalist .era-header h2{font-family:var(--shout);font-size:clamp(24px,4vw,42px);color:var(--white);text-transform:uppercase;text-shadow:none;letter-spacing:0;}
-  body.maximalist .era-header h2::after{content:'';display:block;width:90px;height:12px;background:var(--accent);margin:12px auto 0;transform:rotate(-2deg);}
-  body.maximalist .era-header p{font-family:var(--font-mono);font-size:14px;color:var(--muted);line-height:1.8;}
-  body.maximalist .era .node-card,body.maximalist .era .terminal-box,body.maximalist .era .dns-card,body.maximalist .era .retro-box,body.maximalist .era .browser-card,body.maximalist .era .w2-card,body.maximalist .era .platform-card,body.maximalist .era .app-item,body.maximalist .era .ai-node{
-    background:var(--white)!important;border:4px solid var(--black)!important;border-radius:0!important;padding:18px!important;box-shadow:7px 7px 0 var(--black)!important;color:var(--black)!important;font-family:var(--font-mono)!important;
-  }
-  body.maximalist .era .node-card:nth-child(2),body.maximalist .era .terminal-box:nth-child(2),body.maximalist .era .dns-card:nth-child(2),body.maximalist .era .retro-box:nth-child(2),body.maximalist .era .browser-card:nth-child(2),body.maximalist .era .w2-card:nth-child(2),body.maximalist .era .platform-card:nth-child(2),body.maximalist .era .app-item:nth-child(2),body.maximalist .era .ai-node:nth-child(2){background:var(--tape)!important;box-shadow:7px 7px 0 var(--red)!important;}
-  body.maximalist .era .node-card:hover,body.maximalist .era .terminal-box:hover,body.maximalist .era .dns-card:hover,body.maximalist .era .retro-box:hover,body.maximalist .era .browser-card:hover,body.maximalist .era .w2-card:hover,body.maximalist .era .platform-card:hover,body.maximalist .era .app-item:hover,body.maximalist .era .ai-node:hover{transform:translate(-2px,-2px)!important;box-shadow:10px 10px 0 var(--black)!important;}
-  body.maximalist .era .dns-card .query,body.maximalist .era .dns-card .result{color:var(--black)!important;}
-  body.maximalist .era .big-date{font-family:var(--shout)!important;font-weight:400!important;font-size:24px!important;text-shadow:none!important;color:var(--black)!important;text-transform:uppercase;}
-  body.maximalist .era .boom-text{font-family:var(--font-pixel)!important;font-size:12px!important;text-shadow:none!important;color:var(--black)!important;}
-  body.maximalist .era .tag-blink{display:none!important;}
-  body.maximalist .era .loading-bar-track{display:none!important;}
-  body.maximalist .era .phone-frame{border-color:var(--black)!important;box-shadow:6px 6px 0 var(--tape)!important;border-radius:0!important;}
-  body.maximalist .era .phone-frame .screen{background:var(--bg)!important;border-radius:0!important;}
-  body.maximalist .era .crt-box{border:5px solid var(--white);border-radius:0;box-shadow:8px 8px 0 var(--red);background:var(--bg);}
-  body.maximalist .era .speed-meter{border:4px solid var(--white);border-radius:0;}
-  body.maximalist .hist-progress{display:none!important;}
-  body.maximalist .era-indicator{display:none!important;}
-  body.maximalist footer .footer-text{font-family:var(--font-pixel);font-size:13px;color:var(--muted);letter-spacing:1px;}
-
-  /* ============ SYNTHWAVE (experiments-specific) ============ */
-  body.synthwave .hist-hero{min-height:auto;padding:90px 24px 60px;background:none!important;}
-  body.synthwave .hist-hero h1{font-family:var(--shout);font-weight:900;font-size:clamp(32px,7vw,64px);color:var(--text);text-shadow:0 0 24px rgba(255,46,151,0.5),0 0 70px rgba(0,229,255,0.2);animation:none;text-transform:uppercase;}
-  body.synthwave .hist-hero .sub{color:var(--muted);}
-  body.synthwave .era{background:var(--bg)!important;border:1px solid rgba(255,46,151,0.3)!important;border-radius:10px!important;box-shadow:0 0 30px rgba(255,46,151,0.06)!important;padding:36px!important;margin-bottom:24px!important;}
-  body.synthwave .era-header .year{font-family:var(--font-pixel);font-size:11px;color:var(--blue);letter-spacing:2px;}
-  body.synthwave .era-header h2{font-family:var(--shout);font-weight:900;font-size:clamp(24px,4vw,40px);color:var(--text);text-shadow:0 0 16px rgba(255,46,151,0.35);animation:none;}
-  body.synthwave .era-header p{color:var(--muted);}
-  body.synthwave .era *{animation:none!important;text-shadow:none!important;}
-  body.synthwave .era .globe-wrap,body.synthwave .era .globe-ring,body.synthwave .era .network-lines,body.synthwave .era .net-canvas,body.synthwave .era .crt-box,body.synthwave .era .social-lines-canvas,body.synthwave .era .cloud-canvas,body.synthwave .era .packet-dot,body.synthwave .era .packet-trail,body.synthwave .era .money-rain,body.synthwave .era .confetti,body.synthwave .era .scanlines,body.synthwave .era .www-scan-wrap,body.synthwave .era .timeline,body.synthwave .era .phone-breathe{display:none!important;}
-  body.synthwave .era .node-card,body.synthwave .era .terminal-box,body.synthwave .era .dns-card,body.synthwave .era .retro-box,body.synthwave .era .browser-card,body.synthwave .era .w2-card,body.synthwave .era .platform-card,body.synthwave .era .app-item,body.synthwave .era .ai-node{background:rgba(255,255,255,0.03)!important;border:1px solid rgba(255,46,151,0.25)!important;border-radius:8px!important;padding:16px!important;box-shadow:none!important;color:var(--text)!important;font-family:var(--font-mono)!important;}
-  body.synthwave .era .node-card:hover,body.synthwave .era .terminal-box:hover,body.synthwave .era .dns-card:hover,body.synthwave .era .retro-box:hover,body.synthwave .era .browser-card:hover,body.synthwave .era .w2-card:hover,body.synthwave .era .platform-card:hover,body.synthwave .era .app-item:hover,body.synthwave .era .ai-node:hover{border-color:var(--blue)!important;box-shadow:0 0 18px rgba(0,229,255,0.2)!important;}
-  body.synthwave .era .dns-card .query,body.synthwave .era .dns-card .result{color:var(--text)!important;}
-  body.synthwave .era .big-date{font-family:var(--shout)!important;font-weight:900!important;font-size:26px!important;color:var(--accent)!important;text-shadow:0 0 14px rgba(255,46,151,0.5)!important;}
-  body.synthwave .era .boom-text{font-family:var(--shout)!important;font-size:clamp(32px,8vw,80px)!important;color:var(--text)!important;text-shadow:0 0 30px rgba(255,46,151,0.4)!important;}
-  body.synthwave .era .boom-text .dot{color:var(--blue);}
-  body.synthwave .era .tag-blink,body.synthwave .era .loading-bar-track{display:none!important;}
-  body.synthwave .era .phone-frame{border-color:var(--accent)!important;box-shadow:0 0 30px rgba(255,46,151,0.2)!important;background:#0d0a24!important;border-radius:24px!important;}
-  body.synthwave .era .phone-frame .screen{background:#0d0a24!important;border-radius:16px!important;}
-  body.synthwave .era .speed-meter{border-color:rgba(255,46,151,0.4)!important;}
-  body.synthwave .era .speed-meter .label .val{color:var(--blue);}
-  body.synthwave .era .first-page,body.synthwave .era .retro-box,body.synthwave .era .browser-window{background:#fff!important;color:#000!important;}
-  body.synthwave .era .first-page h1,body.synthwave .era .retro-box h1{color:#000;}
-  body.synthwave .era .retro-box p,body.synthwave .era .first-page p{color:#000;}
-  body.synthwave .era .retro-box .tag{background:#ccc;color:#000;}
-  body.synthwave .era .crash-num,body.synthwave .era .crash-sub{color:var(--accent)!important;}
-  body.synthwave .era .crash-bars .bar{background:var(--accent);}
-  body.synthwave .hist-progress{display:none!important;}
-  body.synthwave .era-indicator{display:none!important;}
-  body.synthwave footer .footer-text{color:var(--muted);}
-
-  /* ============ PHOSPHOR (experiments-specific) ============ */
-  body.phosphor .hist-hero{min-height:auto;padding:90px 24px 60px;background:none!important;}
-  body.phosphor .hist-hero h1{font-family:var(--shout);font-size:clamp(30px,7vw,60px);color:var(--text);text-shadow:0 0 8px var(--text);animation:none;text-transform:uppercase;}
-  body.phosphor .hist-hero .sub{color:var(--muted);}
-  body.phosphor .era{background:var(--bg)!important;border:1px solid rgba(57,255,108,0.3)!important;border-radius:0!important;padding:36px!important;margin-bottom:24px!important;}
-  body.phosphor .era-header .year{font-family:var(--font-pixel);font-size:13px;color:var(--accent);letter-spacing:2px;}
-  body.phosphor .era-header h2{font-family:var(--shout);font-size:clamp(24px,4vw,40px);color:var(--text);text-shadow:0 0 6px var(--text);animation:none;}
-  body.phosphor .era-header p{color:var(--muted);}
-  body.phosphor .era *{animation:none!important;text-shadow:none!important;}
-  body.phosphor .era .globe-wrap,body.phosphor .era .globe-ring,body.phosphor .era .network-lines,body.phosphor .era .net-canvas,body.phosphor .era .crt-box,body.phosphor .era .social-lines-canvas,body.phosphor .era .cloud-canvas,body.phosphor .era .packet-dot,body.phosphor .era .packet-trail,body.phosphor .era .money-rain,body.phosphor .era .confetti,body.phosphor .era .scanlines,body.phosphor .era .www-scan-wrap,body.phosphor .era .timeline,body.phosphor .era .phone-breathe{display:none!important;}
-  body.phosphor .era .node-card,body.phosphor .era .terminal-box,body.phosphor .era .dns-card,body.phosphor .era .retro-box,body.phosphor .era .browser-card,body.phosphor .era .w2-card,body.phosphor .era .platform-card,body.phosphor .era .app-item,body.phosphor .era .ai-node{background:rgba(57,255,108,0.04)!important;border:1px solid rgba(57,255,108,0.3)!important;border-radius:0!important;padding:16px!important;box-shadow:none!important;color:var(--text)!important;font-family:var(--font-mono)!important;}
-  body.phosphor .era .node-card:hover,body.phosphor .era .terminal-box:hover,body.phosphor .era .dns-card:hover,body.phosphor .era .retro-box:hover,body.phosphor .era .browser-card:hover,body.phosphor .era .w2-card:hover,body.phosphor .era .platform-card:hover,body.phosphor .era .app-item:hover,body.phosphor .era .ai-node:hover{border-color:var(--accent)!important;}
-  body.phosphor .era .dns-card .query,body.phosphor .era .dns-card .result{color:var(--text)!important;}
-  body.phosphor .era .big-date{font-family:var(--shout)!important;font-size:26px!important;color:var(--text)!important;text-shadow:0 0 6px var(--text)!important;}
-  body.phosphor .era .boom-text{font-family:var(--shout)!important;font-size:clamp(32px,8vw,80px)!important;color:var(--text)!important;text-shadow:0 0 8px var(--text)!important;}
-  body.phosphor .era .boom-text .dot{color:var(--accent);}
-  body.phosphor .era .tag-blink,body.phosphor .era .loading-bar-track{display:none!important;}
-  body.phosphor .era .phone-frame{border-color:var(--accent)!important;box-shadow:0 0 20px rgba(57,255,108,0.15)!important;background:#020603!important;border-radius:24px!important;}
-  body.phosphor .era .phone-frame .screen{background:#020603!important;border-radius:16px!important;}
-  body.phosphor .era .speed-meter{border-color:rgba(57,255,108,0.4)!important;}
-  body.phosphor .era .speed-meter .label .val{color:var(--accent);}
-  body.phosphor .era .first-page,body.phosphor .era .retro-box,body.phosphor .era .browser-window{background:#fff!important;color:#000!important;}
-  body.phosphor .era .first-page h1,body.phosphor .era .retro-box h1{color:#000;}
-  body.phosphor .era .retro-box p,body.phosphor .era .first-page p{color:#000;}
-  body.phosphor .era .retro-box .tag{background:#ccc;color:#000;}
-  body.phosphor .era .crash-num,body.phosphor .era .crash-sub{color:var(--text)!important;}
-  body.phosphor .era .crash-bars .bar{background:var(--accent);}
-  body.phosphor .hist-progress{display:none!important;}
-  body.phosphor .era-indicator{display:none!important;}
-  body.phosphor footer .footer-text{color:var(--muted);}
-
-  /* ============ CHROME (experiments-specific) ============ */
-  body.chrome .hist-hero{min-height:auto;padding:90px 24px 60px;background:none!important;}
-  body.chrome .hist-hero h1{font-family:var(--shout);font-size:clamp(34px,7vw,68px);color:var(--text);text-shadow:6px 6px 0 rgba(255,255,255,0.15);animation:none;text-transform:uppercase;}
-  body.chrome .hist-hero .sub{color:var(--muted);}
-  body.chrome .era{background:var(--bg)!important;border:1px solid var(--text)!important;border-radius:0!important;padding:36px!important;margin-bottom:24px!important;}
-  body.chrome .era-header .year{font-family:var(--font-pixel);font-size:11px;color:var(--muted);letter-spacing:2px;}
-  body.chrome .era-header h2{font-family:var(--shout);font-size:clamp(24px,4vw,42px);color:var(--text);text-shadow:none;animation:none;text-transform:uppercase;}
-  body.chrome .era-header p{color:var(--muted);}
-  body.chrome .era *{animation:none!important;text-shadow:none!important;}
-  body.chrome .era .globe-wrap,body.chrome .era .globe-ring,body.chrome .era .network-lines,body.chrome .era .net-canvas,body.chrome .era .crt-box,body.chrome .era .social-lines-canvas,body.chrome .era .cloud-canvas,body.chrome .era .packet-dot,body.chrome .era .packet-trail,body.chrome .era .money-rain,body.chrome .era .confetti,body.chrome .era .scanlines,body.chrome .era .www-scan-wrap,body.chrome .era .timeline,body.chrome .era .phone-breathe{display:none!important;}
-  body.chrome .era .node-card,body.chrome .era .terminal-box,body.chrome .era .dns-card,body.chrome .era .retro-box,body.chrome .era .browser-card,body.chrome .era .w2-card,body.chrome .era .platform-card,body.chrome .era .app-item,body.chrome .era .ai-node{background:var(--bg)!important;border:1px solid rgba(255,255,255,0.5)!important;border-radius:0!important;padding:16px!important;box-shadow:none!important;color:var(--text)!important;font-family:var(--font-mono)!important;}
-  body.chrome .era .node-card:hover,body.chrome .era .terminal-box:hover,body.chrome .era .dns-card:hover,body.chrome .era .retro-box:hover,body.chrome .era .browser-card:hover,body.chrome .era .w2-card:hover,body.chrome .era .platform-card:hover,body.chrome .era .app-item:hover,body.chrome .era .ai-node:hover{border-color:var(--text)!important;background:var(--text)!important;color:var(--bg)!important;}
-  body.chrome .era .dns-card .query,body.chrome .era .dns-card .result{color:var(--text)!important;}
-  body.chrome .era .big-date{font-family:var(--shout)!important;font-size:26px!important;color:var(--text)!important;}
-  body.chrome .era .boom-text{font-family:var(--shout)!important;font-size:clamp(32px,8vw,80px)!important;color:var(--text)!important;}
-  body.chrome .era .boom-text .dot{color:var(--text);}
-  body.chrome .era .tag-blink,body.chrome .era .loading-bar-track{display:none!important;}
-  body.chrome .era .phone-frame{border-color:var(--text)!important;box-shadow:none!important;background:#000!important;border-radius:24px!important;}
-  body.chrome .era .phone-frame .screen{background:#000!important;border-radius:16px!important;}
-  body.chrome .era .phone-frame .screen .app-icon{background:var(--text);color:var(--bg);}
-  body.chrome .era .speed-meter{border-color:var(--text)!important;}
-  body.chrome .era .speed-meter .label .val{color:var(--text);}
-  body.chrome .era .first-page,body.chrome .era .retro-box,body.chrome .era .browser-window{background:#fff!important;color:#000!important;border-color:#000;}
-  body.chrome .era .first-page h1,body.chrome .era .retro-box h1{color:#000;}
-  body.chrome .era .retro-box p,body.chrome .era .first-page p{color:#000;}
-  body.chrome .era .retro-box .tag{background:#000;color:#fff;}
-  body.chrome .era .crash-num,body.chrome .era .crash-sub{color:var(--text)!important;}
-  body.chrome .era .crash-bars .bar{background:var(--text);}
-  body.chrome .hist-progress{display:none!important;}
-  body.chrome .era-indicator{display:none!important;}
-  body.chrome footer .footer-text{color:var(--muted);}
-
-  /* ============ PAPER (experiments-specific) ============ */
-  body.paper .hist-hero{min-height:auto;padding:90px 24px 60px;background:none!important;}
-  body.paper .hist-hero h1{font-family:var(--shout);font-size:clamp(30px,6vw,58px);color:var(--text);text-shadow:none;animation:none;text-transform:uppercase;}
-  body.paper .hist-hero .sub{color:var(--muted);}
-  body.paper .era{background:var(--bg)!important;border:1px solid #d9d2c2!important;border-radius:16px 12px 18px 13px/13px 18px 12px 16px!important;box-shadow:2px 3px 0 rgba(43,38,32,0.06),6px 10px 24px rgba(43,38,32,0.08)!important;padding:36px!important;margin-bottom:24px!important;}
-  body.paper .era-header .year{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--accent);letter-spacing:1px;}
-  body.paper .era-header h2{font-family:var(--shout);font-size:clamp(26px,4vw,42px);color:var(--text);text-shadow:none;animation:none;text-transform:uppercase;}
-  body.paper .era-header p{color:var(--muted);}
-  body.paper .era *{animation:none!important;text-shadow:none!important;}
-  body.paper .era .globe-wrap,body.paper .era .globe-ring,body.paper .era .network-lines,body.paper .era .net-canvas,body.paper .era .crt-box,body.paper .era .social-lines-canvas,body.paper .era .cloud-canvas,body.paper .era .packet-dot,body.paper .era .packet-trail,body.paper .era .money-rain,body.paper .era .confetti,body.paper .era .scanlines,body.paper .era .www-scan-wrap,body.paper .era .timeline,body.paper .era .phone-breathe{display:none!important;}
-  body.paper .era .node-card,body.paper .era .terminal-box,body.paper .era .dns-card,body.paper .era .retro-box,body.paper .era .browser-card,body.paper .era .w2-card,body.paper .era .platform-card,body.paper .era .app-item,body.paper .era .ai-node{background:#fff!important;border:1px solid #e0dac9!important;border-radius:11px 8px 13px 9px/9px 13px 8px 11px!important;padding:16px!important;box-shadow:2px 3px 0 rgba(43,38,32,0.05),4px 6px 14px rgba(43,38,32,0.06)!important;color:var(--text)!important;font-family:var(--font-mono)!important;}
-  body.paper .era .node-card:nth-child(even),body.paper .era .terminal-box:nth-child(even),body.paper .era .dns-card:nth-child(even),body.paper .era .retro-box:nth-child(even),body.paper .era .browser-card:nth-child(even),body.paper .era .w2-card:nth-child(even),body.paper .era .platform-card:nth-child(even),body.paper .era .app-item:nth-child(even),body.paper .era .ai-node:nth-child(even){transform:rotate(.4deg);}
-  body.paper .era .node-card:hover,body.paper .era .terminal-box:hover,body.paper .era .dns-card:hover,body.paper .era .retro-box:hover,body.paper .era .browser-card:hover,body.paper .era .w2-card:hover,body.paper .era .platform-card:hover,body.paper .era .app-item:hover,body.paper .era .ai-node:hover{border-color:var(--accent)!important;box-shadow:0 6px 18px rgba(27,25,23,0.1)!important;transform:rotate(0);}
-  body.paper .era .dns-card .query,body.paper .era .dns-card .result{color:var(--text)!important;}
-  body.paper .era .big-date{font-family:var(--shout)!important;font-size:24px!important;color:var(--text)!important;}
-  body.paper .era .boom-text{font-family:var(--shout)!important;font-size:clamp(32px,8vw,80px)!important;color:var(--text)!important;}
-  body.paper .era .boom-text .dot{color:var(--accent);}
-  body.paper .era .tag-blink,body.paper .era .loading-bar-track{display:none!important;}
-  body.paper .era .phone-frame{border-color:#c9c2b2!important;box-shadow:2px 3px 0 rgba(43,38,32,0.08),6px 10px 22px rgba(43,38,32,0.09)!important;background:#faf7ef!important;border-radius:26px 20px 28px 21px/21px 28px 20px 26px!important;transform:rotate(1deg);}
-  body.paper .era .phone-frame .screen{background:#fff!important;border-radius:18px 14px 20px 15px/15px 20px 14px 18px!important;}
-  body.paper .era .speed-meter{border-color:#d9d2c2!important;}
-  body.paper .era .speed-meter .label .val{color:var(--accent);}
-  body.paper .era .first-page,body.paper .era .retro-box,body.paper .era .browser-window{background:#fff!important;color:#000!important;border-color:#000;}
-  body.paper .era .first-page h1,body.paper .era .retro-box h1{color:#000;}
-  body.paper .era .retro-box p,body.paper .era .first-page p{color:#000;}
-  body.paper .era .retro-box .tag{background:#ccc;color:#000;}
-  body.paper .era .crash-num,body.paper .era .crash-sub{color:var(--red)!important;}
-  body.paper .era .crash-bars .bar{background:var(--red);}
-  body.paper .hist-progress{display:none!important;}
-  body.paper .era-indicator{display:none!important;}
-  body.paper footer .footer-text{color:var(--muted);}
+body.paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.scroll-content *{animation:none!important}.confetti,.money-rain{display:none}.bar .pause{display:none}}
   </style>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
-    </div>
-  </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="projects/fedl.html">FEDL</a>
-    <a href="projects/omniemu.html">OmniEmu</a>
-    <a href="projects/command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
 
-  <nav>
-    <a href="index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-    <div class="nav-links">
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#contact">Contact</a>
-      <a href="https://github.com/mileswolfallen2" target="_blank" rel="noopener noreferrer">GitHub</a>
+<header class="cover">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
     </div>
   </nav>
+  <div class="wrap hist-hero" id="era-hero">
+    <div>
+      <h1>The history<br>of the Internet</h1>
+      <p class="lead">From four computers to billions of devices — a cinematic timeline of the network that changed how we live, work, and think.</p>
+      <p class="facts">Scroll to explore</p>
+    </div>
+    <div class="globe-wrap" id="globe" aria-hidden="true">
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+      <div class="globe-ring"></div>
+    </div>
+  </div>
+</header>
 
-  <div class="hist-progress" id="histProgress"></div>
-  <div class="era-indicator" id="eraIndicator">
-    <div class="ei-year" id="eiYear"></div>
-    <div class="ei-name" id="eiName"></div>
-    <div class="ei-bar"></div>
+<main class="scroll-content" id="main">
+  <div class="bar">
+    <div class="era-indicator" id="eraIndicator"><span class="ei-year" id="eiYear"></span> <span class="ei-name" id="eiName"></span></div>
+    <div class="hist-progress" id="histProgress" role="navigation" aria-label="Timeline"></div>
+    <button class="pause" id="pauseBtn">Pause</button>
   </div>
 
-  <div class="scroll-content">
+  <section class="era era-50s" id="era-50s">
+    <div class="network-lines" id="networkLines"></div>
+    <div class="era-header">
+      <div class="year">1950s &mdash; 1960s</div>
+      <h2>The idea</h2>
+      <p>The Cold War drove the need for networks that could survive nuclear attack. J.C.R. Licklider imagined an "Intergalactic Computer Network." Packet switching was born &mdash; splitting data into small packets that find their own route.</p>
+    </div>
+    <div class="era-content">
+      <div class="grid">
+        <div class="node-card">
+          <span class="label">Licklider</span>
+          Intergalactic Computer Network
+        </div>
+        <div class="node-card">
+          <span class="label">Packet Switching</span>
+          Split data &rarr; find routes &rarr; reassemble
+        </div>
+        <div class="node-card">
+          <span class="label">Cold War</span>
+          Survivable military networks
+        </div>
+        <div class="node-card">
+          <span class="label">Baran &amp; Davies</span>
+          Independently invented packet switching
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- HERO -->
-    <section class="hist-hero" id="era-hero">
-      <div class="globe-wrap" id="globe">
-        <div class="globe-ring"></div>
-        <div class="globe-ring"></div>
-        <div class="globe-ring"></div>
-        <div class="globe-ring"></div>
-        <div class="globe-ring"></div>
-        <div class="globe-ring"></div>
-        <div class="globe-ring"></div>
+  <section class="era era-69" id="era-69">
+    <div class="era-header">
+      <div class="year">1969</div>
+      <h2>ARPANET</h2>
+      <p>ARPANET became the first real packet-switched network. Four computers linked UCLA, Stanford, UCSB, and Utah. The first message ever sent was supposed to be "LOGIN" &mdash; but the system crashed after "LO."</p>
+    </div>
+    <div class="era-content">
+      <div class="terminal-box" id="arpanetTerminal">
+        <p>ARPANET INITIALIZATION v1.0</p>
+        <p class="gap">&gt; CONNECTING TO UCLA...</p>
+        <p>&gt; CONNECTING TO SRI...</p>
+        <p>&gt; CONNECTING TO UCSB...</p>
+        <p>&gt; CONNECTING TO UTAH...</p>
+        <p class="gap">&gt; SENDING: LOG<span class="cursor">_</span></p>
+        <p class="crash-text">! SYSTEM CRASH - SEGMENTATION FAULT</p>
+        <p class="gap">First message ever: "LO"</p>
+        <p class="prompt">_</p>
       </div>
-      <h1>THE HISTORY<br>OF THE INTERNET</h1>
-      <p class="sub">From four computers to billions of devices — a cinematic timeline of the network that changed how we live, work, and think.</p>
-      <div style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);animation:scrollBob 2s ease-in-out infinite;text-align:center;">
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Scroll to explore</div>
-        <div style="width:1px;height:30px;background:var(--accent);margin:0 auto;opacity:.5;"></div>
-      </div>
-      <style>
-      @keyframes scrollBob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
-      </style>
-    </section>
+    </div>
+  </section>
 
-    <!-- 1950s-60s -->
-    <section class="era era-50s" id="era-50s">
-      <div class="network-lines" id="networkLines"></div>
-      <div class="era-header">
-        <div class="year">1950s &mdash; 1960s</div>
-        <h2>The Idea</h2>
-        <p>The Cold War drove the need for networks that could survive nuclear attack. J.C.R. Licklider imagined an "Intergalactic Computer Network." Packet switching was born &mdash; splitting data into small packets that find their own route.</p>
+  <section class="era era-70s" id="era-70s">
+    <div class="era-header">
+      <div class="year">1970s</div>
+      <h2>Building the foundation</h2>
+      <p>Email, file transfer, and remote login made networks useful beyond research. Vint Cerf and Bob Kahn then defined TCP/IP, the language that lets different networks speak to each other. The "internetwork" was born.</p>
+    </div>
+    <div class="era-content">
+      <div class="net-canvas" id="netCanvas">
+        <canvas id="tcpCanvas" aria-hidden="true"></canvas>
       </div>
-      <div class="era-content">
-        <div class="grid">
-          <div class="node-card">
-            <div class="pulse"></div>
-            <span class="label">Licklider</span>
-            Intergalactic Computer Network
-          </div>
-          <div class="node-card">
-            <div class="pulse"></div>
-            <span class="label">Packet Switching</span>
-            Split data &rarr; find routes &rarr; reassemble
-          </div>
-          <div class="node-card">
-            <div class="pulse"></div>
-            <span class="label">Cold War</span>
-            Survivable military networks
-          </div>
-          <div class="node-card">
-            <div class="pulse"></div>
-            <span class="label">Baran &amp; Davies</span>
-            Independently invented packet switching
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="net-label">TCP/IP &mdash; connecting networks across the globe</div>
+    </div>
+  </section>
 
-    <!-- 1969 ARPANET -->
-    <section class="era era-69" id="era-69">
-      <div class="era-header">
-        <div class="year">1969</div>
-        <h2>ARPANET</h2>
-        <p>ARPANET became the first real packet-switched network. Four computers linked UCLA, Stanford, UCSB, and Utah. The first message ever sent was supposed to be "LOGIN" &mdash; but the system crashed after "LO."</p>
+  <section class="era era-83" id="era-83">
+    <div class="era-header">
+      <div class="year">January 1, 1983</div>
+      <h2>The birthday of the Internet</h2>
+      <p>ARPANET officially switched to TCP/IP. Every modern internet connection still uses descendants of this protocol today. This is the day the Internet truly became the Internet.</p>
+    </div>
+    <div class="era-content">
+      <div class="countdown">
+        <div class="bday-particles" id="bdayParticles" aria-hidden="true"></div>
+        <div class="big-date"><span class="hl">01</span>.<span class="hl">01</span>.83</div>
+        <div class="date-note">ARPANET &rarr; TCP/IP &rarr; The Internet</div>
       </div>
-      <div class="era-content">
-        <div class="terminal-box" id="arpanetTerminal">
-          <div class="scanlines"></div>
-          <div style="margin-bottom:12px;font-size:10px;opacity:.5;">ARPANET INITIALIZATION v1.0</div>
-          <div>> CONNECTING TO UCLA...</div>
-          <div>> CONNECTING TO SRI...</div>
-          <div>> CONNECTING TO UCSB...</div>
-          <div>> CONNECTING TO UTAH...</div>
-          <div style="margin:12px 0 8px;">> SENDING: <span style="color:#fff;">LOG</span><span class="cursor">_</span></div>
-          <div class="crash-text">! SYSTEM CRASH - SEGMENTATION FAULT</div>
-          <div style="margin-top:12px;font-size:11px;opacity:.6;">First message ever: <span style="color:#fff;">"LO"</span></div>
-          <div class="prompt" style="margin-top:16px;">_</div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 1970s -->
-    <section class="era era-70s" id="era-70s">
-      <div class="era-header">
-        <div class="year">1970s</div>
-        <h2>Building the Foundation</h2>
-        <p>Email, file transfer, and remote login made networks useful beyond research. Vint Cerf and Bob Kahn then defined TCP/IP, the language that lets different networks speak to each other. The "internetwork" was born.</p>
-      </div>
-      <div class="era-content">
-        <div class="net-canvas" id="netCanvas">
-          <canvas id="tcpCanvas" style="width:100%;height:100%;"></canvas>
+  <section class="era era-80s" id="era-80s">
+    <div class="era-header">
+      <div class="year">The 1980s</div>
+      <h2>Command line days</h2>
+      <p>The early Internet lived in universities and labs. There were no websites yet &mdash; only email, FTP, bulletin boards, and command-line interfaces. Users typed commands into glowing green terminal screens.</p>
+    </div>
+    <div class="era-content">
+      <div class="crt-box">
+        <div class="crt-text" id="crtText">
+          <span class="prompt">[user@localhost ~]$ </span><span id="crtLine"></span><span class="blink-cursor"></span>
         </div>
-        <div class="net-label">TCP/IP &mdash; connecting networks across the globe</div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 1983 -->
-    <section class="era era-83" id="era-83">
-      <div class="era-header">
-        <div class="year">January 1, 1983</div>
-        <h2>The Birthday of the Internet</h2>
-        <p>ARPANET officially switched to TCP/IP. Every modern internet connection still uses descendants of this protocol today. This is the day the Internet truly became the Internet.</p>
+  <section class="era era-dns" id="era-dns">
+    <div class="era-header">
+      <div class="year">1980s</div>
+      <h2>Domain names</h2>
+      <p>Instead of memorizing IP numbers like 192.168.1.45, people could type easy names like <strong>example.com</strong>. The Domain Name System (DNS) became the web's directory service, translating names into addresses. .com, .org, .edu, and .gov became familiar online neighborhoods.</p>
+    </div>
+    <div class="era-content">
+      <div class="dns-grid">
+        <div class="dns-card"><span class="tld">.com</span><span class="domain">commercial</span><div class="desc">For businesses</div></div>
+        <div class="dns-card"><span class="tld">.org</span><span class="domain">organization</span><div class="desc">Non-profits</div></div>
+        <div class="dns-card"><span class="tld">.edu</span><span class="domain">education</span><div class="desc">Universities</div></div>
+        <div class="dns-card"><span class="tld">.gov</span><span class="domain">government</span><div class="desc">U.S. agencies</div></div>
+        <div class="dns-card"><span class="tld">.net</span><span class="domain">network</span><div class="desc">Providers</div></div>
+        <div class="dns-card"><span class="tld">.mil</span><span class="domain">military</span><div class="desc">U.S. defense</div></div>
       </div>
-      <div class="era-content">
-        <div class="countdown">
-          <div class="big-date"><span class="hl">01</span>.<span class="hl">01</span>.83</div>
-          <div style="font-family:var(--font-mono);font-size:13px;color:#999;margin-top:12px;">ARPANET &rarr; TCP/IP &rarr; The Internet</div>
-          <div class="bday-particles" id="bdayParticles"></div>
-        </div>
+      <div class="dns-resolver" id="dnsResolver">
+        <span class="query" id="dnsQuery">example.com</span>
+        <span class="arrow">&rarr;</span>
+        <span class="result" id="dnsResult">93.184.216.34</span>
       </div>
-    </section>
+    </div>
+  </section>
+  <section class="era era-www" id="era-www">
+    <div class="era-header">
+      <div class="year">1989 &mdash; 1991</div>
+      <h2>The World Wide Web</h2>
+      <p>Tim Berners-Lee invented HTML, HTTP, URLs, and the first browser. The Web is a service on top of the Internet, but its launch made linked documents easy to read and share. Everything changed.</p>
+    </div>
+    <div class="era-content">
+      <div class="first-page">
+        <h1>World Wide Web</h1>
+        <p>The WorldWideWeb (W3) is a wide-area <a href="https://info.cern.ch" target="_blank" rel="noopener noreferrer">hypermedia</a> information retrieval initiative aiming to give universal access to a large universe of documents.</p>
+        <hr>
+        <p>Everything there is online about W3 is linked directly or indirectly to this document.</p>
+        <p>This is the <strong>first website ever</strong> &mdash; recreated here as it appeared in 1991.</p>
+        <address>Tim Berners-Lee, CERN</address>
+      </div>
+      <div class="badge">Recreation of info.cern.ch &mdash; the first web page in history</div>
+    </div>
+  </section>
 
-    <!-- 1980s -->
-    <section class="era era-80s" id="era-80s">
-      <div class="era-header">
-        <div class="year">The 1980s</div>
-        <h2>Command Line Days</h2>
-        <p>The early Internet lived in universities and labs. There were no websites yet &mdash; only email, FTP, bulletin boards, and command-line interfaces. Users typed commands into glowing green terminal screens.</p>
+  <section class="era era-90s" id="era-90s">
+    <div class="era-header">
+      <div class="year">Early 1990s</div>
+      <h2>The first websites</h2>
+      <p>Black text, blue links, white background. No images, no CSS, no JavaScript — just HTML. Simple and raw, these first homepages proved that anyone could publish on the Web.</p>
+    </div>
+    <div class="era-content">
+      <div class="retro-box">
+        <h1>Welcome to My Website!</h1>
+        <p>This is a <strong>very cool</strong> early 90s style page. Check out my links:</p>
+        <p><a href="#era-90s">&rarr; About Me</a><br><a href="#era-90s">&rarr; My Favorite Links</a><br><a href="#era-90s">&rarr; Guestbook (sign it!)</a></p>
+        <hr>
+        <p>This site was made with HTML 1.0.<br>Best viewed in Netscape Navigator at 640&times;480.</p>
+        <p>
+          <span class="tag-blink">HTML</span>
+          <span class="tag-blink" style="animation-delay:.3s">NO CSS</span>
+          <span class="tag-blink" style="animation-delay:.6s">NO JS</span>
+          <span class="tag-blink" style="animation-delay:.9s">NO IMAGES</span>
+        </p>
       </div>
-      <div class="era-content">
-        <div class="crt-box">
-          <div class="crt-text" id="crtText">
-            <span class="prompt">[user@localhost ~]$ </span><span id="crtLine"></span><span class="blink-cursor"></span>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Domain Names -->
-    <section class="era era-dns" id="era-dns">
-      <div class="era-header">
-        <div class="year">1980s</div>
-        <h2>Domain Names</h2>
-        <p>Instead of memorizing IP numbers like 192.168.1.45, people could type easy names like <strong>example.com</strong>. The Domain Name System (DNS) became the web's directory service, translating names into addresses. .com, .org, .edu, and .gov became familiar online neighborhoods.</p>
-      </div>
-      <div class="era-content">
-        <div class="dns-grid">
-          <div class="dns-card"><span class="tld">.com</span><span class="domain">commercial</span><div class="desc">For businesses</div></div>
-          <div class="dns-card"><span class="tld">.org</span><span class="domain">organization</span><div class="desc">Non-profits</div></div>
-          <div class="dns-card"><span class="tld">.edu</span><span class="domain">education</span><div class="desc">Universities</div></div>
-          <div class="dns-card"><span class="tld">.gov</span><span class="domain">government</span><div class="desc">U.S. agencies</div></div>
-          <div class="dns-card"><span class="tld">.net</span><span class="domain">network</span><div class="desc">Providers</div></div>
-          <div class="dns-card"><span class="tld">.mil</span><span class="domain">military</span><div class="desc">U.S. defense</div></div>
+  <section class="era era-browsers" id="era-browsers">
+    <div class="era-header">
+      <div class="year">1990s</div>
+      <h2>Browsers arrive</h2>
+      <p>Mosaic made the Web visual. Netscape Navigator turned browsing into an everyday activity. Suddenly anyone could explore the Web &mdash; not just researchers with command lines.</p>
+    </div>
+    <div class="era-content">
+      <div class="browsers">
+      <div class="browser-grid">
+        <div class="browser-card">
+          <h3>Mosaic (1993)</h3>
+          <p>The first popular graphical browser. Made images appear inline with text instead of in a separate window. Changed everything.</p>
         </div>
-        <div class="dns-resolver" id="dnsResolver">
-          <span class="query" id="dnsQuery">example.com</span>
-          <span class="arrow">&rarr;</span>
-          <span class="result" id="dnsResult">93.184.216.34</span>
+        <div class="browser-card">
+          <h3>Netscape Navigator (1994)</h3>
+          <p>The dominant browser of the 90s. 90% market share at its peak. Spawned JavaScript and SSL. Legendary.</p>
         </div>
       </div>
-    </section>
-    <section class="era era-www" id="era-www">
-      <div class="era-header">
-        <div class="year">1989 &mdash; 1991</div>
-        <h2>The World Wide Web</h2>
-        <p>Tim Berners-Lee invented HTML, HTTP, URLs, and the first browser. The Web is a service on top of the Internet, but its launch made linked documents easy to read and share. Everything changed.</p>
-      </div>
-      <div class="era-content">
-        <div class="first-page" style="position:relative;overflow:hidden;">
-          <div class="www-scan-wrap"><div class="www-scan-line" id="wwwScan"></div></div>
-          <h1>World Wide Web</h1>
-          <p>The WorldWideWeb (W3) is a wide-area <a href="https://info.cern.ch" target="_blank" rel="noopener noreferrer">hypermedia</a> information retrieval initiative aiming to give universal access to a large universe of documents.</p>
-          <hr>
-          <p>Everything there is online about W3 is linked directly or indirectly to this document.</p>
-          <p>This is the <strong>first website ever</strong> &mdash; recreated here as it appeared in 1991.</p>
-          <address>Tim Berners-Lee, CERN</address>
+      <div class="browser-window">
+        <div class="title-bar">
+          <span>Netscape Navigator</span>
+          <span aria-hidden="true">— □ ×</span>
         </div>
-        <div class="badge">Recreation of info.cern.ch &mdash; the first web page in history</div>
+        <div class="body">
+          Netscape
+          <div class="loading-bar-track"><div class="loading-bar-fill" id="loadBar"></div></div>
+        </div>
       </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Early 1990s -->
-    <section class="era era-90s" id="era-90s">
-      <div class="era-header">
-        <div class="year">Early 1990s</div>
-        <h2>The First Websites</h2>
-        <p>Black text, blue links, white background. No images, no CSS, no JavaScript — just HTML. Simple and raw, these first homepages proved that anyone could publish on the Web.</p>
-      </div>
-      <div class="era-content">
-        <div class="retro-box">
-          <h1>Welcome to My Website!</h1>
-          <p>This is a <strong>very cool</strong> early 90s style page. Check out my links:</p>
-          <p><a href="#">&rarr; About Me</a><br><a href="#">&rarr; My Favorite Links</a><br><a href="#">&rarr; Guestbook (sign it!)</a></p>
-          <hr>
-          <p>This site was made with HTML 1.0.<br>Best viewed in Netscape Navigator at 640&times;480.</p>
-          <p style="color:#999;font-size:12px;margin-top:8px;">
-            <span class="tag tag-blink">HTML</span>
-            <span class="tag tag-blink" style="animation-delay:.3s;">NO CSS</span>
-            <span class="tag tag-blink" style="animation-delay:.6s;">NO JS</span>
-            <span class="tag tag-blink" style="animation-delay:.9s;">NO IMAGES</span>
-          </p>
-        </div>
-      </div>
-    </section>
+  <section class="era era-dotcom" id="era-dotcom">
+    <div class="era-header">
+      <div class="year">Mid 1990s</div>
+      <h2>The dot-com boom</h2>
+      <p>Businesses realized the Internet could make money. Amazon, Yahoo, eBay launched. .com was the hottest thing you could put after a name. Money flowed like water.</p>
+    </div>
+    <div class="era-content">
+      <div class="money-rain" id="moneyRain" aria-hidden="true"></div>
+      <div class="boom-text">.<span class="dot">com</span></div>
+      <div class="sub-text">Amazon (1994) · Yahoo (1994) · eBay (1995)</div>
+    </div>
+  </section>
 
-    <!-- Browsers -->
-    <section class="era era-browsers" id="era-browsers">
-      <div class="era-header">
-        <div class="year">1990s</div>
-        <h2>Browsers Arrive</h2>
-        <p>Mosaic made the Web visual. Netscape Navigator turned browsing into an everyday activity. Suddenly anyone could explore the Web &mdash; not just researchers with command lines.</p>
+  <section class="era era-search" id="era-search">
+    <div class="era-header">
+      <div class="year">1990s</div>
+      <h2>Search engines</h2>
+      <p>As the Web exploded, finding useful pages became the hardest part. AltaVista, Lycos, and Ask Jeeves helped users search, but Google arrived in 1998 with smarter ranking and a cleaner experience. Search became the Web's front door.</p>
+    </div>
+    <div class="era-content">
+      <div class="search">
+      <div class="search-stack">
+        <div class="search-bar"><span class="name">AltaVista</span><div class="bar-track"><div class="fill"></div></div></div>
+        <div class="search-bar"><span class="name">Lycos</span><div class="bar-track"><div class="fill"></div></div></div>
+        <div class="search-bar"><span class="name">Ask Jeeves</span><div class="bar-track"><div class="fill"></div></div></div>
+        <div class="search-bar"><span class="name">Google</span><div class="bar-track"><div class="fill g"></div></div></div>
       </div>
-      <div class="era-content">
-        <div class="browser-grid">
-          <div class="browser-card">
-            <span class="logo">🌐</span>
-            <h3>Mosaic (1993)</h3>
-            <p>The first popular graphical browser. Made images appear inline with text instead of in a separate window. Changed everything.</p>
-          </div>
-          <div class="browser-card">
-            <span class="logo">🦊</span>
-            <h3>Netscape Navigator (1994)</h3>
-            <p>The dominant browser of the 90s. 90% market share at its peak. Spawned JavaScript and SSL. Legendary.</p>
-          </div>
+      <div class="search-out" aria-hidden="true">
+      <div class="search-query-box" id="searchQuery"><span id="searchText"></span><span class="c-bar"></span></div>
+      <div class="search-res" id="searchResult"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="era era-js" id="era-js">
+    <div class="era-header">
+      <div class="year">Late 1990s</div>
+      <h2>JavaScript</h2>
+      <p>Web pages stopped being passive. JavaScript turned browsers into platforms for forms, games, animation, and interactive apps. The Web came alive.</p>
+    </div>
+    <div class="era-content">
+      <div class="js-box">
+        <div>
+          <div class="counter" id="jsCounter" aria-live="polite">0</div>
+          <div class="js-label">Interactive counter</div>
         </div>
-        <div class="browser-window" style="max-width:500px;">
-          <div class="title-bar">
-            <span>Netscape Navigator</span>
-            <span>— □ ×</span>
-          </div>
-          <div class="body" style="text-align:center;font-size:22px;font-weight:700;color:#000080;">
-            Netscape
-            <div class="loading-bar-track"><div class="loading-bar-fill" id="loadBar"></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dot-com Boom -->
-    <section class="era era-dotcom" id="era-dotcom">
-      <div class="era-header">
-        <div class="year">Mid 1990s</div>
-        <h2>The Dot-com Boom</h2>
-        <p>Businesses realized the Internet could make money. Amazon, Yahoo, eBay launched. .com was the hottest thing you could put after a name. Money flowed like water.</p>
-      </div>
-      <div class="era-content" style="position:relative;">
-        <div class="money-rain" id="moneyRain"></div>
-        <div class="boom-text">.<span class="dot">com</span></div>
-        <div class="sub-text">Amazon (1994) · Yahoo (1994) · eBay (1995)</div>
-      </div>
-    </section>
-
-    <!-- Search Engines -->
-    <section class="era era-search" id="era-search">
-      <div class="era-header">
-        <div class="year">1990s</div>
-        <h2>Search Engines</h2>
-        <p>As the Web exploded, finding useful pages became the hardest part. AltaVista, Lycos, and Ask Jeeves helped users search, but Google arrived in 1998 with smarter ranking and a cleaner experience. Search became the Web's front door.</p>
-      </div>
-      <div class="era-content">
-        <div class="search-stack">
-          <div class="search-bar"><span class="name">AltaVista</span><div class="bar"><div class="fill"></div></div></div>
-          <div class="search-bar"><span class="name">Lycos</span><div class="bar"><div class="fill y"></div></div></div>
-          <div class="search-bar"><span class="name">Ask Jeeves</span><div class="bar"><div class="fill"></div></div></div>
-          <div class="search-bar" style="border-color:var(--green);"><span class="name" style="color:var(--green);">Google</span><div class="bar"><div class="fill g"></div></div></div>
-        </div>
-        <div class="search-query-box" id="searchQuery"><span id="searchText"></span><span class="c-bar"></span></div>
-        <div class="search-res" id="searchResult"></div>
-      </div>
-    </section>
-    <section class="era era-js" id="era-js">
-      <div class="era-header">
-        <div class="year">Late 1990s</div>
-        <h2>JavaScript</h2>
-        <p>Web pages stopped being passive. JavaScript turned browsers into platforms for forms, games, animation, and interactive apps. The Web came alive.</p>
-      </div>
-      <div class="era-content">
-        <div class="js-box">
-          <div class="counter" id="jsCounter">0</div>
-          <div style="font-family:var(--font-pixel);font-size:8px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;">Interactive Counter</div>
+        <div>
           <div class="js-buttons">
             <button class="js-btn" id="jsDec">-1</button>
             <button class="js-btn" id="jsReset">0</button>
@@ -846,320 +562,319 @@ body.clean .era .phone-frame .screen{background:var(--bg)!important;}
           <div class="timestamp" id="jsTimestamp">Last click: never</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2000 Crash -->
-    <section class="era era-crash" id="era-crash">
-      <div class="era-header">
-        <div class="year">2000</div>
-        <h2>Dot-com Crash</h2>
-        <p>The bubble burst. Thousands of companies failed. Billions of dollars evaporated. Amazon, eBay, and Google survived to become giants. The survivors learned to build real businesses.</p>
+  <section class="era era-crash" id="era-crash">
+    <div class="era-header">
+      <div class="year">2000</div>
+      <h2>Dot-com crash</h2>
+      <p>The bubble burst. Thousands of companies failed. Billions of dollars evaporated. Amazon, eBay, and Google survived to become giants. The survivors learned to build real businesses.</p>
+    </div>
+    <div class="era-content">
+      <div class="crash-visual">
+        <div>
+        <div class="crash-num">-78%</div>
+        <div class="crash-sub">NASDAQ Composite · 2000 &mdash; 2002</div>
+        </div>
+        <div class="crash-bars" aria-hidden="true">
+          <div class="bar-drop"></div>
+          <div class="bar-drop"></div>
+          <div class="bar-drop"></div>
+          <div class="bar-drop"></div>
+          <div class="bar-drop"></div>
+          <div class="bar-drop"></div>
+          <div class="bar-drop"></div>
+        </div>
       </div>
-      <div class="era-content">
-        <div class="crash-visual">
-          <div class="crash-num">-78%</div>
-          <div class="crash-sub">NASDAQ Composite · 2000 &mdash; 2002</div>
-          <div class="crash-bars">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
+    </div>
+  </section>
+
+  <section class="era era-broadband" id="era-broadband">
+    <div class="era-header">
+      <div class="year">Early 2000s</div>
+      <h2>Always connected</h2>
+      <p>Broadband replaced dial-up. 56 kbps became DSL and cable internet. No more tying up the phone line. The Internet was always on, always fast &mdash; a permanent part of daily life.</p>
+    </div>
+    <div class="era-content">
+      <div class="broadband">
+      <div class="speed-meter">
+        <div class="dial" aria-hidden="true"><div class="needle"></div></div>
+        <div class="label"><span class="val">56k</span>Dial-up</div>
+      </div>
+      <div class="speed-steps">
+        <div class="speed-step">56 kbps <span class="hl">Dial-up</span></div>
+        <div class="speed-step">1.5 Mbps <span class="hl">DSL</span></div>
+        <div class="speed-step">10 Mbps <span class="hl">Cable</span></div>
+        <div class="speed-step">100+ Mbps <span class="hl">Fiber</span></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="era era-web2" id="era-web2">
+    <div class="era-header">
+      <div class="year">2000s</div>
+      <h2>Web 2.0</h2>
+      <p>The web stopped being read-only. Blogs, wikis, forums, and comments turned everyone into a creator. The Internet began to listen as well as speak.</p>
+    </div>
+    <div class="era-content">
+      <div class="grid">
+        <div class="w2-card"><h3>Blogs</h3><p>Anyone could publish their thoughts to the world. Self-expression exploded.</p></div>
+        <div class="w2-card"><h3>Wikis</h3><p>Collaborative knowledge. Wikipedia proved a million editors could build something incredible.</p></div>
+        <div class="w2-card"><h3>Forums</h3><p>Communities formed around every topic imaginable. The original social networks.</p></div>
+        <div class="w2-card"><h3>Comments</h3><p>Every article, video, and photo had a place for your voice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="era era-social" id="era-social">
+    <div class="era-header">
+      <div class="year">2000s</div>
+      <h2>Social media</h2>
+      <p>LinkedIn, Facebook, YouTube, and Twitter turned the web into a social space. The Internet became personal, shared, and always connected.</p>
+    </div>
+    <div class="era-content">
+      <div class="social-lines-canvas" id="socialLinesCanvas" aria-hidden="true"><canvas id="socialCanvas"></canvas></div>
+      <div class="platform-grid">
+        <div class="platform-card"><span class="name">LinkedIn</span><span class="year">2003</span></div>
+        <div class="platform-card"><span class="name">Facebook</span><span class="year">2004</span></div>
+        <div class="platform-card"><span class="name">YouTube</span><span class="year">2005</span></div>
+        <div class="platform-card"><span class="name">X (Twitter)</span><span class="year">2006</span></div>
+        <div class="platform-card"><span class="name">Instagram</span><span class="year">2010</span></div>
+        <div class="platform-card"><span class="name">Discord</span><span class="year">2015</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="era era-phone" id="era-phone">
+    <div class="era-header">
+      <div class="year">2007</div>
+      <h2>The Internet in your pocket</h2>
+      <p>The iPhone made the Internet personal, portable, and always available. Apps exploded, and mobile browsing moved from desktop to pocket almost overnight.</p>
+    </div>
+    <div class="era-content">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="status-bar"><span>9:41</span></div>
+          <div class="app-grid">
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+            <span class="app-icon"></span>
+          </div>
+          <div>iPhone · 2007</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="era era-cloud" id="era-cloud">
+    <div class="era-header">
+      <div class="year">2000s</div>
+      <h2>Cloud computing</h2>
+      <p>Infrastructure became a service you could rent by the hour. AWS, Azure, and Google Cloud let startups launch without buying servers, and made massive computing power available to everyone.</p>
+    </div>
+    <div class="era-content">
+      <div class="cloud-canvas" id="cloudCanvas">
+        <div class="cloud-shape" style="top:15%;left:10%;width:15%;height:22%"></div>
+        <div class="cloud-shape" style="top:55%;right:15%;width:22%;height:26%"></div>
+        <div class="cloud-shape" style="bottom:20%;left:40%;width:17%;height:22%"></div>
+        <div class="cloud-node" style="top:22%;left:35%"><span class="hl">AWS</span> EC2 · S3</div>
+        <div class="cloud-node" style="top:60%;left:25%"><span class="hl">Azure</span> Compute</div>
+        <div class="cloud-node" style="top:45%;right:25%"><span class="hl">GCP</span> Cloud Run</div>
+        <div class="cloud-node" style="bottom:10%;left:60%"><span class="hl">Vercel</span> Edge</div>
+        <div class="cloud-node" style="top:15%;right:30%"><span class="hl">Cloudflare</span> Workers</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="era era-streaming" id="era-streaming">
+    <div class="era-header">
+      <div class="year">2000s &mdash; 2010s</div>
+      <h2>The streaming revolution</h2>
+      <p>Downloads gave way to streaming. Netflix rewrote television, Spotify remade music, and the Internet became the place where movies, shows, and songs played instantly.</p>
+    </div>
+    <div class="era-content">
+      <div class="player-box">
+        <div class="track">
+          <div class="art"></div>
+          <div class="info">
+            <div class="name">Streaming Changed Everything</div>
+            <div class="artist">The Internet</div>
           </div>
         </div>
+        <div class="waveform" aria-hidden="true">
+          <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+          <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+          <div class="wave"></div><div class="wave"></div>
+        </div>
+        <div class="controls" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM21 4v16L8 12z"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24"><path d="M17 4h4v16h-4zM3 4v16l13-8z"/></svg>
+        </div>
+        <div class="services">Netflix · Spotify<a href="/music.html" title="♪">♩</a> · Hulu · HBO</div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Broadband -->
-    <section class="era era-broadband" id="era-broadband">
-      <div class="era-header">
-        <div class="year">Early 2000s</div>
-        <h2>Always Connected</h2>
-        <p>Broadband replaced dial-up. 56 kbps became DSL and cable internet. No more tying up the phone line. The Internet was always on, always fast &mdash; a permanent part of daily life.</p>
+  <section class="era era-modern" id="era-modern">
+    <div class="era-header">
+      <div class="year">2010s</div>
+      <h2>The web became apps</h2>
+      <p>Modern websites began to feel like desktop software. Gmail, Discord, Figma, and Google Docs ran in the browser but behaved like full applications. The browser became a powerful workspace.</p>
+    </div>
+    <div class="era-content">
+      <div class="app-grid">
+        <div class="app-item"><span class="name">Gmail</span><span class="cat">Email</span></div>
+        <div class="app-item"><span class="name">Discord</span><span class="cat">Chat</span></div>
+        <div class="app-item"><span class="name">Figma</span><span class="cat">Design</span></div>
+        <div class="app-item"><span class="name">Google Docs</span><span class="cat">Office</span></div>
+        <div class="app-item"><span class="name">Zoom</span><span class="cat">Video</span></div>
+        <div class="app-item"><span class="name">Notion</span><span class="cat">Notes</span></div>
+        <div class="app-item"><span class="name">VS Code</span><span class="cat">Code</span></div>
+        <div class="app-item"><span class="name">GeForce Now</span><span class="cat">Gaming</span></div>
       </div>
-      <div class="era-content">
-        <div class="speed-meter">
-          <div class="needle"></div>
-          <div class="label"><span class="val">56k</span>Dial-up</div>
-        </div>
-        <div class="speed-steps">
-          <div class="speed-step">56 kbps <span class="hl">Dial-up</span></div>
-          <div class="speed-step">1.5 Mbps <span class="hl">DSL</span></div>
-          <div class="speed-step">10 Mbps <span class="hl">Cable</span></div>
-          <div class="speed-step">100+ Mbps <span class="hl">Fiber</span></div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Web 2.0 -->
-    <section class="era era-web2" id="era-web2">
-      <div class="era-header">
-        <div class="year">2000s</div>
-        <h2>Web 2.0</h2>
-        <p>The web stopped being read-only. Blogs, wikis, forums, and comments turned everyone into a creator. The Internet began to listen as well as speak.</p>
+  <section class="era era-2010s" id="era-2010s">
+    <div class="era-header">
+      <div class="year">2010s</div>
+      <h2>Decade of acceleration</h2>
+      <p>HTTPS became standard. Cloud services went mainstream. AI moved from research into products. Smartphones, 4G, and IoT made the Internet part of everyday life.</p>
+    </div>
+    <div class="era-content">
+      <div class="timeline">
+        <div class="tl-item"><span class="yr">2010</span><span><span class="hl">iPad</span> launches. The tablet era begins.</span></div>
+        <div class="tl-item"><span class="yr">2012</span><span>Internet users reach <span class="hl">2.5 billion</span>.</span></div>
+        <div class="tl-item"><span class="yr">2014</span><span><span class="hl">HTTPS</span> becomes the standard for all websites.</span></div>
+        <div class="tl-item"><span class="yr">2016</span><span>Mobile traffic surpasses <span class="hl">desktop</span> worldwide.</span></div>
+        <div class="tl-item"><span class="yr">2018</span><span><span class="hl">GDPR</span> reshapes privacy rules globally.</span></div>
+        <div class="tl-item"><span class="yr">2020</span><span>Pandemic drives everything <span class="hl">online</span>.</span></div>
       </div>
-      <div class="era-content">
-        <div class="grid">
-          <div class="w2-card"><span class="emoji w2-bounce" style="animation-delay:0s;">📝</span><h3>Blogs</h3><p>Anyone could publish their thoughts to the world. Self-expression exploded.</p></div>
-          <div class="w2-card"><span class="emoji w2-bounce" style="animation-delay:.6s;">📚</span><h3>Wikis</h3><p>Collaborative knowledge. Wikipedia proved a million editors could build something incredible.</p></div>
-          <div class="w2-card"><span class="emoji w2-bounce" style="animation-delay:1.2s;">💬</span><h3>Forums</h3><p>Communities formed around every topic imaginable. The original social networks.</p></div>
-          <div class="w2-card"><span class="emoji w2-bounce" style="animation-delay:1.8s;">⭐</span><h3>Comments</h3><p>Every article, video, and photo had a place for your voice.</p></div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Social Media -->
-    <section class="era era-social" id="era-social">
-      <div class="era-header">
-        <div class="year">2000s</div>
-        <h2>Social Media</h2>
-        <p>LinkedIn, Facebook, YouTube, and Twitter turned the web into a social space. The Internet became personal, shared, and always connected.</p>
+  <section class="era era-2020s" id="era-2020s">
+    <div class="era-header">
+      <div class="year">2020s</div>
+      <h2>The AI era</h2>
+      <p>AI became the defining story of the decade. Generative models, assistants, code generation, and image creation made the Internet more creative, more responsive, and more intelligent than ever.</p>
+    </div>
+    <div class="era-content">
+      <div class="ai-visual" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" stroke-width="3" d="M50 50L30 20"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M50 50L20 60"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M50 50L60 30"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M50 50L70 70"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M50 50L80 16"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M50 50L40 80"/></svg>
+        <div class="ai-node"></div>
+        <div class="ai-node"></div>
+        <div class="ai-node"></div>
+        <div class="ai-node"></div>
+        <div class="ai-node"></div>
+        <div class="ai-node"></div>
+        <div class="ai-node"></div>
       </div>
-      <div class="era-content" style="position:relative;">
-        <div class="social-lines-canvas" id="socialLinesCanvas"><canvas id="socialCanvas"></canvas></div>
-        <div class="platform-grid">
-          <div class="platform-card"><span class="icon">💼</span><span class="name">LinkedIn</span><span class="year">2003</span><div class="glow" style="background:#0a66c2;"></div></div>
-          <div class="platform-card"><span class="icon">👤</span><span class="name">Facebook</span><span class="year">2004</span><div class="glow" style="background:#1877f2;"></div></div>
-          <div class="platform-card"><span class="icon">▶️</span><span class="name">YouTube</span><span class="year">2005</span><div class="glow" style="background:#ff0000;"></div></div>
-          <div class="platform-card"><span class="icon">🐦</span><span class="name">X (Twitter)</span><span class="year">2006</span><div class="glow" style="background:#1da1f2;"></div></div>
-          <div class="platform-card"><span class="icon">📷</span><span class="name">Instagram</span><span class="year">2010</span><div class="glow" style="background:#e4405f;"></div></div>
-          <div class="platform-card"><span class="icon">💬</span><span class="name">Discord</span><span class="year">2015</span><div class="glow" style="background:#5865f2;"></div></div>
-        </div>
+      <div class="ai-text">
+        Generative AI · LLMs · WebAssembly · Edge Computing<br>
+        Privacy · Cybersecurity · Remote Work · Cloud Gaming
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Smartphones -->
-    <section class="era era-phone" id="era-phone">
-      <div class="era-header">
-        <div class="year">2007</div>
-        <h2>The Internet in Your Pocket</h2>
-        <p>The iPhone made the Internet personal, portable, and always available. Apps exploded, and mobile browsing moved from desktop to pocket almost overnight.</p>
+  <section class="era era-flow" id="era-flow">
+    <div class="era-header">
+      <div class="year">Under the hood</div>
+      <h2>How the Internet actually works</h2>
+      <p>You type a URL and the page appears almost instantly. Here's the journey that happens behind the scenes.</p>
+    </div>
+    <div class="era-content">
+      <div class="flow-diagram" id="flowDiagram">
+        <div class="flow-row"><div class="flow-box hl">YOU</div><span class="flow-arrow">↓</span><div class="flow-box">Wi-Fi</div><span class="flow-arrow">↓</span><div class="flow-box">Router</div></div>
+        <span class="flow-arrow">↓</span>
+        <div class="flow-row"><div class="flow-box">ISP</div><span class="flow-arrow">↓</span><div class="flow-box hl">DNS Lookup</div><span class="flow-arrow">↓</span><div class="flow-box">Fiber</div></div>
+        <span class="flow-arrow">↓</span>
+        <div class="flow-row"><div class="flow-box tl">CDN</div><span class="flow-arrow">↓</span><div class="flow-box">Data Center</div><span class="flow-arrow">↓</span><div class="flow-box hl">Server</div></div>
+        <span class="flow-arrow">↓</span>
+        <div class="flow-row"><div class="flow-box tl">HTML · CSS · JS</div><span class="flow-arrow end">→</span><span class="flow-arrow screen-out"><svg width="44" height="40" viewBox="0 0 24 22" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="2" d="M2 2h20v13H2zM7 20h10"/></svg></span></div>
       </div>
-      <div class="era-content">
-        <div class="phone-frame phone-breathe" id="phoneFrame">
-          <div class="notch"></div>
-          <div class="screen">
-            <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
-            <div class="app-grid">
-              <span class="app-icon">🌐</span>
-              <span class="app-icon">📧</span>
-              <span class="app-icon">📞</span>
-              <span class="app-icon">🎵</span>
-              <span class="app-icon">📸</span>
-              <span class="app-icon">🗺️</span>
-              <span class="app-icon">📺</span>
-              <span class="app-icon">📱</span>
-              <span class="app-icon">⚙️</span>
-            </div>
-            <div style="font-family:var(--font-pixel);font-size:7px;color:var(--muted);text-transform:uppercase;">iPhone · 2007</div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <ul class="lines flow-steps">
+        <li><strong>1.</strong> DNS translates the URL to an IP address</li>
+        <li><strong>2.</strong> TCP/IP establishes a connection</li>
+        <li><strong>3.</strong> TLS/HTTPS encrypts everything</li>
+        <li><strong>4.</strong> HTTP request fetches the page</li>
+        <li><strong>5.</strong> The browser renders HTML, CSS, JS into pixels</li>
+      </ul>
+      <p class="flow-note">All of this happens in <strong>under a second</strong>.</p>
+      <p class="secret">secret protocol: AB←→←→↓↓↑↑</p>
+    </div>
+  </section>
 
-    <!-- Cloud Computing -->
-    <section class="era era-cloud" id="era-cloud">
-      <div class="era-header">
-        <div class="year">2000s</div>
-        <h2>Cloud Computing</h2>
-        <p>Infrastructure became a service you could rent by the hour. AWS, Azure, and Google Cloud let startups launch without buying servers, and made massive computing power available to everyone.</p>
+  <section class="era era-inventions" id="era-inventions">
+    <div class="era-header">
+      <div class="year">The building blocks</div>
+      <h2>Biggest inventions</h2>
+      <p>The technologies that made the Internet what it is today.</p>
+    </div>
+    <div class="era-content">
+      <div class="inv-grid">
+        <div class="inv-item">Packet Switching</div>
+        <div class="inv-item">TCP/IP</div>
+        <div class="inv-item">DNS</div>
+        <div class="inv-item">Ethernet</div>
+        <div class="inv-item">Fiber Optics</div>
+        <div class="inv-item">HTTP</div>
+        <div class="inv-item">HTML</div>
+        <div class="inv-item">URLs</div>
+        <div class="inv-item">Web Browsers</div>
+        <div class="inv-item">JavaScript</div>
+        <div class="inv-item">Search Engines</div>
+        <div class="inv-item">Wi-Fi</div>
+        <div class="inv-item">Smartphones</div>
+        <div class="inv-item">Cloud Computing</div>
+        <div class="inv-item">CDNs</div>
+        <div class="inv-item">HTTPS/TLS</div>
+        <div class="inv-item">WebAssembly</div>
+        <div class="inv-item">AI / LLMs</div>
+        <div class="inv-item code-hint">A B ← → ← → ↓ ↓ ↑ ↑</div>
       </div>
-      <div class="era-content">
-        <div class="cloud-canvas" id="cloudCanvas">
-          <div class="cloud-shape" style="top:15%;left:10%;width:100px;height:50px;"></div>
-          <div class="cloud-shape" style="top:55%;right:15%;width:140px;height:60px;animation-delay:2s;"></div>
-          <div class="cloud-shape" style="bottom:20%;left:40%;width:120px;height:55px;animation-delay:4s;"></div>
-          <div class="cloud-node" style="top:22%;left:35%;"><span class="hl">AWS</span> EC2 · S3</div>
-          <div class="cloud-node" style="top:60%;left:25%;"><span class="hl">Azure</span> Compute</div>
-          <div class="cloud-node" style="top:45%;right:25%;"><span class="hl">GCP</span> Cloud Run</div>
-          <div class="cloud-node" style="bottom:35%;left:55%;"><span class="hl">Vercel</span> Edge</div>
-          <div class="cloud-node" style="top:15%;right:30%;"><span class="hl">Cloudflare</span> Workers</div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Streaming -->
-    <section class="era era-streaming" id="era-streaming">
-      <div class="era-header">
-        <div class="year">2000s &mdash; 2010s</div>
-        <h2>The Streaming Revolution</h2>
-        <p>Downloads gave way to streaming. Netflix rewrote television, Spotify remade music, and the Internet became the place where movies, shows, and songs played instantly.</p>
-      </div>
-      <div class="era-content">
-        <div class="player-box">
-          <div class="track">
-            <div class="art">🎵</div>
-            <div class="info">
-              <div class="name">Streaming Changed Everything</div>
-              <div class="artist">The Internet</div>
-            </div>
-          </div>
-          <div class="waveform">
-            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
-            <div class="bar"></div><div class="bar"></div>
-          </div>
-          <div class="controls">
-            <span class="ctrl">⏮️</span>
-            <span class="ctrl">▶️</span>
-            <span class="ctrl">⏭️</span>
-          </div>
-          <div style="text-align:center;margin-top:12px;font-family:var(--font-mono);font-size:9px;color:var(--muted);">Netflix · Spotify<a href="music.html" style="color:inherit;text-decoration:none;transition:color .3s;" onmouseover="this.style.color='#FF3D9A'" onmouseout="this.style.color='inherit'" title="♪">♩</a> · Hulu · HBO</div>
-        </div>
-      </div>
-    </section>
+  <section class="closing wrap">
+    <p>From ARPANET to AI &mdash; the story of the network that connected the world.</p>
+    <div class="links"><a href="/uses.html">Uses</a><a href="/now.html">Now</a><a href="https://github.com/mileswolfallen2" target="_blank" rel="noopener">GitHub</a></div>
+  </section>
+</main>
 
-    <!-- Modern Web -->
-    <section class="era era-modern" id="era-modern">
-      <div class="era-header">
-        <div class="year">2010s</div>
-        <h2>The Web Became Apps</h2>
-        <p>Modern websites began to feel like desktop software. Gmail, Discord, Figma, and Google Docs ran in the browser but behaved like full applications. The browser became a powerful workspace.</p>
-      </div>
-      <div class="era-content">
-        <div class="app-grid">
-          <div class="app-item strong-f" style="animation-delay:0s;"><span class="emoji">📧</span><span class="name">Gmail</span><span class="cat">Email</span></div>
-          <div class="app-item strong-f" style="animation-delay:.2s;"><span class="emoji">💬</span><span class="name">Discord</span><span class="cat">Chat</span></div>
-          <div class="app-item strong-f" style="animation-delay:.4s;"><span class="emoji">🎨</span><span class="name">Figma</span><span class="cat">Design</span></div>
-          <div class="app-item strong-f" style="animation-delay:.6s;"><span class="emoji">📄</span><span class="name">Google Docs</span><span class="cat">Office</span></div>
-          <div class="app-item strong-f" style="animation-delay:.8s;"><span class="emoji">📹</span><span class="name">Zoom</span><span class="cat">Video</span></div>
-          <div class="app-item strong-f" style="animation-delay:1s;"><span class="emoji">📝</span><span class="name">Notion</span><span class="cat">Notes</span></div>
-          <div class="app-item strong-f" style="animation-delay:1.2s;"><span class="emoji">💻</span><span class="name">VS Code</span><span class="cat">Code</span></div>
-          <div class="app-item strong-f" style="animation-delay:1.4s;"><span class="emoji">🎮</span><span class="name">GeForce Now</span><span class="cat">Gaming</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2010s Trends -->
-    <section class="era era-2010s" id="era-2010s">
-      <div class="era-header">
-        <div class="year">2010s</div>
-        <h2>Decade of Acceleration</h2>
-        <p>HTTPS became standard. Cloud services went mainstream. AI moved from research into products. Smartphones, 4G, and IoT made the Internet part of everyday life.</p>
-      </div>
-      <div class="era-content">
-        <div class="timeline">
-          <div class="tl-item"><span class="yr">2010</span><span class="hl">iPad</span> launches. The tablet era begins.</div>
-          <div class="tl-item"><span class="yr">2012</span>Internet users reach <span class="hl">2.5 billion</span>.</div>
-          <div class="tl-item"><span class="yr">2014</span><span class="hl">HTTPS</span> becomes the standard for all websites.</div>
-          <div class="tl-item"><span class="yr">2016</span>Mobile traffic surpasses <span class="hl">desktop</span> worldwide.</div>
-          <div class="tl-item"><span class="yr">2018</span><span class="hl">GDPR</span> reshapes privacy rules globally.</div>
-          <div class="tl-item"><span class="yr">2020</span>Pandemic drives everything <span class="hl">online</span>.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2020s -->
-    <section class="era era-2020s" id="era-2020s">
-      <div class="era-header">
-        <div class="year">2020s</div>
-        <h2>The AI Era</h2>
-        <p>AI became the defining story of the decade. Generative models, assistants, code generation, and image creation made the Internet more creative, more responsive, and more intelligent than ever.</p>
-      </div>
-      <div class="era-content">
-        <div class="ai-visual">
-          <div class="ai-node"></div>
-          <div class="ai-node"></div>
-          <div class="ai-node"></div>
-          <div class="ai-node"></div>
-          <div class="ai-node"></div>
-          <div class="ai-node"></div>
-          <div class="ai-node"></div>
-        </div>
-        <div class="ai-text">
-          Generative AI · LLMs · WebAssembly · Edge Computing<br>
-          Privacy · Cybersecurity · Remote Work · Cloud Gaming
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="era era-flow" id="era-flow">
-      <div class="era-header">
-        <div class="year">Under the Hood</div>
-        <h2>How the Internet Actually Works</h2>
-        <p>You type a URL and the page appears almost instantly. Here's the journey that happens behind the scenes.</p>
-      </div>
-      <div class="era-content">
-        <div class="flow-diagram" id="flowDiagram">
-          <div class="flow-row"><div class="flow-box hl">YOU</div><span class="flow-arrow">↓</span><div class="flow-box">Wi-Fi</div><span class="flow-arrow">↓</span><div class="flow-box">Router</div></div>
-          <span class="flow-arrow" style="display:block;text-align:center;">↓</span>
-          <div class="flow-row"><div class="flow-box">ISP</div><span class="flow-arrow">↓</span><div class="flow-box hl">DNS Lookup</div><span class="flow-arrow">↓</span><div class="flow-box">Fiber</div></div>
-          <span class="flow-arrow" style="display:block;text-align:center;">↓</span>
-          <div class="flow-row"><div class="flow-box tl">CDN</div><span class="flow-arrow">↓</span><div class="flow-box">Data Center</div><span class="flow-arrow">↓</span><div class="flow-box hl">Server</div></div>
-          <span class="flow-arrow" style="display:block;text-align:center;">↓</span>
-          <div class="flow-row"><div class="flow-box tl">HTML · CSS · JS</div><span class="flow-arrow">→ <span style="font-size:18px;">🖥️</span></span></div>
-        </div>
-        <div class="flow-note">
-          <strong>1.</strong> DNS translates the URL to an IP address &nbsp;·&nbsp;
-          <strong>2.</strong> TCP/IP establishes a connection &nbsp;·&nbsp;
-          <strong>3.</strong> TLS/HTTPS encrypts everything &nbsp;·&nbsp;
-          <strong>4.</strong> HTTP request fetches the page &nbsp;·&nbsp;
-          <strong>5.</strong> The browser renders HTML, CSS, JS into pixels.<br>
-          All of this happens in <strong style="color:var(--accent);">under a second</strong>.
-        </div>
-        <div class="flow-note" style="margin-top:6px;font-size:10px;color:#444;text-align:center;">
-          <em>secret protocol: AB←→←→↓↓↑↑</em>
-        </div>
-      </div>
-    </section>
-
-    <!-- Inventions -->
-    <section class="era era-inventions" id="era-inventions">
-      <div class="era-header">
-        <div class="year">The Building Blocks</div>
-        <h2>Biggest Inventions</h2>
-        <p>The technologies that made the Internet what it is today.</p>
-      </div>
-      <div class="era-content">
-        <div class="inv-grid">
-          <div class="inv-item">Packet Switching</div>
-          <div class="inv-item">TCP/IP</div>
-          <div class="inv-item">DNS</div>
-          <div class="inv-item">Ethernet</div>
-          <div class="inv-item">Fiber Optics</div>
-          <div class="inv-item">HTTP</div>
-          <div class="inv-item">HTML</div>
-          <div class="inv-item">URLs</div>
-          <div class="inv-item">Web Browsers</div>
-          <div class="inv-item">JavaScript</div>
-          <div class="inv-item">Search Engines</div>
-          <div class="inv-item">Wi-Fi</div>
-          <div class="inv-item">Smartphones</div>
-          <div class="inv-item">Cloud Computing</div>
-          <div class="inv-item">CDNs</div>
-          <div class="inv-item">HTTPS/TLS</div>
-          <div class="inv-item">WebAssembly</div>
-          <div class="inv-item">AI / LLMs</div>
-          <div class="inv-item" style="color:var(--muted);opacity:.4;font-size:11px;letter-spacing:.2em;">A B ← → ← → ↓ ↓ ↑ ↑</div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footer-links" style="margin-bottom:12px;">
-        <a href="uses.html" style="color:var(--tape);text-decoration:none;">Uses</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="now.html" style="color:var(--tape);text-decoration:none;">Now</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="colophon.html" style="color:var(--tape);text-decoration:none;">Colophon</a>
-        <span style="color:var(--muted);margin:0 8px;">·</span>
-        <a href="experiments.html" style="color:var(--accent);text-decoration:none;">Internet History</a>
-      </div>
-      <div class="footer-text">
-        From ARPANET to AI &mdash; the story of the network that connected the world.<br>
-        Built by Miles · 2026
-      </div>
-    </footer>
-  </div>
-
-<script src="projects/script.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 <script>
-gsap.registerPlugin(ScrollTrigger);
+/* Everything that moves checks go() first, so Pause and reduced motion both stop it. */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = false;
+const go = () => !paused && !still.matches;
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const pauseBtn = document.getElementById('pauseBtn');
+pauseBtn.addEventListener('click', () => {
+  paused = !paused;
+  document.body.classList.toggle('paused', paused);
+  pauseBtn.textContent = paused ? 'Play' : 'Pause';
+});
 
 const eraMeta = [
   { year:'1950s–60s',name:'The Idea' },
@@ -1201,20 +916,20 @@ eras.forEach((e, i) => {
   progress.appendChild(dot);
 });
 
-ScrollTrigger.create({
-  trigger: '.scroll-content',
-  start: 'top top',
-  end: 'bottom bottom',
-  onUpdate: self => {
-    const dots = progress.querySelectorAll('a');
-    const idx = Math.round(self.progress * (dots.length - 1));
-    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    if(eraMeta[idx]){
-      eiYear.textContent = eraMeta[idx].year;
-      eiName.textContent = eraMeta[idx].name;
-    }
-  }
-});
+// The timeline bar shows whichever era is on screen
+function markEra(){
+  let idx = 0;
+  eras.forEach((e, i) => { if(e.getBoundingClientRect().top < innerHeight * 0.4) idx = i; });
+  progress.querySelectorAll('a').forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+    if(i === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+  });
+  eiYear.textContent = eraMeta[idx].year;
+  eiName.textContent = eraMeta[idx].name;
+}
+addEventListener('scroll', markEra, { passive:true });
+addEventListener('resize', markEra);
+markEra();
 
 const crtLines = [
   'ls -la',
@@ -1238,6 +953,7 @@ let isDeleting = false;
 function typeCRT(){
   const el = document.getElementById('crtLine');
   const current = crtLines[lineIdx];
+  if(!go()){ el.textContent = current; setTimeout(typeCRT, 300); return; }
   if(!isDeleting){
     if(charIdx <= current.length){
       el.textContent = current.substring(0, charIdx);
@@ -1262,14 +978,14 @@ function typeCRT(){
 }
 typeCRT();
 
-const confettiColors = ['#FF3D9A', '#FFC93C', '#39FF14', '#fff', '#FF0000', '#666'];
+const confettiColors = ['#0038ff', '#fff', '#000'];
 for(let i = 0; i < 60; i++){
   const c = document.createElement('div');
   c.className = 'confetti';
   c.style.left = Math.random() * 100 + '%';
   c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
-  c.style.width = (Math.random() * 6 + 4) + 'px';
-  c.style.height = (Math.random() * 6 + 4) + 'px';
+  c.style.width = (Math.random() * 12 + 8) + 'px';
+  c.style.height = (Math.random() * 12 + 8) + 'px';
   c.style.animationDuration = (Math.random() * 2 + 2) + 's';
   c.style.animationDelay = (Math.random() * 3) + 's';
   document.getElementById('bdayParticles').appendChild(c);
@@ -1282,7 +998,7 @@ for(let i = 0; i < 15; i++){
   s.style.left = Math.random() * 100 + '%';
   s.style.animationDuration = (Math.random() * 2 + 2) + 's';
   s.style.animationDelay = (Math.random() * 4) + 's';
-  s.style.fontSize = (Math.random() * 10 + 10) + 'px';
+  s.style.fontSize = (Math.random() * 30 + 24) + 'px';
   rain.appendChild(s);
 }
 
@@ -1326,7 +1042,7 @@ class NetNode {
     this.y = Math.random() * tcpH;
     this.vx = (Math.random() - 0.5) * 0.3;
     this.vy = (Math.random() - 0.5) * 0.3;
-    this.r = Math.random() * 3 + 2;
+    this.r = Math.random() * 5 + 4;
   }
   update(){
     this.x += this.vx;
@@ -1339,7 +1055,7 @@ class NetNode {
   draw(){
     tcpCtx.beginPath();
     tcpCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    tcpCtx.fillStyle = 'rgba(255, 61, 154, 0.6)';
+    tcpCtx.fillStyle = '#fff';
     tcpCtx.fill();
   }
 }
@@ -1348,6 +1064,7 @@ let netNodes = [];
 let netAnim;
 
 function initNet(){
+  cancelAnimationFrame(netAnim);
   netNodes = [];
   const count = Math.floor((tcpW * tcpH) / 12000);
   for(let i = 0; i < Math.max(count, 30); i++) netNodes.push(new NetNode());
@@ -1355,26 +1072,26 @@ function initNet(){
 }
 
 function drawNet(){
-  if(!tcpCtx) return;
+  netAnim = requestAnimationFrame(drawNet);
+  if(!onScreen(tcpCanvas)) return;
   tcpCtx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
   tcpCtx.clearRect(0, 0, tcpW, tcpH);
-  netNodes.forEach(n => { n.update(); n.draw(); });
+  netNodes.forEach(n => { if(go()) n.update(); n.draw(); });
   for(let i = 0; i < netNodes.length; i++){
     for(let j = i + 1; j < netNodes.length; j++){
       const dx = netNodes[i].x - netNodes[j].x;
       const dy = netNodes[i].y - netNodes[j].y;
       const d = Math.sqrt(dx*dx + dy*dy);
-      if(d < 120){
+      if(d < 150){
         tcpCtx.beginPath();
         tcpCtx.moveTo(netNodes[i].x, netNodes[i].y);
         tcpCtx.lineTo(netNodes[j].x, netNodes[j].y);
-        tcpCtx.strokeStyle = `rgba(255,61,154,${0.08 * (1 - d/120)})`;
-        tcpCtx.lineWidth = 1;
+        tcpCtx.strokeStyle = `rgba(255,255,255,${1 - d/150})`;
+        tcpCtx.lineWidth = 2;
         tcpCtx.stroke();
       }
     }
   }
-  netAnim = requestAnimationFrame(drawNet);
 }
 
 const ro = new ResizeObserver(() => { resizeTCP(); initNet(); });
@@ -1382,52 +1099,16 @@ ro.observe(document.getElementById('netCanvas'));
 resizeTCP();
 initNet();
 
-eras.forEach(era => {
-  const h2 = era.querySelector('h2');
-  const cards = era.querySelectorAll('.node-card, .dns-card, .w2-card, .platform-card, .app-item, .inv-item, .browser-card, .speed-step, .tl-item, .search-bar, .flow-box, .flow-row');
-  if(h2) gsap.from(h2, { scrollTrigger: { trigger: era, start: 'top 80%' }, y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' });
-  if(cards.length) gsap.from(cards, { scrollTrigger: { trigger: era, start: 'top 80%' }, y: 25, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' });
-});
-
-gsap.from('.globe-wrap', { scale: 0, rotation: 180, duration: 1.8, ease: 'power4.out' });
-gsap.from('.hist-hero h1', { y: 40, opacity: 0, duration: 1, delay: 0.5, ease: 'power3.out' });
-gsap.from('.hist-hero .sub', { y: 20, opacity: 0, duration: 0.8, delay: 0.8, ease: 'power3.out' });
-gsap.from('.hist-hero .sub:last-of-type', { opacity: 0, duration: 1, delay: 1.5, ease: 'power2.out' });
-gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-gsap.from('.hist-progress a', { scale: 0, duration: 0.3, stagger: 0.03, delay: 1.2, ease: 'back.out' });
-gsap.from('.era-indicator', { x: 20, opacity: 0, duration: 0.8, delay: 1.5, ease: 'power3.out' });
-
-// Section transition effects: opacity crossfade between eras
-eras.forEach(era => {
-  gsap.to(era, {
-    scrollTrigger: { trigger: era, start: 'top bottom', end: 'top top', scrub: 1.2 },
-    opacity: 0.5, scale: 0.97, ease: 'power1.out'
-  });
-  gsap.to(era, {
-    scrollTrigger: { trigger: era, start: 'bottom bottom', end: 'bottom top', scrub: 1.2 },
-    opacity: 0.5, scale: 0.97, ease: 'power1.out'
-  });
-  // parallax the era header
-  const hdr = era.querySelector('.era-header');
-  if(hdr) gsap.to(hdr, {
-    scrollTrigger: { trigger: era, start: 'top bottom', end: 'bottom top', scrub: 1.5 },
-    y: 30, ease: 'none'
-  });
-});
-
 // 50s network: traveling packet dots between node cards
 const fiftySection = document.getElementById('era-50s');
 const netCanvas50 = document.createElement('canvas');
 netCanvas50.id = 'netCanvas50';
-netCanvas50.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
 fiftySection.querySelector('.network-lines').appendChild(netCanvas50);
 
 function resize50(){
   const r = fiftySection.getBoundingClientRect();
   netCanvas50.width = r.width * window.devicePixelRatio;
   netCanvas50.height = r.height * window.devicePixelRatio;
-  netCanvas50.style.width = r.width + 'px';
-  netCanvas50.style.height = r.height + 'px';
 }
 resize50();
 window.addEventListener('resize', resize50);
@@ -1443,7 +1124,7 @@ function getNodeCenter(n){
 }
 
 function createPacket(){
-  if(nodes50.length < 2) return;
+  if(nodes50.length < 2 || !go() || !onScreen(fiftySection)) return;
   const from = Math.floor(Math.random() * nodes50.length);
   let to = Math.floor(Math.random() * nodes50.length);
   if(to === from) to = (to + 1) % nodes50.length;
@@ -1453,24 +1134,24 @@ function createPacket(){
 }
 
 function draw50(){
+  requestAnimationFrame(draw50);
+  if(!onScreen(fiftySection)) return;
   ctx50.setTransform(window.devicePixelRatio,0,0,window.devicePixelRatio,0,0);
   ctx50.clearRect(0,0,netCanvas50.width / window.devicePixelRatio,netCanvas50.height / window.devicePixelRatio);
+  const centers = [...nodes50].map(getNodeCenter);
+  ctx50.lineWidth = 2;
+  ctx50.beginPath();
+  centers.forEach((a, i) => centers.slice(i + 1).forEach(b => { ctx50.moveTo(a.x, a.y); ctx50.lineTo(b.x, b.y); }));
+  ctx50.stroke();
+  ctx50.fillStyle = '#ff6a1f';
   for(let i = packetDots.length - 1; i >= 0; i--){
     const d = packetDots[i];
-    d.t += d.speed;
+    if(go()) d.t += d.speed;
     if(d.t >= 1){ packetDots.splice(i,1); continue; }
     d.x = d.sx + (d.ex - d.sx) * d.t;
     d.y = d.sy + (d.ey - d.sy) * d.t;
-    const ease = d.t < 0.5 ? 2 * d.t * d.t : 1 - Math.pow(-2 * d.t + 2, 2) / 2;
-    ctx50.beginPath();
-    ctx50.arc(d.x, d.y, 3, 0, Math.PI * 2);
-    ctx50.fillStyle = `rgba(57,255,20,${0.3 + 0.7 * ease})`;
-    ctx50.shadowColor = '#39FF14';
-    ctx50.shadowBlur = 10;
-    ctx50.fill();
-    ctx50.shadowBlur = 0;
+    ctx50.fillRect(d.x - 11, d.y - 11, 22, 22);
   }
-  requestAnimationFrame(draw50);
 }
 setInterval(createPacket, 800);
 draw50();
@@ -1490,8 +1171,9 @@ const dnsQueryEl = document.getElementById('dnsQuery');
 const dnsResultEl = document.getElementById('dnsResult');
 let dnsLookupIdx = 0;
 setInterval(() => {
-  dnsCards.forEach(c => c.classList.remove('active', 'popping'));
-  dnsCards[dnsIdx].classList.add('active', 'popping');
+  if(!go()) return;
+  dnsCards.forEach(c => c.classList.remove('active'));
+  dnsCards[dnsIdx].classList.add('active');
   dnsIdx = (dnsIdx + 1) % dnsCards.length;
   dnsQueryEl.textContent = dnsLookups[dnsLookupIdx].q;
   dnsResultEl.textContent = dnsLookups[dnsLookupIdx].r;
@@ -1518,17 +1200,23 @@ const searchResults = [
 let sqIdx = 0, scIdx = 0;
 const searchTextEl = document.getElementById('searchText');
 const searchResultEl = document.getElementById('searchResult');
+function showResult(){
+  const r = searchResults[sqIdx];
+  searchResultEl.style.display = 'block';
+  searchResultEl.innerHTML = `<div class="sr-t">${r.t}</div><div class="sr-u">${r.u}</div><div class="sr-s">${r.s}</div>`;
+}
 function typeSearch(){
   const current = searchQueries[sqIdx];
+  if(!go()){ searchTextEl.textContent = current; showResult(); setTimeout(typeSearch, 300); return; }
   if(scIdx <= current.length){
+    searchResultEl.style.display = 'none';
     searchTextEl.textContent = current.substring(0, scIdx);
     scIdx++;
     setTimeout(typeSearch, 50);
   } else {
-    const r = searchResults[sqIdx];
-    searchResultEl.style.display = 'block';
-    searchResultEl.innerHTML = `<div class="sr-t">${r.t}</div><div class="sr-u">${r.u}</div><div class="sr-s">${r.s}</div>`;
-    setTimeout(() => {
+    showResult();
+    setTimeout(function next(){
+      if(!go()){ setTimeout(next, 300); return; }
       scIdx = 0;
       sqIdx = (sqIdx + 1) % searchQueries.length;
       searchResultEl.style.display = 'none';
@@ -1541,16 +1229,11 @@ typeSearch();
 
 // Social media connection canvas
 const socialSection = document.getElementById('era-social');
-const socialCanvas = document.createElement('canvas');
-socialCanvas.id = 'socialCanvas';
-socialCanvas.style.cssText = 'width:100%;height:100%;';
-document.getElementById('socialLinesCanvas').appendChild(socialCanvas);
+const socialCanvas = document.getElementById('socialCanvas');
 function resizeSocial(){
-  const r = socialSection.getBoundingClientRect();
+  const r = socialCanvas.parentElement.getBoundingClientRect();
   socialCanvas.width = r.width * window.devicePixelRatio;
   socialCanvas.height = r.height * window.devicePixelRatio;
-  socialCanvas.style.width = r.width + 'px';
-  socialCanvas.style.height = r.height + 'px';
 }
 resizeSocial();
 
@@ -1559,96 +1242,57 @@ const socialCards = socialSection.querySelectorAll('.platform-card');
 let socialPulse = 0;
 
 function drawSocialLines(){
+  requestAnimationFrame(drawSocialLines);
+  if(!onScreen(socialSection)) return;
   socialCtx.setTransform(window.devicePixelRatio,0,0,window.devicePixelRatio,0,0);
   socialCtx.clearRect(0,0,socialCanvas.width/window.devicePixelRatio,socialCanvas.height/window.devicePixelRatio);
-  const sr = socialSection.getBoundingClientRect();
+  const sr = socialCanvas.getBoundingClientRect();
   const positions = [];
   socialCards.forEach(c => {
     const cr = c.getBoundingClientRect();
     positions.push({ x: cr.left - sr.left + cr.width/2, y: cr.top - sr.top + cr.height/2 });
   });
-  socialPulse = (socialPulse + 0.02) % (Math.PI * 2);
+  if(go()) socialPulse = (socialPulse + 0.02) % (Math.PI * 2);
   for(let i = 0; i < positions.length; i++){
     for(let j = i + 1; j < positions.length; j++){
       const dx = positions[i].x - positions[j].x;
       const dy = positions[i].y - positions[j].y;
       const d = Math.sqrt(dx*dx + dy*dy);
-      if(d < 500){
+      if(d < 900){
         const pulse = 0.3 + 0.7 * Math.abs(Math.sin(socialPulse + i + j));
         socialCtx.beginPath();
         socialCtx.moveTo(positions[i].x, positions[i].y);
         socialCtx.lineTo(positions[j].x, positions[j].y);
-        socialCtx.strokeStyle = `rgba(255,61,154,${0.04 * pulse})`;
-        socialCtx.lineWidth = 1;
+        socialCtx.strokeStyle = `rgba(0,56,255,${pulse})`;
+        socialCtx.lineWidth = 3;
         socialCtx.stroke();
       }
     }
   }
-  // Spark random card
-  if(Math.random() > 0.97){
-    const idx = Math.floor(Math.random() * socialCards.length);
-    socialCards[idx].classList.add('spark-card');
-    setTimeout(() => socialCards[idx].classList.remove('spark-card'), 800);
-  }
-  requestAnimationFrame(drawSocialLines);
 }
 drawSocialLines();
 window.addEventListener('resize', resizeSocial);
-
-// WWW scan line
-const wwwScan = document.getElementById('wwwScan');
-let scanPos = 0;
-function animateScan(){
-  scanPos += 1.2;
-  if(scanPos > 400) scanPos = -10;
-  wwwScan.style.top = scanPos + 'px';
-  wwwScan.style.opacity = Math.abs(scanPos - 200) < 50 ? '0.8' : '0.3';
-  requestAnimationFrame(animateScan);
-}
-animateScan();
 
 // Browser loading bar
 const loadBar = document.getElementById('loadBar');
 let loadP = 0;
 function animateLoad(){
-  loadP += 0.5 + Math.random() * 1.5;
+  if(go()) loadP += 0.5 + Math.random() * 1.5;
   if(loadP > 100){ loadP = 0; }
   loadBar.style.width = loadP + '%';
   setTimeout(animateLoad, 200 + Math.random() * 300);
 }
 animateLoad();
 
-// Timeline appear animation
-const tlItems = document.querySelectorAll('.tl-item');
-const tlObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateX(0)';
-    }
-  });
-}, { threshold: 0.3 });
-tlItems.forEach((item, i) => {
-  item.style.cssText = `opacity:0;transform:translateX(-20px);transition:all .5s ease ${i * 0.2}s;`;
-  tlObs.observe(item);
-});
-
-// Flow diagram sequential pulsing
+// Flow diagram: light up each step in turn
 const allFlowBoxes = document.querySelectorAll('.flow-diagram .flow-box');
 let flowIdx = 0;
 setInterval(() => {
+  if(!go()) return;
   allFlowBoxes.forEach(b => b.classList.remove('flow-glow'));
   allFlowBoxes[flowIdx].classList.add('flow-glow');
   flowIdx = (flowIdx + 1) % allFlowBoxes.length;
 }, 800);
-
-// Inventions random sparkle
-const invItems = document.querySelectorAll('.inv-item');
-setInterval(() => {
-  const idx = Math.floor(Math.random() * invItems.length);
-  invItems[idx].classList.add('inv-spark');
-  setTimeout(() => invItems[idx].classList.remove('inv-spark'), 1500);
-}, 600);
 
 // Phone time in status bar
 function updatePhoneTime(){
@@ -1661,12 +1305,13 @@ function updatePhoneTime(){
 updatePhoneTime();
 setInterval(updatePhoneTime, 10000);
 
-window.addEventListener('load', () => { resizeTCP(); resize50(); resizeSocial(); ScrollTrigger.refresh(); });
+window.addEventListener('load', () => { resizeTCP(); resize50(); resizeSocial(); markEra(); });
 window.addEventListener('resize', () => { resizeTCP(); resize50(); resizeSocial(); });
 
 // keyboard shortcuts
 window.addEventListener('keydown', function(e){
-  if(e.key === 'h' || e.key === 'H') window.location.href = 'index.html';
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === 'h' || e.key === 'H') window.location.href = '/';
   if(e.key === 'g' || e.key === 'G') window.location.href = 'https://github.com/mileswolfallen2';
 });
 </script>

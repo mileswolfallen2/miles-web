@@ -10,240 +10,211 @@
   <meta property="og:description" content="Browser games and physics simulations — play them right here.">
   <meta property="og:image" content="https://milesallen.site/og.png">
   <meta property="og:url" content="https://milesallen.site/games.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="projects/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
   <style>
-/* Colours come from the active theme, so one set of rules covers all of them. */
-html{scroll-behavior:auto;} /* smooth scrolling stops links to #lunch from landing on load */
-body{
-  background:#0a0a0f;
-  --head:var(--shout,var(--font-pixel));
-  --soft:color-mix(in srgb,var(--text) 66%,transparent);
-  --line:color-mix(in srgb,var(--text) 14%,transparent);
-  --gutter:max(24px,calc((100% - 1120px) / 2));
-}
-body.clean{--head:'Inter',sans-serif;}
-body::after{display:none;} /* no scanlines over the games */
-
-body nav:not(.mobile-nav){z-index:100;padding:20px max(84px,calc((100% - 1120px) / 2)) 20px var(--gutter);}
-/* Some themes style every nav, which put the phone menu at the top. Keep it at the bottom, on phones only. */
-body nav.mobile-nav{position:fixed;inset:auto 0 0;padding:8px 12px max(8px,env(safe-area-inset-bottom));border-bottom:0;box-shadow:none;}
-@media(min-width:641px){body nav.mobile-nav{display:none;}}
-@media(max-width:640px){body nav:not(.mobile-nav) .nav-links{display:none;}}
-
-main{padding:56px var(--gutter) 96px;}
-h1{font-family:var(--head);font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.2;color:var(--text);}
-.games{margin-top:64px;padding:0;scroll-margin-top:88px;}
-h1 + .games{margin-top:40px;scroll-margin-top:240px;}
-.games h2{font-size:22px;font-weight:600;line-height:1.3;color:var(--text);}
-.games > p{margin-top:4px;font-size:15px;color:var(--soft);}
-.grid{display:grid;gap:36px 24px;margin-top:20px;}
-
-.game{display:flex;flex-direction:column;min-width:0;color:var(--text);}
-.game img,.game canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;object-fit:cover;}
-.game canvas{background:#050508;cursor:crosshair;}
-.game img{transition:opacity .15s;}
-a.game:hover img{opacity:.85;}
-a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:10px;}
-.info{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px;}
-.info h3{font-size:16px;font-weight:600;line-height:1.4;}
-.info p{font-size:14px;line-height:1.5;color:var(--soft);}
-.act{flex:none;padding:0;border:0;background:none;color:var(--text);font-family:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;}
-.act:hover,a.game:hover .act{text-decoration-color:currentColor;}
-.act:focus-visible{outline:3px solid var(--accent);outline-offset:4px;}
-
+html{scroll-behavior:auto} /* smooth scrolling stops links to #lunch from landing on load */
+.games{padding-top:clamp(56px,7vw,96px);scroll-margin-top:0}
+.games:last-child{padding-bottom:var(--gap)}
+.games>p{font-size:clamp(18px,1.6vw,22px);margin-top:12px}
+.games h2{font-size:clamp(34px,5vw,64px)}
+.grid{display:grid;gap:40px 24px;margin-top:clamp(24px,3vw,40px)}
+.game{display:flex;flex-direction:column;text-decoration:none}
+.game img,.game canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.game canvas{background:#000;cursor:crosshair}
+.info{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:14px}
+.info h3{font:700 21px/1.25 var(--text);letter-spacing:0}
+.info p{font-size:17px;line-height:1.4;margin-top:2px}
+.act{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#000;color:#fff;font:600 17px/1 var(--text)}
+.act:hover,a.game:hover .act,a.game:focus-visible .act{background:var(--blue)}
+a.game:hover img{outline:6px solid var(--blue);outline-offset:-6px}
+a.game:focus-visible{outline-color:var(--blue);outline-offset:6px}
 @media(min-width:620px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .wide,.paper{grid-column:1/-1;}
-  .wide img{aspect-ratio:1224/652;}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wide,.paper{grid-column:1/-1}
+  .wide img{aspect-ratio:1224/652}
 }
 @media(min-width:940px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   /* Full Send takes two columns and matches the height of the game beside it */
-  .wide{grid-column:span 2;}
-  .wide .shot{flex:1;position:relative;}
-  .wide .shot img{position:absolute;inset:0;height:100%;aspect-ratio:auto;}
+  .wide{grid-column:span 2}
+  .wide .shot{flex:1;position:relative}
+  .wide .shot img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 }
 
 /* Paper */
-.paper-area{display:grid;align-items:center;gap:24px;padding:28px;border:1px solid var(--line);border-radius:10px;}
-.paper-visual{display:flex;align-items:center;justify-content:center;height:264px;}
-.paper-sheet{width:180px;border-radius:2px;background:linear-gradient(180deg,#f5f2ed,#e8e2d8);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:height .4s cubic-bezier(.34,1.56,.64,1);}
-.paper-shadow{display:none;}
-.paper-counter{font-size:28px;font-weight:600;line-height:1.2;}
-.paper-thickness{margin-top:4px;font-size:16px;color:var(--soft);}
-.paper-fact{margin-top:16px;min-height:3.2em;font-size:15px;color:var(--soft);}
-.paper-btns{display:flex;gap:10px;margin-top:20px;}
-.paper-btn{padding:10px 22px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;}
-.paper-btn.fold{border-color:var(--text);background:var(--text);color:var(--bg);}
-.paper-btn:hover:not(:disabled){border-color:var(--accent);}
-.paper-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
-.paper-btn:disabled{opacity:.4;cursor:default;}
-.paper-area.fold-anim .paper-sheet{animation:paperFold .5s ease-in-out;}
-@keyframes paperFold{50%{transform:rotateX(-80deg) scaleY(.3);}}
-@media(min-width:620px){.paper-area{grid-template-columns:1fr 1fr;}}
-@media(prefers-reduced-motion:reduce){.paper-area.fold-anim .paper-sheet{animation:none;}.paper-sheet,.game img{transition:none;}}
+.paper-area{display:grid;align-items:center;gap:24px clamp(24px,5vw,72px);padding:clamp(20px,4vw,56px);background:var(--orange)}
+.paper-visual{display:flex;align-items:center;justify-content:center;height:264px}
+.paper-sheet{width:min(260px,70%);background:#fff;transition:height .4s cubic-bezier(.34,1.56,.64,1)}
+.paper-shadow{display:none}
+.paper-counter{font:400 clamp(40px,5vw,64px)/1 var(--display);letter-spacing:-.02em}
+.paper-thickness{margin-top:10px;font-size:22px;font-weight:600}
+.paper-fact{margin-top:16px;min-height:4.6em;font-size:18px}
+.paper-btns{display:flex;gap:10px;margin-top:16px}
+.paper-btn{background:#fff}
+.paper-btn.fold{background:#000;color:#fff}
+.paper-btn:hover:not(:disabled){background:var(--blue);color:#fff}
+.paper-btn:disabled{background:none;outline:2px solid #000;outline-offset:-2px;cursor:default}
+.paper-area.fold-anim .paper-sheet{animation:paperFold .5s ease-in-out}
+@keyframes paperFold{50%{transform:rotateX(-80deg) scaleY(.3)}}
+@media(min-width:620px){.paper-area{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.paper-area.fold-anim .paper-sheet{animation:none}.paper-sheet{transition:none}}
   </style>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
     </div>
+  </nav>
+  <div class="wrap">
+    <h1>Game corner</h1>
   </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="projects/fedl.html">FEDL</a>
-    <a href="projects/omniemu.html">OmniEmu</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
-  </nav>
+</header>
 
-  <nav>
-    <a href="index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-    <div class="nav-links">
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#contact">Contact</a>
+<main class="wrap" id="main">
+  <section class="games" id="lunch">
+    <h2>AI games</h2>
+    <p>Made when I was bored at lunch.</p>
+    <div class="grid">
+      <a class="game wide" href="/projects/fullsend/index.html">
+        <div class="shot"><img src="/projects/fullsend/cover.jpg" alt=""></div>
+        <div class="info">
+          <div><h3>Full Send</h3><p>Race the clock over loops and jumps, or build a track.</p></div>
+          <span class="act">Play</span>
+        </div>
+      </a>
+      <a class="game" href="/projects/scarper/index.html">
+        <img src="/projects/scarper/cover.jpg" alt="">
+        <div class="info">
+          <div><h3>Scarper</h3><p>Parkour above the clouds.</p></div>
+          <span class="act">Play</span>
+        </div>
+      </a>
+      <a class="game" href="/projects/cinder/index.html">
+        <img src="/projects/cinder/cover.jpg" alt="">
+        <div class="info">
+          <div><h3>Cinder Summit</h3><p>Jump, climb and dash up a pixel mountain.</p></div>
+          <span class="act">Play</span>
+        </div>
+      </a>
+      <a class="game" href="/projects/dino/index.html">
+        <img src="/projects/dino/cover.jpg" alt="">
+        <div class="info">
+          <div><h3>Run, Rex!</h3><p>Jump and duck through the desert.</p></div>
+          <span class="act">Play</span>
+        </div>
+      </a>
+      <a class="game" href="/projects/flipside/index.html">
+        <img src="/projects/flipside/cover.jpg" alt="">
+        <div class="info">
+          <div><h3>Flipside</h3><p>One button. Flip to dodge spikes.</p></div>
+          <span class="act">Play</span>
+        </div>
+      </a>
     </div>
-  </nav>
+  </section>
 
-  <main>
-    <h1>Game Corner</h1>
-
-    <section class="games" id="lunch">
-      <h2>AI games</h2>
-      <p>Made when I was bored at lunch.</p>
-      <div class="grid">
-        <a class="game wide" href="projects/fullsend/index.html">
-          <div class="shot"><img src="projects/fullsend/cover.jpg" alt=""></div>
-          <div class="info">
-            <div><h3>Full Send</h3><p>Race the clock over loops and jumps, or build a track.</p></div>
-            <span class="act">Play</span>
-          </div>
-        </a>
-        <a class="game" href="projects/scarper/index.html">
-          <img src="projects/scarper/cover.jpg" alt="">
-          <div class="info">
-            <div><h3>Scarper</h3><p>Parkour above the clouds.</p></div>
-            <span class="act">Play</span>
-          </div>
-        </a>
-        <a class="game" href="projects/cinder/index.html">
-          <img src="projects/cinder/cover.jpg" alt="">
-          <div class="info">
-            <div><h3>Cinder Summit</h3><p>Jump, climb and dash up a pixel mountain.</p></div>
-            <span class="act">Play</span>
-          </div>
-        </a>
-        <a class="game" href="projects/dino/index.html">
-          <img src="projects/dino/cover.jpg" alt="">
-          <div class="info">
-            <div><h3>Run, Rex!</h3><p>Jump and duck through the desert.</p></div>
-            <span class="act">Play</span>
-          </div>
-        </a>
-        <a class="game" href="projects/flipside/index.html">
-          <img src="projects/flipside/cover.jpg" alt="">
-          <div class="info">
-            <div><h3>Flipside</h3><p>One button. Flip to dodge spikes.</p></div>
-            <span class="act">Play</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="games">
-      <h2>Arcade</h2>
-      <p>Classics rebuilt in vanilla JS. Play them right here.</p>
-      <div class="grid">
-        <div class="game">
-          <canvas id="snakeCanvas" width="400" height="300"></canvas>
-          <div class="info">
-            <div><h3>Snake</h3><p>Arrow keys to turn.</p></div>
-            <button type="button" class="act" onclick="snakeReset()" aria-label="Restart Snake">Restart</button>
-          </div>
-        </div>
-        <div class="game">
-          <canvas id="breakoutCanvas" width="400" height="300"></canvas>
-          <div class="info">
-            <div><h3>Breakout</h3><p>Mouse or finger to move the paddle.</p></div>
-            <button type="button" class="act" onclick="breakoutReset()" aria-label="Restart Breakout">Restart</button>
-          </div>
-        </div>
-        <div class="game">
-          <canvas id="pongCanvas" width="400" height="300"></canvas>
-          <div class="info">
-            <div><h3>Pong</h3><p>Up and down arrows. You are on the right.</p></div>
-            <button type="button" class="act" onclick="pongReset()" aria-label="Restart Pong">Restart</button>
-          </div>
+  <section class="games">
+    <h2>Arcade</h2>
+    <p>Classics rebuilt in vanilla JS. Play them right here.</p>
+    <div class="grid">
+      <div class="game">
+        <canvas id="snakeCanvas" width="400" height="300"></canvas>
+        <div class="info">
+          <div><h3>Snake</h3><p>Arrow keys to turn.</p></div>
+          <button type="button" class="act" onclick="snakeReset()" aria-label="Restart Snake">Restart</button>
         </div>
       </div>
-    </section>
+      <div class="game">
+        <canvas id="breakoutCanvas" width="400" height="300"></canvas>
+        <div class="info">
+          <div><h3>Breakout</h3><p>Mouse or finger to move the paddle.</p></div>
+          <button type="button" class="act" onclick="breakoutReset()" aria-label="Restart Breakout">Restart</button>
+        </div>
+      </div>
+      <div class="game">
+        <canvas id="pongCanvas" width="400" height="300"></canvas>
+        <div class="info">
+          <div><h3>Pong</h3><p>Up and down arrows. You are on the right.</p></div>
+          <button type="button" class="act" onclick="pongReset()" aria-label="Restart Pong">Restart</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="games">
-      <h2>Physics</h2>
-      <p>Real(ish) physics to mess with.</p>
-      <div class="grid">
-        <div class="game">
-          <canvas id="gravityCanvas" width="400" height="300"></canvas>
-          <div class="info">
-            <div><h3>Gravity Well</h3><p>Click to place a mass, or drag to fling one.</p></div>
-            <button type="button" class="act" onclick="gravityReset()" aria-label="Clear Gravity Well">Clear</button>
-          </div>
+  <section class="games">
+    <h2>Physics</h2>
+    <p>Real(ish) physics to mess with.</p>
+    <div class="grid">
+      <div class="game">
+        <canvas id="gravityCanvas" width="400" height="300"></canvas>
+        <div class="info">
+          <div><h3>Gravity Well</h3><p>Click to place a mass, or drag to fling one.</p></div>
+          <button type="button" class="act" onclick="gravityReset()" aria-label="Clear Gravity Well">Clear</button>
         </div>
-        <div class="game">
-          <canvas id="particleCanvas" width="400" height="300"></canvas>
-          <div class="info">
-            <div><h3>Particles</h3><p>Click to set off a burst.</p></div>
-            <button type="button" class="act" onclick="particleReset()" aria-label="Clear Particles">Clear</button>
-          </div>
+      </div>
+      <div class="game">
+        <canvas id="particleCanvas" width="400" height="300"></canvas>
+        <div class="info">
+          <div><h3>Particles</h3><p>Click to set off a burst.</p></div>
+          <button type="button" class="act" onclick="particleReset()" aria-label="Clear Particles">Clear</button>
         </div>
-        <div class="game">
-          <canvas id="ropeCanvas" width="400" height="300"></canvas>
-          <div class="info">
-            <div><h3>Pendulum Chain</h3><p>Drag any link of the chain.</p></div>
-            <button type="button" class="act" onclick="ropeReset()" aria-label="Reset Pendulum Chain">Reset</button>
-          </div>
+      </div>
+      <div class="game">
+        <canvas id="ropeCanvas" width="400" height="300"></canvas>
+        <div class="info">
+          <div><h3>Pendulum Chain</h3><p>Drag any link of the chain.</p></div>
+          <button type="button" class="act" onclick="ropeReset()" aria-label="Reset Pendulum Chain">Reset</button>
         </div>
-        <div class="game paper">
-          <div class="paper-area" id="paperArea">
-            <div class="paper-visual" id="paperVisual">
-              <div class="paper-sheet" id="paperSheet"></div>
-              <div class="paper-shadow" id="paperShadow"></div>
-            </div>
-            <div>
-              <div class="paper-counter"><span id="paperFolds">0</span> folds</div>
-              <div class="paper-thickness" id="paperThickness">0.1mm</div>
-              <div class="paper-fact" id="paperFact"></div>
-              <div class="paper-btns">
-                <button type="button" class="paper-btn fold" id="paperFoldBtn" onclick="paperFold()">Fold</button>
-                <button type="button" class="paper-btn unfold" id="paperUnfold" onclick="paperUnfold()" disabled>Unfold</button>
-              </div>
+      </div>
+      <div class="game paper">
+        <div class="paper-area" id="paperArea">
+          <div class="paper-visual" id="paperVisual">
+            <div class="paper-sheet" id="paperSheet"></div>
+            <div class="paper-shadow" id="paperShadow"></div>
+          </div>
+          <div>
+            <div class="paper-counter"><span id="paperFolds">0</span> folds</div>
+            <div class="paper-thickness" id="paperThickness">0.1mm</div>
+            <div class="paper-fact" id="paperFact"></div>
+            <div class="paper-btns">
+              <button type="button" class="paper-btn fold" id="paperFoldBtn" onclick="paperFold()">Fold</button>
+              <button type="button" class="paper-btn unfold" id="paperUnfold" onclick="paperUnfold()" disabled>Unfold</button>
             </div>
           </div>
-          <div class="info">
-            <div><h3>Paper</h3><p>Fold it 42 times to reach the moon.</p></div>
-            <button type="button" class="act" onclick="paperReset()" aria-label="Reset Paper">Reset</button>
-          </div>
+        </div>
+        <div class="info">
+          <div><h3>Paper</h3><p>Fold it 42 times to reach the moon.</p></div>
+          <button type="button" class="act" onclick="paperReset()" aria-label="Reset Paper">Reset</button>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
 
-<script src="projects/script.js"></script>
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
 <script>
 /* ═══════════════════════════════════════════
    SNAKE
@@ -295,41 +266,35 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   }
 
   function draw(){
-    ctx.fillStyle='#050508';
+    ctx.fillStyle='#0038ff';
     ctx.fillRect(0,0,W,H);
     // grid
-    ctx.strokeStyle='rgba(255,255,255,0.03)';
+    ctx.strokeStyle='rgba(255,255,255,0.12)';
     for(let x=0;x<W;x+=GRID){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
     for(let y=0;y<H;y+=GRID){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
     // food
-    ctx.fillStyle='#FF3D9A';
-    ctx.shadowColor='#FF3D9A';
-    ctx.shadowBlur=10;
+    ctx.fillStyle='#ff6a1f';
     ctx.fillRect(food.x*GRID+2, food.y*GRID+2, GRID-4, GRID-4);
-    ctx.shadowBlur=0;
     // snake
     snake.forEach((s,i)=>{
       const bright = 1 - (i/snake.length)*0.6;
-      ctx.fillStyle = `rgba(57,255,20,${bright})`;
-      ctx.shadowColor='#39FF14';
-      ctx.shadowBlur=i===0?12:4;
+      ctx.fillStyle = `rgba(255,255,255,${bright})`;
       ctx.fillRect(s.x*GRID+1, s.y*GRID+1, GRID-2, GRID-2);
     });
-    ctx.shadowBlur=0;
     // score
-    ctx.fillStyle='rgba(255,255,255,0.5)';
-    ctx.font='10px "Press Start 2P"';
-    ctx.fillText('SCORE: '+score, 10, 18);
+    ctx.fillStyle='#fff';
+    ctx.font='600 16px "Special Gothic"';
+    ctx.fillText('Score: '+score, 10, 18);
     if(!alive){
-      ctx.fillStyle='rgba(0,0,0,0.6)';
+      ctx.fillStyle='rgba(0,0,0,0.75)';
       ctx.fillRect(0,0,W,H);
-      ctx.fillStyle='#FF3D9A';
-      ctx.font='16px "Press Start 2P"';
+      ctx.fillStyle='#fff';
+      ctx.font='30px "Special Gothic Expanded One"';
       ctx.textAlign='center';
-      ctx.fillText('GAME OVER',W/2,H/2-10);
-      ctx.fillStyle='rgba(255,255,255,0.5)';
-      ctx.font='10px "Press Start 2P"';
-      ctx.fillText('SCORE: '+score,W/2,H/2+16);
+      ctx.fillText('Game over',W/2,H/2-10);
+      ctx.fillStyle='#fff';
+      ctx.font='600 16px "Special Gothic"';
+      ctx.fillText('Score: '+score,W/2,H/2+16);
       ctx.textAlign='left';
     }
   }
@@ -361,7 +326,7 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   const W=400, H=300;
   let paddle, ball, bricks, score, alive, timer;
   const BRICK_ROWS=4, BRICK_COLS=8, BRICK_W=W/BRICK_COLS-2, BRICK_H=16;
-  const COLORS=['#FF3D9A','#FFC93C','#39FF14','#00E5FF'];
+  const COLORS=['#ff6a1f','#fff','#ff6a1f','#fff'];
 
   function init(){
     paddle={x:W/2-30,y:H-20,w:60,h:10};
@@ -402,39 +367,33 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   }
 
   function draw(){
-    ctx.fillStyle='#050508';
+    ctx.fillStyle='#000';
     ctx.fillRect(0,0,W,H);
     // bricks
     bricks.forEach(b=>{
       if(!b.alive) return;
       ctx.fillStyle=b.color;
-      ctx.shadowColor=b.color;
-      ctx.shadowBlur=6;
       ctx.fillRect(b.x,b.y,b.w,b.h);
     });
-    ctx.shadowBlur=0;
     // paddle
     ctx.fillStyle='#fff';
     ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
     // ball
-    ctx.fillStyle='#FFC93C';
-    ctx.shadowColor='#FFC93C';
-    ctx.shadowBlur=10;
+    ctx.fillStyle='#ff6a1f';
     ctx.beginPath();
     ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
     ctx.fill();
-    ctx.shadowBlur=0;
     // score
-    ctx.fillStyle='rgba(255,255,255,0.5)';
-    ctx.font='10px "Press Start 2P"';
-    ctx.fillText('SCORE: '+score,10,18);
+    ctx.fillStyle='#fff';
+    ctx.font='600 16px "Special Gothic"';
+    ctx.fillText('Score: '+score,10,18);
     if(!alive){
-      ctx.fillStyle='rgba(0,0,0,0.5)';
+      ctx.fillStyle='rgba(0,0,0,0.75)';
       ctx.fillRect(0,0,W,H);
-      ctx.fillStyle=bricks.every(b=>!b.alive)?'#39FF14':'#FF3D9A';
-      ctx.font='14px "Press Start 2P"';
+      ctx.fillStyle='#fff';
+      ctx.font='30px "Special Gothic Expanded One"';
       ctx.textAlign='center';
-      ctx.fillText(bricks.every(b=>!b.alive)?'YOU WIN!':'GAME OVER',W/2,H/2);
+      ctx.fillText(bricks.every(b=>!b.alive)?'You win!':'Game over',W/2,H/2);
       ctx.textAlign='left';
     }
   }
@@ -507,32 +466,27 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   }
 
   function draw(){
-    ctx.fillStyle='#050508';
+    ctx.fillStyle='#ff6a1f';
     ctx.fillRect(0,0,W,H);
     // center line
-    ctx.strokeStyle='rgba(255,255,255,0.1)';
+    ctx.strokeStyle='#000';
     ctx.setLineDash([4,4]);
     ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
     ctx.setLineDash([]);
     // paddles
-    ctx.fillStyle='#FF3D9A';
-    ctx.shadowColor='#FF3D9A';ctx.shadowBlur=8;
+    ctx.fillStyle='#000';
     ctx.fillRect(p1.x,p1.y,PW,PH);
-    ctx.fillStyle='#00E5FF';
-    ctx.shadowColor='#00E5FF';
+    ctx.fillStyle='#000';
     ctx.fillRect(p2.x,p2.y,PW,PH);
-    ctx.shadowBlur=0;
     // ball
-    ctx.fillStyle='#FFC93C';
-    ctx.shadowColor='#FFC93C';ctx.shadowBlur=10;
+    ctx.fillStyle='#fff';
     ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
-    ctx.shadowBlur=0;
     // score
-    ctx.fillStyle='rgba(255,255,255,0.4)';
-    ctx.font='20px "Press Start 2P"';
+    ctx.fillStyle='#000';
+    ctx.font='32px "Special Gothic Expanded One"';
     ctx.textAlign='center';
-    ctx.fillText(s1,W/4,35);
-    ctx.fillText(s2,W*3/4,35);
+    ctx.fillText(s1,W/4,42);
+    ctx.fillText(s2,W*3/4,42);
     ctx.textAlign='left';
   }
 
@@ -599,19 +553,17 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   }
 
   function draw(){
-    ctx.fillStyle='rgba(5,5,8,0.25)';
+    ctx.fillStyle='rgba(0,0,0,0.25)';
     ctx.fillRect(0,0,W,H);
     bodies.forEach(b=>{
-      ctx.fillStyle=b.star?`hsl(45,90%,65%)`:`hsl(${b.hue},80%,60%)`;
-      ctx.shadowColor=ctx.fillStyle;
-      ctx.shadowBlur=b.star?20:6;
+      ctx.fillStyle=b.star||b.hue===330?'#ff6a1f':'#fff';
       ctx.beginPath();
       ctx.arc(b.x,b.y,b.star?8:b.mass*1.5,0,Math.PI*2);
       ctx.fill();
     });
     // drag line
     if(dragging&&dragStart){
-      ctx.strokeStyle='rgba(255,61,154,0.4)';
+      ctx.strokeStyle='#ff6a1f';
       ctx.lineWidth=1;
       ctx.beginPath();
       ctx.moveTo(dragStart.x,dragStart.y);
@@ -619,7 +571,6 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
       ctx.stroke();
       ctx.lineWidth=1;
     }
-    ctx.shadowBlur=0;
   }
 
   window.gravityReset=function(){createBodies();};
@@ -677,7 +628,7 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   }
 
   function tick(){
-    ctx.fillStyle='rgba(5,5,8,0.15)';
+    ctx.fillStyle='rgba(0,56,255,0.15)';
     ctx.fillRect(0,0,W,H);
     particles.forEach(p=>{
       p.vy+=0.04; // gravity
@@ -688,14 +639,11 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
       if(p.y+p.r>H){p.y=H-p.r;p.vy*=-0.7;p.vx*=0.95;}
       if(p.y-p.r<0){p.y=p.r;p.vy*=-0.8;}
       p.life-=p.decay;
-      ctx.fillStyle=`hsla(${p.hue},80%,60%,${p.life})`;
-      ctx.shadowColor=`hsl(${p.hue},80%,60%)`;
-      ctx.shadowBlur=6;
+      ctx.fillStyle=p.hue<180?`rgba(255,255,255,${p.life})`:`rgba(255,106,31,${p.life})`;
       ctx.beginPath();
       ctx.arc(p.x,p.y,p.r*Math.max(0,p.life),0,Math.PI*2);
       ctx.fill();
     });
-    ctx.shadowBlur=0;
     particles=particles.filter(p=>p.life>0);
     // ambient particles
     if(Math.random()<0.05){
@@ -775,11 +723,11 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
   }
 
   function draw(){
-    ctx.fillStyle='rgba(5,5,8,0.3)';
+    ctx.fillStyle='rgba(255,106,31,0.3)';
     ctx.fillRect(0,0,W,H);
     // chain links
-    ctx.strokeStyle='rgba(255,255,255,0.15)';
-    ctx.lineWidth=1;
+    ctx.strokeStyle='#000';
+    ctx.lineWidth=2;
     ctx.beginPath();
     nodes.forEach((n,i)=>{
       if(i===0) ctx.moveTo(n.x,n.y); else ctx.lineTo(n.x,n.y);
@@ -787,18 +735,13 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
     ctx.stroke();
     // nodes
     nodes.forEach((n,i)=>{
-      const t=i/(nodes.length-1);
-      const hue=330-t*180;
-      ctx.fillStyle=`hsl(${hue},80%,60%)`;
-      ctx.shadowColor=ctx.fillStyle;
-      ctx.shadowBlur=n.pinned?12:6;
+      ctx.fillStyle=i%2?'#fff':'#000';
       ctx.beginPath();
       ctx.arc(n.x,n.y,n.pinned?5:3.5,0,Math.PI*2);
       ctx.fill();
     });
-    ctx.shadowBlur=0;
     // anchor
-    ctx.fillStyle='rgba(255,255,255,0.3)';
+    ctx.fillStyle='#000';
     ctx.fillRect(W/2-20,35,40,3);
   }
 
@@ -914,11 +857,11 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
     shadow.style.opacity=Math.min(0.5,0.1+folds*0.02);
     // color shift as it gets thick
     if(folds>30){
-      sheet.style.background='linear-gradient(180deg,#c8e6ff 0%,#89b4f0 100%)';
+      sheet.style.background='#000';
     } else if(folds>20){
-      sheet.style.background='linear-gradient(180deg,#e8e0d0 0%,#d4c8b0 100%)';
+      sheet.style.background='#0038ff';
     } else {
-      sheet.style.background='linear-gradient(180deg,#f5f2ed 0%,#e8e2d8 100%)';
+      sheet.style.background='#fff';
     }
   }
 
@@ -950,7 +893,7 @@ a.game:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-r
    GLOBAL: HOME KEY
    ═══════════════════════════════════════════ */
 document.addEventListener('keydown',function(e){
-  if(e.key==='h'||e.key==='H') window.location.href='index.html';
+  if(e.key==='h'||e.key==='H') window.location.href='/';
 });
 </script>
 </body>

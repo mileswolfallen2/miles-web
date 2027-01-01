@@ -57,65 +57,79 @@
 </header>
 
 <main id="main">
-  <article class="wrap split post">
-    <div>
+  <article class="wrap post">
+    <section>
       <h2>The problem with AI right now</h2>
-      <p>Every AI assistant today wants your data. ChatGPT, Claude, Gemini — they all send your conversations to their servers, store your prompts, and use your data to train their models. Some of them charge $20/month for the privilege.</p>
-      <p>I wanted an AI that runs entirely on my machine. No cloud. No subscriptions. No data leaving my laptop. Just a local model that I can talk to, ask questions, and get answers from — without worrying about where my data goes.</p>
-
+      <div>
+        <p>Every AI assistant today wants your data. ChatGPT, Claude, Gemini — they all send your conversations to their servers, store your prompts, and use your data to train their models. Some of them charge $20/month for the privilege.</p>
+        <p>I wanted an AI that runs entirely on my machine. No cloud. No subscriptions. No data leaving my laptop. Just a local model that I can talk to, ask questions, and get answers from — without worrying about where my data goes.</p>
+      </div>
+    </section>
+    <section>
       <h2>What Nova AI is</h2>
-      <p>The vision was always Jarvis. Not in a sci-fi movie way, but in a practical way — an AI that lives on your machine, knows your setup, and is always ready to help. You say something, it responds. No loading screens, no API rate limits, no "I'm sorry, I can't do that." Just a fast, local assistant that's always there.</p>
-      <p>Nova AI is a local AI assistant with three interfaces:</p>
-      <ul>
-        <li><strong>Desktop GUI:</strong> A native desktop app for daily use</li>
-        <li><strong>Web Interface:</strong> Access it from any browser on your network</li>
-        <li><strong>CLI:</strong> For power users who live in the terminal</li>
-      </ul>
-      <p>All three interfaces connect to the same local backend. Your conversations stay on your machine. The model runs on your hardware. No API keys, no rate limits, no terms of service changes that break your workflow.</p>
-
+      <div>
+        <p>The vision was always Jarvis. Not in a sci-fi movie way, but in a practical way — an AI that lives on your machine, knows your setup, and is always ready to help. You say something, it responds. No loading screens, no API rate limits, no "I'm sorry, I can't do that." Just a fast, local assistant that's always there.</p>
+        <p>Nova AI is a local AI assistant with three interfaces:</p>
+        <ul>
+          <li><strong>Desktop GUI:</strong> A native desktop app for daily use</li>
+          <li><strong>Web Interface:</strong> Access it from any browser on your network</li>
+          <li><strong>CLI:</strong> For power users who live in the terminal</li>
+        </ul>
+        <p>All three interfaces connect to the same local backend. Your conversations stay on your machine. The model runs on your hardware. No API keys, no rate limits, no terms of service changes that break your workflow.</p>
+      </div>
+    </section>
+    <section>
       <h2>Why three interfaces</h2>
-      <p>Different situations call for different tools. When I'm at my desk, I use the desktop app. It's clean, fast, and has a nice chat interface. When I'm on my phone or another device on the same network, I open the web interface. And when I'm in the terminal working on code, I use the CLI to ask quick questions without context-switching.</p>
-      <p>The web interface was especially important to me. I wanted to be able to access Nova from my phone while I'm away from my desk, but without setting up any cloud infrastructure. Just a local web server that's accessible on my LAN.</p>
-
+      <div>
+        <p>Different situations call for different tools. When I'm at my desk, I use the desktop app. It's clean, fast, and has a nice chat interface. When I'm on my phone or another device on the same network, I open the web interface. And when I'm in the terminal working on code, I use the CLI to ask quick questions without context-switching.</p>
+        <p>The web interface was especially important to me. I wanted to be able to access Nova from my phone while I'm away from my desk, but without setting up any cloud infrastructure. Just a local web server that's accessible on my LAN.</p>
+      </div>
+    </section>
+    <section>
       <h2>The tech stack</h2>
-      <ul>
-        <li>Backend: Python with FastAPI</li>
-        <li>AI Engine: Local model inference (no external API calls)</li>
-        <li>Desktop: Native GUI framework</li>
-        <li>Web: Vanilla frontend, WebSocket for streaming responses</li>
-        <li>CLI: Python with Rich for pretty terminal output</li>
-      </ul>
-
+      <div>
+        <ul>
+          <li>Backend: Python with FastAPI</li>
+          <li>AI Engine: Local model inference (no external API calls)</li>
+          <li>Desktop: Native GUI framework</li>
+          <li>Web: Vanilla frontend, WebSocket for streaming responses</li>
+          <li>CLI: Python with Rich for pretty terminal output</li>
+        </ul>
+      </div>
+    </section>
+    <section>
       <h2>Privacy by design</h2>
-      <p>The biggest selling point of Nova isn't the features — it's the privacy. Every conversation, every prompt, every response stays on your machine. There's no telemetry, no analytics, no phone-home calls. The app doesn't even check for updates automatically.</p>
-      <p>In a world where every app wants to collect your data, Nova is refreshingly different. It's an AI assistant that respects your privacy because it was designed that way from the start.</p>
-
+      <div>
+        <p>The biggest selling point of Nova isn't the features — it's the privacy. Every conversation, every prompt, every response stays on your machine. There's no telemetry, no analytics, no phone-home calls. The app doesn't even check for updates automatically.</p>
+        <p>In a world where every app wants to collect your data, Nova is refreshingly different. It's an AI assistant that respects your privacy because it was designed that way from the start.</p>
+      </div>
+    </section>
+    <section>
       <h2>Lessons learned</h2>
-      <ul>
-        <li>Local AI is getting more practical every month</li>
-        <li>The hardest part isn't the AI — it's building good interfaces for it</li>
-        <li>Users care more about privacy than most companies think</li>
-        <li>Multiple interfaces for the same backend is more work but worth it</li>
-        <li>The best AI is the one that's actually available when you need it</li>
-      </ul>
-
-      <blockquote>The best AI is the one that doesn't need an internet connection.</blockquote>
-
-      <p><a href="/#devlog">Back to Devlog</a></p>
-    </div>
+      <div>
+        <ul>
+          <li>Local AI is getting more practical every month</li>
+          <li>The hardest part isn't the AI — it's building good interfaces for it</li>
+          <li>Users care more about privacy than most companies think</li>
+          <li>Multiple interfaces for the same backend is more work but worth it</li>
+          <li>The best AI is the one that's actually available when you need it</li>
+        </ul>
+      </div>
+    </section>
+    <blockquote>The best AI is the one that doesn't need an internet connection.</blockquote>
+    <p class="back"><a href="/#devlog">Back to Devlog</a></p>
   </article>
 </main>
 
 <div class="next">
   <a href="/projects/nova.html"><b>Project: Nova AI</b></a>
-  <a href="/blog/diskette-devlog.html"><b>Next post: Focusing on Diskette Labs</b></a>
+  <a href="/blog/2027-devlog.html"><b>Next post: Happy New Year! It's 2027</b></a>
 </div>
 
 <div class="foot">
   <footer class="wrap">
     <ul>
       <li><a href="/colophon.html">Colophon</a></li>
-      <li><a href="/experiments.html">Internet History</a></li>
       <li><a href="/dashboard.html">System status</a></li>
       <li><a href="/redesign/hub.html">Redesigns</a></li>
       <li><a href="https://server.fedl.site/git/miles">Backup</a></li>

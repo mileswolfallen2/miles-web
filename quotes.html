@@ -10,227 +10,110 @@
   <meta property="og:description" content="A collection of fun, absurd, and questionable quotes.">
   <meta property="og:image" content="https://milesallen.site/og.png">
   <meta property="og:url" content="https://milesallen.site/quotes.html">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="projects/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
   <style>
-.q-hero{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 5vw;position:relative;overflow:hidden;}
-.q-hero h1{font-family:var(--font-pixel);font-size:clamp(32px,7vw,64px);color:var(--text);text-shadow:4px 4px 0 var(--accent),-2px -2px 0 var(--tape);line-height:1.2;animation:glitch 6s ease-in-out infinite;}
-.q-hero .sub{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:12px;max-width:400px;}
-@keyframes glitch{0%,90%,100%{text-shadow:4px 4px 0 var(--accent),-2px -2px 0 var(--tape);}92%{text-shadow:4px 4px 0 var(--red),-2px -2px 0 var(--accent);transform:translateX(2px);}94%{text-shadow:4px 4px 0 var(--accent),-2px -2px 0 var(--red);transform:translateX(-2px);}}
-
-.q-grid{max-width:900px;margin:0 auto;padding:20px 5vw 80px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-@media(max-width:700px){.q-grid{grid-template-columns:1fr;}}
-
-.q-card{padding:24px;border:2px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);position:relative;transition:border-color .3s,background .3s;}
-.q-card:hover{border-color:var(--accent);background:rgba(255,61,154,0.04);}
-.q-card:nth-child(odd){transform:rotate(-.5deg);}
-.q-card:nth-child(even){transform:rotate(.5deg);margin-top:14px;}
-.q-card:nth-child(3n){transform:rotate(1deg);}
-.q-card:nth-child(4n){transform:rotate(-1.2deg);margin-top:-6px;}
-.q-card .qt{font-family:var(--font-mono);font-size:14px;color:#ddd;line-height:1.7;font-style:italic;}
-.q-card .qt::before{content:'\201C';color:var(--accent);font-size:24px;font-family:serif;position:absolute;top:8px;left:14px;opacity:.4;}
-.q-card .att{font-family:var(--font-pixel);font-size:8px;color:var(--muted);margin-top:12px;letter-spacing:.08em;text-transform:uppercase;}
-.q-card .att::before{content:'\2014 ';color:var(--tape);}
-
-.q-footer{text-align:center;padding:40px 5vw;border-top:1px solid rgba(255,255,255,0.04);}
-.q-footer .ft{font-family:var(--font-mono);font-size:10px;color:var(--muted);line-height:1.8;}
-.q-footer a{color:var(--accent);text-decoration:none;}
-
-body.clean{--bg:#18181e;--text:#e4e0eb;--muted:#7b7890;--accent:#b8a9ff;}
-body.clean::before,body.clean::after{display:none!important;}
-body.clean .q-hero{min-height:auto;padding:80px 24px;}
-body.clean .q-hero h1{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(28px,5vw,42px);color:var(--text);text-shadow:none!important;animation:none;}
-body.clean .q-hero .sub{font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);}
-body.clean .q-grid{max-width:600px;padding:20px 24px 60px;gap:12px;}
-body.clean .q-card{padding:20px;border:1px solid #333045;background:#22202a;border-radius:10px;transform:none!important;}
-body.clean .q-card:nth-child(n){margin-top:0;transform:none!important;}
-body.clean .q-card:hover{border-color:var(--accent);background:#22202a;}
-body.clean .q-card .qt{font-family:'Inter',sans-serif;font-size:14px;color:var(--text);line-height:1.6;}
-body.clean .q-card .qt::before{content:none;}
-body.clean .q-card .att{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;color:var(--muted);margin-top:8px;letter-spacing:0;text-transform:none;}
-body.clean .q-card .att::before{content:'\2014 ';color:var(--accent);}
-body.clean .q-footer{border-color:#333045;padding:24px;}
-body.clean .q-footer .ft{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted);}
-  /* ============ MAXIMALIST (quotes-specific) ============ */
-  body.maximalist .q-hero{min-height:auto;padding:90px 24px 50px;background:var(--tape)!important;}
-  body.maximalist .q-hero h1{font-family:var(--shout);font-size:clamp(34px,8vw,72px);color:var(--black);text-shadow:8px 8px 0 var(--pink);animation:none;text-transform:uppercase;line-height:.95;transform:rotate(-2deg);}
-  body.maximalist .q-hero h1::after{content:'* * *';font-family:var(--font-pixel);font-size:16px;display:block;color:var(--red);margin-top:16px;}
-  body.maximalist .q-hero .sub{font-family:var(--font-mono);font-weight:700;font-size:13px;color:var(--black);margin-top:18px;}
-  body.maximalist .q-grid{max-width:900px;padding:40px 5vw 70px;gap:22px;}
-  body.maximalist .q-card{border:4px solid var(--black);background:var(--white);border-radius:0;padding:26px;box-shadow:8px 8px 0 var(--black);transform:none!important;}
-  body.maximalist .q-card:nth-child(5n+1){background:var(--pink);}
-  body.maximalist .q-card:nth-child(5n+2){background:var(--blue);}
-  body.maximalist .q-card:nth-child(5n+3){background:var(--tape);}
-  body.maximalist .q-card:nth-child(5n+4){background:var(--red);}
-  body.maximalist .q-card:nth-child(5n+5){background:var(--white);}
-  body.maximalist .q-card:nth-child(odd){transform:rotate(-1deg)!important;margin-top:0;}
-  body.maximalist .q-card:nth-child(even){transform:rotate(1deg)!important;margin-top:0;}
-  body.maximalist .q-card:nth-child(3n){transform:rotate(-.5deg)!important;}
-  body.maximalist .q-card:nth-child(4n){transform:rotate(.8deg)!important;}
-  body.maximalist .q-card:hover{border-color:var(--black);background:var(--bg);transform:translate(-3px,-3px)!important;box-shadow:12px 12px 0 var(--accent);}
-  body.maximalist .q-card .qt{font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--black);line-height:1.7;font-style:normal;}
-  body.maximalist .q-card .qt::before{content:none;}
-  body.maximalist .q-card .att{font-family:var(--font-pixel);font-size:11px;color:var(--black);letter-spacing:1px;text-transform:uppercase;}
-  body.maximalist .q-card .att::before{content:'\2014 ';color:var(--black);opacity:.6;}
-  body.maximalist .q-footer{border-color:var(--white);padding:40px 24px;}
-  body.maximalist .q-footer .ft{font-family:var(--font-pixel);font-size:12px;color:var(--muted);letter-spacing:1px;}
-  body.maximalist .q-footer a{color:var(--tape);}
-
-  /* ============ SYNTHWAVE (quotes-specific) ============ */
-  body.synthwave .q-hero h1{font-family:var(--shout);font-weight:900;font-size:clamp(36px,8vw,72px);text-shadow:0 0 24px rgba(255,46,151,0.55),0 0 70px rgba(0,229,255,0.2);animation:none;transform:none;}
-  body.synthwave .q-hero .sub{color:var(--muted);}
-  body.synthwave .q-card{border:1px solid rgba(255,46,151,0.35);background:rgba(255,46,151,0.05);transform:none!important;border-radius:6px;}
-  body.synthwave .q-card:nth-child(n){margin-top:0;}
-  body.synthwave .q-card:hover{border-color:var(--blue);background:rgba(0,229,255,0.08);}
-  body.synthwave .q-card .qt{color:var(--text);}
-  body.synthwave .q-card .qt::before{color:var(--blue);text-shadow:0 0 10px var(--blue);}
-  body.synthwave .q-card .att{color:var(--muted);}
-  body.synthwave .q-card .att::before{color:var(--accent);}
-  body.synthwave .q-footer{border-color:rgba(255,46,151,0.25);}
-  body.synthwave .q-footer a{color:var(--blue);}
-
-  /* ============ PHOSPHOR (quotes-specific) ============ */
-  body.phosphor .q-hero h1{font-family:var(--shout);font-size:clamp(34px,7vw,64px);text-shadow:0 0 8px var(--text);animation:none;transform:none;}
-  body.phosphor .q-card{border:1px solid rgba(57,255,108,0.35);background:rgba(57,255,108,0.04);transform:none!important;border-radius:0;}
-  body.phosphor .q-card:nth-child(n){margin-top:0;}
-  body.phosphor .q-card:hover{border-color:var(--accent);background:rgba(57,255,108,0.08);}
-  body.phosphor .q-card .qt{color:var(--text);}
-  body.phosphor .q-card .qt::before{color:var(--accent);}
-  body.phosphor .q-card .att{color:var(--muted);}
-  body.phosphor .q-card .att::before{color:var(--accent);}
-  body.phosphor .q-footer{border-color:rgba(57,255,108,0.25);}
-  body.phosphor .q-footer a{color:var(--accent);}
-
-  /* ============ CHROME (quotes-specific) ============ */
-  body.chrome .q-hero h1{font-family:var(--shout);font-size:clamp(38px,8vw,76px);text-shadow:8px 8px 0 rgba(255,255,255,0.18);animation:none;transform:none;}
-  body.chrome .q-card{border:1px solid var(--text);background:var(--bg);transform:none!important;border-radius:0;}
-  body.chrome .q-card:nth-child(n){margin-top:0;}
-  body.chrome .q-card:hover{border-color:var(--text);background:var(--text);}
-  body.chrome .q-card:hover .qt,body.chrome .q-card:hover .att{color:var(--bg);}
-  body.chrome .q-card:hover .qt::before,body.chrome .q-card:hover .att::before{color:var(--bg);}
-  body.chrome .q-card .qt{color:var(--text);}
-  body.chrome .q-card .qt::before{color:var(--muted);}
-  body.chrome .q-card .att{color:var(--muted);}
-  body.chrome .q-card .att::before{color:var(--muted);}
-  body.chrome .q-footer{border-color:rgba(255,255,255,0.2);}
-  body.chrome .q-footer a{color:var(--text);}
-
-  /* ============ PAPER (quotes-specific) ============ */
-  body.paper .q-hero h1{font-family:var(--shout);font-size:clamp(34px,7vw,64px);color:var(--text);text-shadow:none;animation:none;transform:none;}
-  body.paper .q-hero .sub{color:var(--muted);}
-  body.paper .q-grid{gap:16px;}
-  body.paper .q-card{border:1px solid #d9d2c2;background:#fff;transform:rotate(-.4deg);border-radius:12px 9px 14px 10px/10px 14px 9px 12px;padding:22px;box-shadow:2px 3px 0 rgba(43,38,32,0.06),5px 8px 18px rgba(43,38,32,0.07);}
-  body.paper .q-card:nth-child(even){transform:rotate(.4deg);}
-  body.paper .q-card:nth-child(n){margin-top:0;}
-  body.paper .q-card:hover{border-color:var(--accent);background:#fff;transform:rotate(0);}
-  body.paper .q-card .qt{color:var(--text);}
-  body.paper .q-card .qt::before{color:var(--accent);opacity:.25;}
-  body.paper .q-card .att{color:var(--muted);}
-  body.paper .q-card .att::before{color:var(--accent);}
-  body.paper .q-footer{border-color:#d9d2c2;}
-  body.paper .q-footer a{color:var(--accent);}
+/* A wall of quotes. Rows go narrow + wide, then wide + narrow. Add "wide" to fill a row, "long" for smaller type.
+   To add one, copy a figure. White, orange, blue and black are the only colors. */
+.wall{--edge:max(var(--gutter),calc((100vw - 1360px)/2 + var(--gutter)));display:flex;flex-wrap:wrap}
+.wall figure{flex:1 1 50%;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(36px,4.6vw,68px) var(--gutter)}
+.wall .wide{flex-basis:100%;padding-inline:var(--edge)}
+.white{background:#fff}
+.orange{background:var(--orange)}
+.blue{background:var(--blue);color:#fff}
+.black{background:#000;color:#fff}
+.wall blockquote{background:none;padding:0;font-size:clamp(28px,3.7vw,52px);line-height:1.06}
+.wall .long blockquote{font-size:clamp(24px,2.7vw,38px);line-height:1.12}
+.wall .wide blockquote{font-size:clamp(32px,6.6vw,94px);line-height:1.02;letter-spacing:-.015em}
+.wall .wide.long blockquote{font-size:clamp(26px,4.5vw,64px);line-height:1.06}
+.wall figcaption{font-size:18px;font-weight:600}
+@media(min-width:821px){
+  .wall .n{flex:0 0 calc(var(--edge) - var(--gutter) + .4167*min(100vw,1360px))}   /* narrow */
+  .wall .w{flex:1 1 50%}                                                          /* the rest of the row */
+  .wall .l{padding-left:var(--edge)}
+  .wall .r{padding-right:var(--edge)}
+}
+@media(max-width:820px){.wall figure{flex-basis:100%;gap:22px}}
   </style>
 </head>
 <body>
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-  <div class="progress-bar" id="progressBar"></div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-  <div class="shortcut-modal" id="shortcutModal">
-    <div class="shortcut-card">
-      <h3>Keyboard Shortcuts</h3>
-      <div class="shortcut-row"><span>Go Home</span><kbd>H</kbd></div>
-      <div class="shortcut-row"><span>Go to GitHub</span><kbd>G</kbd></div>
-      <div class="shortcut-row"><span>Toggle theme</span><kbd>T</kbd></div>
-      <div class="shortcut-row"><span>Show shortcuts</span><kbd>?</kbd></div>
-      <div class="close-hint">Press Esc or ? to close</div>
-    </div>
-  </div>
-  <div class="flash" id="flash"></div>
-  <div class="toast-stack" id="toastStack"></div>
-  <nav class="mobile-nav">
-    <a href="index.html">Home</a>
-    <a href="projects/fedl.html">FEDL</a>
-    <a href="projects/omniemu.html">OmniEmu</a>
-    <a href="projects/command-move.html">CommandMove</a>
-    <a href="https://github.com/mileswolfallen2" target="_blank">GitHub</a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
 
-  <nav>
-    <a href="index.html" class="nav-logo"><span class="logo-dot"></span> milesallen</a>
-    <div class="nav-links">
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#contact">Contact</a>
+<header class="cover">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
     </div>
   </nav>
-
-  <div class="scroll-content">
-    <section class="q-hero">
-      <h1>QUOTES</h1>
-      <p class="sub">Things I find funny, accurate, or both</p>
-      <div style="margin-top:30px;font-size:40px;opacity:.15;">❝❞</div>
-    </section>
-
-    <div class="q-grid">
-      <div class="q-card"><div class="qt">I'm not arguing, I'm just explaining why I'm right.</div><div class="att">Unknown</div></div>
-      <div class="q-card"><div class="qt">My music taste is a chaotic neutral and I wouldn't have it any other way.</div><div class="att">Miles, probably</div></div>
-      <div class="q-card"><div class="qt">Most good programmers do programming not because they expect to get paid or get adulation by the public, but because it is fun to program.</div><div class="att">Linus Torvalds</div></div>
-      <div class="q-card"><div class="qt">It's not a bug, it's an undocumented feature.</div><div class="att">Every developer ever</div></div>
-      <div class="q-card"><div class="qt">There are only 10 types of people in the world: those who understand binary and those who don't.</div><div class="att">Classic</div></div>
-      <div class="q-card"><div class="qt">I put the 'pro' in procrastination.</div><div class="att">Unknown</div></div>
-      <div class="q-card"><div class="qt">The light at the end of the tunnel is probably a train.</div><div class="att">Optimistic realist</div></div>
-      <div class="q-card"><div class="qt">I have 99 problems and 92 of them are in this one file.</div><div class="att">A developer's prayer</div></div>
-      <div class="q-card"><div class="qt">Talk is cheap. Show me the code.</div><div class="att">Linus Torvalds</div></div>
-      <div class="q-card"><div class="qt">I'm not lazy, I'm on energy-saving mode.</div><div class="att">Mood</div></div>
-      <div class="q-card"><div class="qt">I'm not a complete idiot, some parts are missing.</div><div class="att">Unknown</div></div>
-      <div class="q-card"><div class="qt">Intelligence is the ability to avoid doing work, yet getting the work done.</div><div class="att">Linus Torvalds</div></div>
-      <div class="q-card"><div class="qt">If at first you don't succeed, call it version 1.0.</div><div class="att">Software wisdom</div></div>
-      <div class="q-card"><div class="qt">My brain has too many tabs open.</div><div class="att">Modern life</div></div>
-      <div class="q-card"><div class="qt">I don't always test my code, but when I do, I do it in production.</div><div class="att">The most interesting developer</div></div>
-      <div class="q-card"><div class="qt">The fact that there's a highway to hell but only a stairway to heaven says a lot about anticipated traffic volume.</div><div class="att">Linus Torvalds</div></div>
-      <div class="q-card"><div class="qt">I'm not saying I'm Batman, but have you ever seen me and Batman in the same room?</div><div class="att">Totally Batman</div></div>
-      <div class="q-card"><div class="qt">I'm sorry for what I said when it was Monday.</div><div class="att">Every week</div></div>
-      <div class="q-card"><div class="qt">There are two types of people: those who can extrapolate from incomplete data.</div><div class="att">Unknown</div></div>
-      <div class="q-card"><div class="qt">Vocaloid is just digital ventriloquism and I'm here for it.</div><div class="att">Me, to myself</div></div>
-      <div class="q-card"><div class="qt">I go from Rage Against the Machine to Hatsune Miku in 0.3 seconds and I'm not sorry.</div><div class="att">Music taste explained</div></div>
-      <div class="q-card"><div class="qt">My life feels like a test I didn't study for.</div><div class="att">Relatable content</div></div>
-      <div class="q-card"><div class="qt">I have a degree in 'I don't know what I'm doing'.</div><div class="att">Impostor syndrome</div></div>
-      <div class="q-card"><div class="qt">I'm not weird, I'm limited edition.</div><div class="att">Unique branding</div></div>
-      <div class="q-card"><div class="qt">The difference between stupidity and genius is that genius has its limits.</div><div class="att">Albert Einstein</div></div>
-      <div class="q-card"><div class="qt">I'm not saying you're the dumbest person in the world, but you better hope the dumbest person in the world doesn't die.</div><div class="att">Sen. John Kennedy</div></div>
-      <div class="q-card"><div class="qt">I will be a unity candidate and pledge to build at least one affordable house.</div><div class="att">Count Binface</div></div>
-      <div class="q-card"><div class="qt">Software is like sex: it's better when it's free.</div><div class="att">Linus Torvalds</div></div>
+  <div class="wrap">
+    <div class="title" style="--ems:4.25"><h1>Quotes</h1></div>
+    <div class="split">
+      <p class="facts">More nonsense added periodically.</p>
+      <p class="lead">Things I find funny, accurate, or both.</p>
     </div>
-
-    <footer class="q-footer">
-      <div class="ft">More nonsense added periodically · <a href="music.html">♪</a> · <a href="index.html">home</a></div>
-    </footer>
   </div>
+</header>
 
-<script src="projects/script.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<main class="wall" id="main">
+  <figure class="white n l"><blockquote>I'm not arguing, I'm just explaining why I'm right.</blockquote><figcaption>Unknown</figcaption></figure>
+  <figure class="orange long w r"><blockquote>My music taste is a chaotic neutral and I wouldn't have it any other way.</blockquote><figcaption>Miles, probably</figcaption></figure>
+  <figure class="black wide long"><blockquote>Most good programmers do programming not because they expect to get paid or get adulation by the public, but because it is fun to program.</blockquote><figcaption>Linus Torvalds</figcaption></figure>
+  <figure class="orange w l"><blockquote>It's not a bug, it's an undocumented feature.</blockquote><figcaption>Every developer ever</figcaption></figure>
+  <figure class="white long n r"><blockquote>There are only 10 types of people in the world: those who understand binary and those who don't.</blockquote><figcaption>Classic</figcaption></figure>
+  <figure class="black n l"><blockquote>I put the 'pro' in procrastination.</blockquote><figcaption>Unknown</figcaption></figure>
+  <figure class="blue w r"><blockquote>The light at the end of the tunnel is probably a train.</blockquote><figcaption>Optimistic realist</figcaption></figure>
+  <figure class="orange wide"><blockquote>I have 99 problems and 92 of them are in this one file.</blockquote><figcaption>A developer's prayer</figcaption></figure>
+  <figure class="black w l"><blockquote>Talk is cheap. Show me the code.</blockquote><figcaption>Linus Torvalds</figcaption></figure>
+  <figure class="white n r"><blockquote>I'm not lazy, I'm on energy-saving mode.</blockquote><figcaption>Mood</figcaption></figure>
+  <figure class="blue n l"><blockquote>I'm not a complete idiot, some parts are missing.</blockquote><figcaption>Unknown</figcaption></figure>
+  <figure class="orange long w r"><blockquote>Intelligence is the ability to avoid doing work, yet getting the work done.</blockquote><figcaption>Linus Torvalds</figcaption></figure>
+  <figure class="black wide"><blockquote>If at first you don't succeed, call it version 1.0.</blockquote><figcaption>Software wisdom</figcaption></figure>
+  <figure class="white w l"><blockquote>My brain has too many tabs open.</blockquote><figcaption>Modern life</figcaption></figure>
+  <figure class="blue long n r"><blockquote>I don't always test my code, but when I do, I do it in production.</blockquote><figcaption>The most interesting developer</figcaption></figure>
+  <figure class="orange wide long"><blockquote>The fact that there's a highway to hell but only a stairway to heaven says a lot about anticipated traffic volume.</blockquote><figcaption>Linus Torvalds</figcaption></figure>
+  <figure class="blue long n l"><blockquote>I'm not saying I'm Batman, but have you ever seen me and Batman in the same room?</blockquote><figcaption>Totally Batman</figcaption></figure>
+  <figure class="black w r"><blockquote>I'm sorry for what I said when it was Monday.</blockquote><figcaption>Every week</figcaption></figure>
+  <figure class="orange long w l"><blockquote>There are two types of people: those who can extrapolate from incomplete data.</blockquote><figcaption>Unknown</figcaption></figure>
+  <figure class="white n r"><blockquote>Vocaloid is just digital ventriloquism and I'm here for it.</blockquote><figcaption>Me, to myself</figcaption></figure>
+  <figure class="black wide long"><blockquote>I go from Rage Against the Machine to Hatsune Miku in 0.3 seconds and I'm not sorry.</blockquote><figcaption>Music taste explained</figcaption></figure>
+  <figure class="white n l"><blockquote>My life feels like a test I didn't study for.</blockquote><figcaption>Relatable content</figcaption></figure>
+  <figure class="orange w r"><blockquote>I have a degree in 'I don't know what I'm doing'.</blockquote><figcaption>Impostor syndrome</figcaption></figure>
+  <figure class="blue w l"><blockquote>I'm not weird, I'm limited edition.</blockquote><figcaption>Unique branding</figcaption></figure>
+  <figure class="black long n r"><blockquote>The difference between stupidity and genius is that genius has its limits.</blockquote><figcaption>Albert Einstein</figcaption></figure>
+  <figure class="orange wide long"><blockquote>I'm not saying you're the dumbest person in the world, but you better hope the dumbest person in the world doesn't die.</blockquote><figcaption>Sen. John Kennedy</figcaption></figure>
+  <figure class="black long n l"><blockquote>I will be a unity candidate and pledge to build at least one affordable house.</blockquote><figcaption>Count Binface</figcaption></figure>
+  <figure class="white w r"><blockquote>Software is like sex: it's better when it's free.</blockquote><figcaption>Linus Torvalds</figcaption></figure>
+</main>
+
+<div class="next">
+  <a href="/music.html"><b>What I listen to</b></a>
+</div>
+
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
+
 <script>
-gsap.registerPlugin(ScrollTrigger);
-
-gsap.from('.q-hero h1', { y: 40, opacity: 0, duration: 1, ease: 'power3.out' });
-gsap.from('.q-hero .sub', { y: 20, opacity: 0, duration: 0.8, delay: 0.3, ease: 'power3.out' });
-gsap.from('nav', { y: -20, opacity: 0, duration: 0.6, ease: 'power2.out' });
-
-gsap.from('.q-card', {
-  scrollTrigger: { trigger: '.q-grid', start: 'top 85%' },
-  y: 30, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out'
-});
-
-gsap.from('.q-footer', { scrollTrigger: { trigger: '.q-footer', start: 'top 95%' }, opacity: 0, duration: 0.8 });
-
-window.addEventListener('keydown', function(e){
-  if(e.key === 'h' || e.key === 'H') window.location.href = 'index.html';
-  if(e.key === 'g' || e.key === 'G') window.location.href = 'https://github.com/mileswolfallen2';
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'h' || e.key === 'H') location.href = '/';
+  if (e.key === 'g' || e.key === 'G') location.href = 'https://github.com/mileswolfallen2';
 });
 </script>
 </body>

@@ -57,52 +57,67 @@
 </header>
 
 <main id="main">
-  <article class="wrap split post">
-    <div>
+  <article class="wrap post">
+    <section>
       <h2>The frustration</h2>
-      <p>If you've ever used a Mac and tried to move files in Finder, you know the pain. You select files, press Cmd+C, navigate to a new folder, press Cmd+V... and the files are <strong>copied</strong>, not moved. The originals stay where they were.</p>
-      <p>On Windows, Cmd+X (or Ctrl+X) cuts files, and Cmd+V moves them. It's been that way since the 90s. macOS only supports copy-paste for files. There is no cut. I don't know why Apple decided this was a good idea, but here we are.</p>
-      <p>Every time I had to move files on my Mac, I'd copy them, navigate to the destination, paste, go back to the original, select the originals, and delete them. Four steps instead of two. Multiply that by hundreds of file operations and you start to lose your mind.</p>
-
+      <div>
+        <p>If you've ever used a Mac and tried to move files in Finder, you know the pain. You select files, press Cmd+C, navigate to a new folder, press Cmd+V... and the files are <strong>copied</strong>, not moved. The originals stay where they were.</p>
+        <p>On Windows, Cmd+X (or Ctrl+X) cuts files, and Cmd+V moves them. It's been that way since the 90s. macOS only supports copy-paste for files. There is no cut. I don't know why Apple decided this was a good idea, but here we are.</p>
+        <p>Every time I had to move files on my Mac, I'd copy them, navigate to the destination, paste, go back to the original, select the originals, and delete them. Four steps instead of two. Multiply that by hundreds of file operations and you start to lose your mind.</p>
+      </div>
+    </section>
+    <section>
       <h2>The solution</h2>
-      <p>CommandMove is a menu bar app that intercepts Cmd+X and Cmd+V in Finder and makes them do what they should have always done: cut and move files.</p>
-      <p>Press Cmd+X on selected files in Finder, navigate to any folder, press Cmd+V, and the files move. Just like Windows. Just like it should be.</p>
-
+      <div>
+        <p>CommandMove is a menu bar app that intercepts Cmd+X and Cmd+V in Finder and makes them do what they should have always done: cut and move files.</p>
+        <p>Press Cmd+X on selected files in Finder, navigate to any folder, press Cmd+V, and the files move. Just like Windows. Just like it should be.</p>
+      </div>
+    </section>
+    <section>
       <h2>How it works</h2>
-      <p>Under the hood, CommandMove uses three macOS technologies:</p>
-      <ul>
-        <li><strong>Global Event Tap:</strong> Intercepts Cmd+X and Cmd+V keystrokes while Finder is the frontmost app</li>
-        <li><strong>AppleScript:</strong> Queries Finder for the selected items and current folder</li>
-        <li><strong>FileManager:</strong> Performs the actual move operation using <code>FileManager.moveItem</code></li>
-      </ul>
-      <p>The event tap is the trickiest part. macOS is very protective about who can intercept keyboard events. You need Accessibility permissions, which means the user has to go into System Settings &gt; Privacy &amp; Security &gt; Accessibility and manually enable CommandMove. macOS will prompt for this on first launch, but it's still a friction point.</p>
-
+      <div>
+        <p>Under the hood, CommandMove uses three macOS technologies:</p>
+        <ul>
+          <li><strong>Global Event Tap:</strong> Intercepts Cmd+X and Cmd+V keystrokes while Finder is the frontmost app</li>
+          <li><strong>AppleScript:</strong> Queries Finder for the selected items and current folder</li>
+          <li><strong>FileManager:</strong> Performs the actual move operation using <code>FileManager.moveItem</code></li>
+        </ul>
+        <p>The event tap is the trickiest part. macOS is very protective about who can intercept keyboard events. You need Accessibility permissions, which means the user has to go into System Settings &gt; Privacy &amp; Security &gt; Accessibility and manually enable CommandMove. macOS will prompt for this on first launch, but it's still a friction point.</p>
+      </div>
+    </section>
+    <section>
       <h2>The Accessibility hurdle</h2>
-      <p>Building for macOS means respecting the security model. Global event taps are powerful but regulated for good reason — they can theoretically capture any keystroke. Apple's solution is the Accessibility permission system, which requires explicit user consent.</p>
-      <p>The first time you launch CommandMove, it pops up a dialog explaining why it needs Accessibility access. Some users are wary of this, and I don't blame them. The app is open source, so anyone can verify what it does. But "please give me permission to read your keyboard" is always going to be a hard sell.</p>
-
+      <div>
+        <p>Building for macOS means respecting the security model. Global event taps are powerful but regulated for good reason — they can theoretically capture any keystroke. Apple's solution is the Accessibility permission system, which requires explicit user consent.</p>
+        <p>The first time you launch CommandMove, it pops up a dialog explaining why it needs Accessibility access. Some users are wary of this, and I don't blame them. The app is open source, so anyone can verify what it does. But "please give me permission to read your keyboard" is always going to be a hard sell.</p>
+      </div>
+    </section>
+    <section>
       <h2>Extra features</h2>
-      <p>Once I had the core cut-and-paste working, I kept adding things:</p>
-      <ul>
-        <li>Right-click "Cut Files" action in Finder via a bundled Quick Action</li>
-        <li>Menu bar controls for cutting, pasting, clearing the clipboard, and toggling login launch</li>
-        <li>Auto-launch at login so it's always running</li>
-        <li>Conflict handling — if a file with the same name exists at the destination, it creates a numbered copy automatically</li>
-      </ul>
-
+      <div>
+        <p>Once I had the core cut-and-paste working, I kept adding things:</p>
+        <ul>
+          <li>Right-click "Cut Files" action in Finder via a bundled Quick Action</li>
+          <li>Menu bar controls for cutting, pasting, clearing the clipboard, and toggling login launch</li>
+          <li>Auto-launch at login so it's always running</li>
+          <li>Conflict handling — if a file with the same name exists at the destination, it creates a numbered copy automatically</li>
+        </ul>
+      </div>
+    </section>
+    <section>
       <h2>Lessons learned</h2>
-      <ul>
-        <li>Swift is a beautiful language once you get past the learning curve</li>
-        <li>AppleScript is from 1993 and it shows, but it still works</li>
-        <li>macOS Accessibility APIs are powerful but poorly documented</li>
-        <li>The best utility apps solve one problem extremely well</li>
-        <li>Open source builds trust, especially when you're asking for Accessibility permissions</li>
-      </ul>
-
-      <blockquote>The simplest solutions are often the ones that should have existed from the start.</blockquote>
-
-      <p><a href="/#devlog">Back to Devlog</a></p>
-    </div>
+      <div>
+        <ul>
+          <li>Swift is a beautiful language once you get past the learning curve</li>
+          <li>AppleScript is from 1993 and it shows, but it still works</li>
+          <li>macOS Accessibility APIs are powerful but poorly documented</li>
+          <li>The best utility apps solve one problem extremely well</li>
+          <li>Open source builds trust, especially when you're asking for Accessibility permissions</li>
+        </ul>
+      </div>
+    </section>
+    <blockquote>The simplest solutions are often the ones that should have existed from the start.</blockquote>
+    <p class="back"><a href="/#devlog">Back to Devlog</a></p>
   </article>
 </main>
 
@@ -115,7 +130,6 @@
   <footer class="wrap">
     <ul>
       <li><a href="/colophon.html">Colophon</a></li>
-      <li><a href="/experiments.html">Internet History</a></li>
       <li><a href="/dashboard.html">System status</a></li>
       <li><a href="/redesign/hub.html">Redesigns</a></li>
       <li><a href="https://server.fedl.site/git/miles">Backup</a></li>

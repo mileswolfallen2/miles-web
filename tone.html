@@ -10,312 +10,199 @@
 <meta property="og:description" content="30 browser-generated audio signals for focus, calm, and sleep. Honest about the science, fun to use.">
 <meta property="og:image" content="https://milesallen.site/og.png">
 <meta property="og:url" content="https://milesallen.site/tone.html">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0B0F0E;
-    --panel:#111714;
-    --panel2:#0E1412;
-    --line:#1E2A26;
-    --text:#E6EFEA;
-    --muted:#8B9A93;
-    --focus:#FFB86B;
-    --calm:#5EEAD4;
-    --sleep:#818CF8;
-    --unproven:#F87171;
-    --font-display:'Space Grotesk',sans-serif;
-    --font-mono:'IBM Plex Mono',monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);color:var(--text);font-family:var(--font-display);
-    line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
-    background:
-      radial-gradient(ellipse 60% 50% at 15% 0%,rgba(94,234,212,0.07),transparent 60%),
-      radial-gradient(ellipse 70% 55% at 95% 90%,rgba(255,184,107,0.06),transparent 60%);
-  }
-  .grid-bg{
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
-    background-size:44px 44px;
-    mask-image:radial-gradient(ellipse 85% 70% at 50% 30%,#000,transparent 85%);
-    -webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 30%,#000,transparent 85%);
-  }
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+  <style>
+.deck-head p{font-size:clamp(18px,1.6vw,22px)}
+.console{margin-top:clamp(32px,4vw,56px)}
+.console-top{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:14px;min-height:30px}
+.badges{display:flex;gap:16px}
+.preset-index,.badge{font-weight:600}
+.wave-hole{position:relative;height:150px;overflow:hidden;outline:2px solid #fff}
+.wave-hole canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave-hole .ch-tag{position:absolute;top:0;background:#000;color:#fff;padding:4px 10px;font-size:15px;font-weight:600}
+.ch-tag.l{left:0}.ch-tag.r{right:0}
+.console-name{margin-top:28px;text-align:center}
+.console-name .cat{font-weight:600}
+.console-name h2{font-size:clamp(30px,5vw,64px);margin:6px 0 10px}
+.console-name .hz{font-size:20px;font-weight:600}
+.console-name .note{font-size:18px;max-width:36em;min-height:3em;margin:12px auto 0;text-wrap:balance}
+.transport{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:26px;flex-wrap:wrap}
+.big-btn{width:88px;height:88px;padding:0;position:relative;flex-shrink:0;background:var(--orange)}
+.cover .big-btn:hover{background:#fff!important}
+.big-btn svg{position:absolute;inset:0;margin:auto}
+.vol-group{display:flex;flex-direction:column;gap:8px;width:220px}
+.vol-head{display:flex;justify-content:space-between;font-weight:600}
+.vol-track{position:relative;height:32px;background:#fff;cursor:pointer}
+.vol-track:focus-within{outline:3px solid #fff;outline-offset:4px}
+.vol-fill{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-right:3px solid #000}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hint-row{display:flex;justify-content:center;gap:8px 26px;margin-top:22px;flex-wrap:wrap;font-size:15px}
+.hint-row kbd{font:600 15px/1 var(--text);border:2px solid #fff;padding:2px 8px;display:inline-block}
 
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 26px;border-bottom:1px solid var(--line);
-    position:sticky;top:0;backdrop-filter:blur(8px);
-    background:rgba(11,15,14,0.82);z-index:20;
-  }
-  .wordmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;font-size:15px;}
-  .wordmark .sig{
-    width:12px;height:12px;border-radius:3px;
-    background:conic-gradient(var(--focus),var(--calm),var(--sleep),var(--focus));
-    box-shadow:0 0 14px rgba(94,234,212,0.5);
-  }
-  .wordmark .sub{color:var(--muted);font-weight:400;letter-spacing:.04em;}
-  .top-actions{display:flex;gap:18px;font-family:var(--font-mono);font-size:12px;}
-  .top-actions a{color:var(--muted);text-decoration:none;transition:color .2s;}
-  .top-actions a:hover{color:var(--calm);}
-  .top-actions .pill{
-    border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--focus);
-  }
-  .top-actions .pill:hover{color:var(--text);border-color:var(--focus);}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:var(--gap) 0 24px}
+.panel-head h3,.honest h3{font-size:clamp(34px,5vw,64px)}
+.panel-head .count{font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.f-chip{background:#fff;color:#000;outline:2px solid #000;outline-offset:-2px}
+.f-chip:hover{background:var(--blue);color:#fff;outline-color:var(--blue)}
+.f-chip.active{background:#000;color:#fff;outline-color:#000}
+.f-chip:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 
-  main{max-width:1180px;margin:0 auto;padding:0 26px 90px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:6px;background:#fff;color:#000;border:2px solid #000;padding:18px;text-align:left;font:400 17px/1.45 var(--text)}
+.card .top{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.cat-chip::before{content:'';display:inline-block;width:13px;height:13px;margin-right:8px;background:var(--cat);border:2px solid currentColor;vertical-align:-1px}
+.card h4{margin:8px 0 0;font-size:21px;line-height:1.25;font-weight:700}
+.card .hzline{font-weight:600}
+.note .r{font-weight:600;color:var(--blue)}
+.note .s{font-weight:600;background:var(--orange);color:#000;padding:0 .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cover .note .r{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.card svg{margin-top:auto;padding-top:10px;display:block;height:40px}
+.card.active{background:var(--orange)}
+.card.active .note .r{color:#000}
+.card.active .note .s{background:#000;color:#fff}
+.card:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card:hover .note .r{color:#fff}
+.card:hover .note .s{background:var(--orange);color:#000}
+.card:focus-visible{outline-color:var(--blue)}
 
-  .deck{padding:44px 0 30px;}
-  .deck-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
-  .deck-head h1{font-size:clamp(30px,5.5vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1;}
-  .deck-head h1 .dot{color:var(--calm);}
-  .deck-head p{color:var(--muted);font-family:var(--font-mono);font-size:13px;max-width:480px;line-height:1.7;}
-
-  .console{
-    position:relative;border:1px solid var(--line);border-radius:16px;
-    background:linear-gradient(160deg,var(--panel),var(--panel2));
-    padding:28px;box-shadow:0 24px 60px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.04);
-  }
-  .console-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
-  .preset-index{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
-  .preset-index b{color:var(--text);}
-  .badge{
-    font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-    padding:5px 11px;border-radius:999px;
-  }
-  .badge.on{background:rgba(94,234,212,0.12);color:var(--calm);border:1px solid rgba(94,234,212,0.4);}
-  .badge.headphones{background:rgba(255,184,107,0.1);color:var(--focus);border:1px solid rgba(255,184,107,0.35);}
-
-  .wave-hole{
-    position:relative;height:150px;border-radius:12px;overflow:hidden;
-    border:1px solid var(--line);background:#070A09;
-  }
-  .wave-hole canvas{position:absolute;inset:0;width:100%;height:100%;}
-  .wave-hole .ch-tag{
-    position:absolute;top:8px;font-family:var(--font-mono);font-size:10px;color:var(--muted);
-    background:rgba(0,0,0,0.5);padding:2px 7px;border-radius:4px;
-  }
-  .wave-hole .ch-tag.l{left:8px;}
-  .wave-hole .ch-tag.r{right:8px;}
-
-  .console-name{margin-top:20px;text-align:center;}
-  .console-name .cat{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
-  .console-name h2{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-.01em;margin:6px 0 2px;}
-  .console-name .hz{font-family:var(--font-mono);font-size:15px;color:var(--muted);}
-  .console-name .note{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);max-width:640px;margin:14px auto 0;line-height:1.7;}
-
-  .transport{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:26px;flex-wrap:wrap;}
-  .big-btn{
-    width:88px;height:88px;border-radius:50%;border:none;cursor:pointer;position:relative;
-    background:radial-gradient(circle at 30% 25%,var(--calm),#2FB89F 70%);
-    box-shadow:0 10px 30px rgba(94,234,212,0.25),inset 0 -6px 14px rgba(0,0,0,0.25);
-    transition:transform .15s ease,box-shadow .2s;flex-shrink:0;
-  }
-  .big-btn:hover{transform:scale(1.05);box-shadow:0 14px 38px rgba(94,234,212,0.35);}
-  .big-btn:active{transform:scale(0.96);}
-  .big-btn svg{position:absolute;inset:0;margin:auto;}
-  .vol-group{display:flex;flex-direction:column;gap:6px;min-width:220px;}
-  .vol-head{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;color:var(--muted);}
-  .vol-head b{color:var(--text);}
-  .vol-track{position:relative;height:14px;border-radius:999px;background:var(--line);overflow:hidden;cursor:pointer;}
-  .vol-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--focus),var(--calm));border-radius:999px;}
-  input[type=range]{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;}
-  .hint-row{
-    display:flex;justify-content:center;gap:22px;margin-top:18px;flex-wrap:wrap;
-    font-family:var(--font-mono);font-size:11px;color:var(--muted);
-  }
-  .hint-row kbd{
-    font-family:var(--font-mono);font-size:10px;border:1px solid var(--line);border-bottom-width:2px;
-    padding:1px 6px;border-radius:4px;color:var(--text);
-  }
-
-  .panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:40px 0 20px;}
-  .panel-head h3{font-size:20px;font-weight:700;letter-spacing:-.01em;}
-  .panel-head .count{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
-
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
-  .f-chip{
-    font-family:var(--font-mono);font-size:12px;color:var(--muted);
-    border:1px solid var(--line);background:transparent;padding:8px 16px;border-radius:999px;
-    cursor:pointer;transition:all .18s;
-  }
-  .f-chip:hover{color:var(--text);border-color:var(--muted);}
-  .f-chip.active{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600;}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
-  .card{
-    position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:18px 20px 16px;cursor:pointer;text-align:left;color:var(--text);
-    font-family:var(--font-display);
-    transition:transform .18s ease,border-color .2s,box-shadow .2s;overflow:hidden;
-    display:flex;flex-direction:column;gap:9px;
-  }
-  .card:hover{transform:translateY(-3px);border-color:var(--muted);}
-  .card::after{
-    content:'';position:absolute;left:0;right:0;bottom:0;height:3px;opacity:0;transition:opacity .2s;
-    background:var(--cat,var(--calm));
-  }
-  .card:hover::after{opacity:.8;}
-  .card.active{border-color:var(--cat,var(--calm));box-shadow:0 0 0 1px var(--cat,var(--calm)),0 12px 34px rgba(0,0,0,0.4);}
-  .card.active::after{opacity:1;}
-  .card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
-  .cat-chip{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;}
-  .cat-chip.focus{background:rgba(255,184,107,0.14);color:var(--focus);}
-  .cat-chip.calm{background:rgba(94,234,212,0.12);color:var(--calm);}
-  .cat-chip.sleep{background:rgba(129,140,248,0.14);color:var(--sleep);}
-  .cat-chip.unproven{background:rgba(248,113,113,0.12);color:var(--unproven);}
-  .card .status{font-family:var(--font-mono);font-size:11px;color:var(--muted);}
-  .card.active .status{color:var(--cat,var(--calm));font-weight:600;}
-  .card h4{font-size:16px;font-weight:600;letter-spacing:-.01em;}
-  .card .hzline{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
-  .card .note{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);line-height:1.6;}
-  .card .note .r{color:var(--calm);}
-  .card .note .s{color:var(--unproven);}
-  .card svg{margin-top:auto;display:block;}
-  .card input{display:none;}
-
-  .honest{
-    margin-top:46px;border:1px solid var(--line);border-radius:16px;padding:30px 30px 24px;
-    background:var(--panel);
-  }
-  .honest h3{font-size:19px;font-weight:700;margin-bottom:18px;}
-  .honest .row{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
-  @media(max-width:720px){.honest .row{grid-template-columns:1fr;}}
-  .honest .cell h5{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--calm);margin-bottom:8px;}
-  .honest .cell p{font-size:14px;color:var(--muted);line-height:1.75;}
-  .honest .cell p b{color:var(--text);}
-  .honest .warn{color:var(--unproven);}
-
-  .foot{
-    border-top:1px solid var(--line);padding:26px;margin-top:40px;text-align:center;
-    font-family:var(--font-mono);font-size:12px;color:var(--muted);
-  }
-  .foot a{color:var(--focus);text-decoration:none;}
-  .foot .sep{color:var(--line);margin:0 8px;}
-
-  @media(max-width:640px){
-    .console{padding:20px 16px;}
-    .transport{gap:20px;}
-    .vol-group{min-width:180px;}
-  }
-</style>
+.honest{margin-top:var(--gap);padding:clamp(24px,4vw,56px);background:var(--orange)}
+.honest .row{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,96px);margin-top:clamp(24px,3vw,40px)}
+.honest h5{margin:0 0 8px;font-size:21px;line-height:1.25}
+.honest p{font-size:18px}
+.last{margin:clamp(40px,5vw,72px) 0 var(--gap)}
+.last p{font-size:clamp(18px,1.6vw,22px);max-width:33em}
+@media(max-width:720px){.honest .row{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  <header class="topbar">
-    <div class="wordmark"><span class="sig"></span>SIGNAL<span class="sub">· tone workbench</span></div>
-    <nav class="top-actions">
-      <a href="https://github.com/mileswolfallen2" target="_blank" rel="noopener">github</a>
-      <a href="index.html" class="pill">home</a>
-    </nav>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main>
-    <section class="deck">
-      <div class="deck-head">
-        <h1>Make the noise<span class="dot">,</span><br>tame the signal.</h1>
-        <p>30 signals, generated live in this browser — no files, no downloads. Each one labeled with what's actually known about it. Space to play, arrows to switch, then get back to work.</p>
+<header class="cover black">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap deck">
+    <h1>Make the noise,<br>tame the signal.</h1>
+    <div class="split deck-head">
+      <p class="facts">SIGNAL, tone workbench</p>
+      <p>30 signals, generated live in this browser — no files, no downloads. Each one labeled with what's actually known about it. Space to play, arrows to switch, then get back to work.</p>
+    </div>
+
+    <div class="console">
+      <div class="console-top">
+        <div class="preset-index">Preset <b id="curIdx">01</b> / <span id="totCnt">30</span> — <span id="catLabel">Focus</span></div>
+        <div class="badges">
+          <span class="badge on" id="liveBadge" style="display:none;">playing</span>
+          <span class="badge headphones" id="phoneBadge" style="display:none;">headphones required</span>
+        </div>
       </div>
 
-      <div class="console">
-        <div class="console-top">
-          <div class="preset-index">PRESET <b id="curIdx">01</b> / <span id="totCnt">30</span> — <span id="catLabel">FOCUS</span></div>
-          <div class="badges">
-            <span class="badge on" id="liveBadge" style="display:none;">playing</span>
-            <span class="badge headphones" id="phoneBadge" style="display:none;">headphones required</span>
+      <div class="wave-hole">
+        <canvas id="scope"></canvas>
+        <span class="ch-tag l" id="chL" style="display:none;">L ear</span>
+        <span class="ch-tag r" id="chR" style="display:none;">R ear</span>
+      </div>
+
+      <div class="console-name">
+        <div class="cat" id="npCat">Focus</div>
+        <h2 id="npName">Brown Noise</h2>
+        <div class="hz" id="npHz">Low-frequency rumble</div>
+        <div class="note" id="npNote"></div>
+      </div>
+
+      <div class="transport">
+        <button class="big-btn" id="bigBtn" aria-label="play or stop">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#000" id="icoPlay"><polygon points="7,4 20,12 7,20"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#000" id="icoStop" style="display:none;"><rect x="6" y="6" width="12" height="12"/></svg>
+        </button>
+        <div class="vol-group">
+          <div class="vol-head"><span>Volume</span><b id="volRead">40%</b></div>
+          <div class="vol-track">
+            <div class="vol-fill" id="volFill" style="width:40%;"></div>
+            <input type="range" id="vol" min="0" max="100" value="40" aria-label="volume">
           </div>
         </div>
-
-        <div class="wave-hole">
-          <canvas id="scope"></canvas>
-          <span class="ch-tag l" id="chL" style="display:none;">L EAR</span>
-          <span class="ch-tag r" id="chR" style="display:none;">R EAR</span>
-        </div>
-
-        <div class="console-name">
-          <div class="cat" id="npCat">FOCUS</div>
-          <h2 id="npName">Brown Noise</h2>
-          <div class="hz" id="npHz">LOW-FREQUENCY RUMBLE</div>
-          <div class="note" id="npNote"></div>
-        </div>
-
-        <div class="transport">
-          <button class="big-btn" id="bigBtn" aria-label="play or stop">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="#07110E" id="icoPlay"><polygon points="7,4 20,12 7,20"/></svg>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#07110E" id="icoStop" style="display:none;"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
-          </button>
-          <div class="vol-group">
-            <div class="vol-head"><span>VOLUME</span><b id="volRead">40%</b></div>
-            <div class="vol-track">
-              <div class="vol-fill" id="volFill" style="width:40%;"></div>
-              <input type="range" id="vol" min="0" max="100" value="40" aria-label="volume">
-            </div>
-          </div>
-        </div>
-
-        <div class="hint-row">
-          <span><kbd>space</kbd> play / stop</span>
-          <span><kbd>←</kbd> <kbd>→</kbd> switch preset</span>
-          <span><kbd>h</kbd> home</span>
-        </div>
       </div>
-    </section>
 
-    <section>
-      <div class="panel-head">
-        <h3>Signal library</h3>
-        <div class="count" id="shownCnt"></div>
+      <div class="hint-row">
+        <span><kbd>space</kbd> play / stop</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> switch preset</span>
+        <span><kbd>h</kbd> home</span>
       </div>
-      <div class="filters" id="filters">
-        <button class="f-chip active" data-f="all">All</button>
-        <button class="f-chip" data-f="focus">Focus</button>
-        <button class="f-chip" data-f="calm">Calm</button>
-        <button class="f-chip" data-f="sleep">Sleep</button>
-        <button class="f-chip" data-f="unproven">Unproven</button>
-      </div>
-      <div class="grid" id="grid"></div>
-    </section>
+    </div>
+  </div>
+</header>
 
-    <section class="honest">
-      <h3>The honesty block</h3>
-      <div class="row">
-        <div class="cell">
-          <h5>What's real</h5>
-          <p><b>Binaural beats</b> genuinely entrain your brainwaves — but the response varies person to person, and they need headphones. <b>Noise masking</b> (brown / pink / white) has real research behind it for focus and is pure, non-magical sound-blocking. <b>Paced breathing</b> tones (slow, rise-and-fall) are the one audio intervention with solid evidence — they're just giving you a rhythm to breathe to.</p>
-        </div>
-        <div class="cell">
-          <h5>What's vibes</h5>
-          <p class="warn">The "healing frequencies" (396, 432, 528, 639, 741, 852, 963 Hz) come from 1970s solfeggio spirituality, not research. The claims about DNA repair and fear-release have <b>no peer-reviewed support</b>. They're here because they're popular — if a slow tone relaxes you, that's your nervous system, and that's still a real win.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<main class="wrap" id="main">
+  <section>
+    <div class="panel-head">
+      <h3>Signal library</h3>
+      <div class="count" id="shownCnt"></div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="f-chip active" data-f="all">All</button>
+      <button class="f-chip" data-f="focus">Focus</button>
+      <button class="f-chip" data-f="calm">Calm</button>
+      <button class="f-chip" data-f="sleep">Sleep</button>
+      <button class="f-chip" data-f="unproven">Unproven</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-  <footer class="foot">
-    <a href="index.html">home</a><span class="sep">·</span><a href="music.html">music</a><span class="sep">·</span>
-    generated in-browser with the Web Audio API — not medical advice, keep the volume gentle, give your ears breaks
+  <section class="honest">
+    <h3>The honesty block</h3>
+    <div class="row">
+      <div class="cell">
+        <h5>What's real</h5>
+        <p><b>Binaural beats</b> genuinely entrain your brainwaves — but the response varies person to person, and they need headphones. <b>Noise masking</b> (brown / pink / white) has real research behind it for focus and is pure, non-magical sound-blocking. <b>Paced breathing</b> tones (slow, rise-and-fall) are the one audio intervention with solid evidence — they're just giving you a rhythm to breathe to.</p>
+      </div>
+      <div class="cell">
+        <h5>What's vibes</h5>
+        <p class="warn">The "healing frequencies" (396, 432, 528, 639, 741, 852, 963 Hz) come from 1970s solfeggio spirituality, not research. The claims about DNA repair and fear-release have <b>no peer-reviewed support</b>. They're here because they're popular — if a slow tone relaxes you, that's your nervous system, and that's still a real win.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="last">
+    <p>Generated in-browser with the Web Audio API — not medical advice, keep the volume gentle, give your ears breaks</p>
+    <div class="links"><a href="/music.html">Music</a><a href="https://github.com/mileswolfallen2" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</main>
+
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, 2026. Powered by too much coffee and the Konami code.</p>
   </footer>
-
+</div>
 <script>
-  var CATS = { focus:['FOCUS','#FFB86B'], calm:['CALM','#5EEAD4'], sleep:['SLEEP','#818CF8'], unproven:['UNPROVEN','#F87171'] };
+  var CATS = { focus:['Focus','#ff6a1f','#000'], calm:['Calm','#0038ff','#fff'], sleep:['Sleep','#000','#fff'], unproven:['Unproven','#fff','#000'] } /* name, background, ink */;
 
   var PRESETS = [
-    {id:'brown',  name:'Brown Noise',            cat:'focus', kind:'noise', noise:'brown', hz:'LOW-END RUMBLE',
+    {id:'brown',  name:'Brown Noise',            cat:'focus', kind:'noise', noise:'brown', hz:'Low-end rumble',
       note:'ADHD\u2019s unofficial soundtrack. Masks the chatter that yanks your attention. <span class="r">masking is real.</span>'},
-    {id:'pink',   name:'Pink Noise',             cat:'focus', kind:'noise', noise:'pink',  hz:'BALANCED HISS',
+    {id:'pink',   name:'Pink Noise',             cat:'focus', kind:'noise', noise:'pink',  hz:'Balanced hiss',
       note:'Softer than white, good for long sessions. Small studies link it to deeper sleep too. <span class="r">research-backed masking.</span>'},
-    {id:'white',  name:'White Noise',            cat:'focus', kind:'noise', noise:'white', hz:'FULL-SPECTRUM STATIC',
+    {id:'white',  name:'White Noise',            cat:'focus', kind:'noise', noise:'white', hz:'Full-spectrum static',
       note:'The classic \u2010zero everything\u2010out\u2010 hiss. Best studied of the noises. <span class="r">masking is real.</span>'},
-    {id:'violet', name:'Violet Noise',           cat:'focus', kind:'noise', noise:'violet',hz:'HIGH, SHARP HISS',
+    {id:'violet', name:'Violet Noise',           cat:'focus', kind:'noise', noise:'violet',hz:'High, sharp hiss',
       note:'Harsh upper hiss \u2014 some ADHD folks love it because it cuts through. <span class="r">masking, crank-optional.</span>'},
     {id:'beta18', name:'Beta Beat \u00b7 18 Hz', cat:'focus', kind:'binaural', carrier:200, beat:18, hz:'18 Hz \u00b7 200 / 218',
       note:'Beta = alert and outward. Entrainment is measurable; focus gains are modest and person-dependent. <span class="r">real, with caveats.</span>'},
@@ -336,11 +223,11 @@
       note:'Dreamy, drowsy, near-sleep headspace. Good wind-down vehicle. <span class="r">entrainment yes; \u201cdepth\u201d claims mixed.</span>'},
     {id:'theta4', name:'Theta Beat \u00b7 4 Hz',  cat:'calm', kind:'binaural', carrier:210, beat:4, hz:'4 Hz \u00b7 210 / 214',
       note:'Deep rest theta. For when 6 Hz still feels busy. <span class="r">entrainment yes.</span>'},
-    {id:'breath', name:'Paced Breathing',        cat:'calm', kind:'breath', freq:220, rate:0.1, hz:'6 BREATHS / MIN \u00b7 0.10 Hz',
+    {id:'breath', name:'Paced Breathing',        cat:'calm', kind:'breath', freq:220, rate:0.1, hz:'6 breaths / min \u00b7 0.10 Hz',
       note:'A tone that swells at six breaths per minute \u2014 slow breathing pacing. <span class="r">the audio intervention with real evidence.</span>'},
-    {id:'rain',   name:'Rain Static',            cat:'calm', kind:'swell', base:'pink', rate:0.12, hz:'PINK \u00b7 SLOW SWELL',
+    {id:'rain',   name:'Rain Static',            cat:'calm', kind:'swell', base:'pink', rate:0.12, hz:'Pink \u00b7 slow swell',
       note:'Pink noise breathing gently, like steady rain. Pure masking with a pulse. <span class="r">masking is real.</span>'},
-    {id:'ocean',  name:'Ocean Swell',            cat:'calm', kind:'swell', base:'brown', rate:0.06, hz:'BROWN \u00b7 DEEP SWELL',
+    {id:'ocean',  name:'Ocean Swell',            cat:'calm', kind:'swell', base:'brown', rate:0.06, hz:'Brown \u00b7 deep swell',
       note:'Deep brown noise swelling like waves. Familiar, low, hypnotic. <span class="r">masking, plus whatever it does to your mood.</span>'},
 
     {id:'delta3', name:'Delta Beat \u00b7 3 Hz',  cat:'sleep', kind:'binaural', carrier:200, beat:3, hz:'3 Hz \u00b7 200 / 203',
@@ -349,28 +236,28 @@
       note:'Even deeper target. Same honesty as above. <span class="s">theory-heavy.</span>'},
     {id:'delta1', name:'Delta Beat \u00b7 1 Hz',  cat:'sleep', kind:'binaural', carrier:120, beat:1, hz:'1 Hz \u00b7 120 / 121',
       note:'The slowest beat this page makes. If 1 Hz doesn\u2019t do it, nothing on this page will. <span class="s">very theory-heavy.</span>'},
-    {id:'pinksl', name:'Pink Sleep Bed',         cat:'sleep', kind:'noise', noise:'pink', hz:'PINK \u00b7 LOW VOLUME',
+    {id:'pinksl', name:'Pink Sleep Bed',         cat:'sleep', kind:'noise', noise:'pink', hz:'Pink \u00b7 low volume',
       note:'Pink noise at low volume. The 2017 study that improved deep sleep was small \u2014 but harmless and popular. <span class="r">mild evidence.</span>'},
-    {id:'brownsl',name:'Brown Lullaby',          cat:'sleep', kind:'noise', noise:'brown', hz:'BROWN \u00b7 LOW VOLUME',
+    {id:'brownsl',name:'Brown Lullaby',          cat:'sleep', kind:'noise', noise:'brown', hz:'Brown \u00b7 low volume',
       note:'Deep rumble bed for the worst nights. Lower is better. <span class="r">masks the house, kids, thoughts.</span>'},
 
-    {id:'f432', name:'432 Hz \u2014 \u201cNatural Tuning\u201d', cat:'unproven', kind:'pure', freq:432, hz:'432 Hz PURE TONE',
+    {id:'f432', name:'432 Hz \u2014 \u201cNatural Tuning\u201d', cat:'unproven', kind:'pure', freq:432, hz:'432 Hz pure tone',
       note:'<span class="s">solfeggio claim \u00b7 not supported.</span> Studies vs 440 Hz come back basically null. Sounds pleasant though \u2014 that\u2019s allowed.'},
-    {id:'f528', name:'528 Hz \u2014 \u201cMiracle Tone\u201d',  cat:'unproven', kind:'pure', freq:528, hz:'528 Hz PURE TONE',
+    {id:'f528', name:'528 Hz \u2014 \u201cMiracle Tone\u201d',  cat:'unproven', kind:'pure', freq:528, hz:'528 Hz pure tone',
       note:'<span class="s">\u201crepairs DNA\u201d \u00b7 zero peer-reviewed support.</span> The internet\u2019s favorite. A slow simple tone can still calm you \u2014 via your brain, not the Hz.'},
-    {id:'f396', name:'396 Hz \u2014 \u201cReleases Fear\u201d', cat:'unproven', kind:'pure', freq:396, hz:'396 Hz PURE TONE',
+    {id:'f396', name:'396 Hz \u2014 \u201cReleases Fear\u201d', cat:'unproven', kind:'pure', freq:396, hz:'396 Hz pure tone',
       note:'<span class="s">solfeggio claim \u00b7 not supported.</span> What it can do: give an anxious brain one slow thing to lock onto.'},
-    {id:'f417', name:'417 Hz \u2014 \u201cFacilitates Change\u201d', cat:'unproven', kind:'pure', freq:417, hz:'417 Hz PURE TONE',
+    {id:'f417', name:'417 Hz \u2014 \u201cFacilitates Change\u201d', cat:'unproven', kind:'pure', freq:417, hz:'417 Hz pure tone',
       note:'<span class="s">solfeggio claim \u00b7 not supported.</span> Clean, expectant tone. Fine as background music, not as an undo button.'},
-    {id:'f639', name:'639 Hz \u2014 \u201cHarmony\u201d', cat:'unproven', kind:'pure', freq:639, hz:'639 Hz PURE TONE',
+    {id:'f639', name:'639 Hz \u2014 \u201cHarmony\u201d', cat:'unproven', kind:'pure', freq:639, hz:'639 Hz pure tone',
       note:'<span class="s">\u201cconnection & relationships\u201d \u00b7 not supported.</span> Sounds warm and slightly bell-like. Enjoy; don\u2019t expect it to fix hist… anyone.'},
-    {id:'f741', name:'741 Hz \u2014 \u201cExpression\u201d', cat:'unproven', kind:'pure', freq:741, hz:'741 Hz PURE TONE',
+    {id:'f741', name:'741 Hz \u2014 \u201cExpression\u201d', cat:'unproven', kind:'pure', freq:741, hz:'741 Hz pure tone',
       note:'<span class="s">\u201ctoxins & self-expression\u201d \u00b7 not supported.</span> Thin and bright. Good for testing your high-frequency hearing.'},
-    {id:'f852', name:'852 Hz \u2014 \u201cAwakening\u201d', cat:'unproven', kind:'pure', freq:852, hz:'852 Hz PURE TONE',
+    {id:'f852', name:'852 Hz \u2014 \u201cAwakening\u201d', cat:'unproven', kind:'pure', freq:852, hz:'852 Hz pure tone',
       note:'<span class="s">\u201cintuition\u201d \u00b7 not supported.</span> High and piercing \u2014 turn it down. It\u2019s a tone, not a revelation.'},
-    {id:'f963', name:'963 Hz \u2014 \u201cDivine Connection\u201d', cat:'unproven', kind:'pure', freq:963, hz:'963 Hz PURE TONE',
+    {id:'f963', name:'963 Hz \u2014 \u201cDivine Connection\u201d', cat:'unproven', kind:'pure', freq:963, hz:'963 Hz pure tone',
       note:'<span class="s">\u201cthe crown frequency\u201d \u00b7 not supported.</span> Top of the solfeggio ladder. Many headphones will make this quietly \u2026 nothing.'},
-    {id:'f285', name:'285 Hz \u2014 \u201cRegeneration\u201d', cat:'unproven', kind:'pure', freq:285, hz:'285 Hz PURE TONE',
+    {id:'f285', name:'285 Hz \u2014 \u201cRegeneration\u201d', cat:'unproven', kind:'pure', freq:285, hz:'285 Hz pure tone',
       note:'<span class="s">\u201chealing/regeneration\u201d \u00b7 not supported.</span> Not even proper solfeggio \u2014 just attached later. A soft low hum; nothing more.'}
   ];
 
@@ -401,14 +288,14 @@
     PRESETS.forEach(function(p,i){
       if(filter!=='all' && p.cat!==filter) return;
       shown++;
-      var c1=CATS[p.cat][1], c2=(p.cat==='focus')?'#5EEAD4':'#FFB86B';
+      var c1='currentColor', c2='currentColor';
       var card=document.createElement('button');
       card.className='card';
-      card.style.setProperty('--cat',c1);
+      card.style.setProperty('--cat',CATS[p.cat][1]);
       card.setAttribute('data-i',i);
       card.innerHTML=
         '<span style="display:none" data-glyphok>1</span>'+
-        '<div class="top"><span class="cat-chip '+p.cat+'">'+CATS[p.cat][0]+'</span><span class="status">'+ (i===curIndex?'\u25b6 playing':'idle') +'</span></div>'+
+        '<div class="top"><span class="cat-chip '+p.cat+'">'+CATS[p.cat][0]+'</span><span class="status">'+ (i===curIndex?'playing':'idle') +'</span></div>'+
         '<h4>'+p.name+'</h4>'+
         '<div class="hzline">'+p.hz+'</div>'+
         '<div class="note">'+p.note+'</div>'+
@@ -417,7 +304,7 @@
       card.addEventListener('click', function(){ selectPreset(i,true); });
       grid.appendChild(card);
     });
-    document.getElementById('shownCnt').textContent = shown+' SIGNALS';
+    document.getElementById('shownCnt').textContent = shown+' signals';
   }
 
   var curIndex=0;
@@ -439,17 +326,8 @@
     setDeckColor(p);
   }
   function setDeckColor(p){
-    var col=CATS[p.cat][1];
-    document.getElementById('npCat').style.color=col;
-    document.getElementById('liveBadge').style.color=col;
-    var big=document.getElementById('bigBtn');
-    if(p.kind==='binaural'){
-      big.style.background='radial-gradient(circle at 30% 25%,#B4B7FF,#5B5FBF 70%)';
-      big.style.boxShadow='0 10px 30px rgba(129,140,248,0.25),inset 0 -6px 14px rgba(0,0,0,0.25)';
-    } else {
-      big.style.background='radial-gradient(circle at 30% 25%,'+col+',#2FB89F 70%)';
-      big.style.boxShadow='0 10px 30px rgba(94,234,212,0.2),inset 0 -6px 14px rgba(0,0,0,0.25)';
-    }
+    document.querySelector('.wave-hole').style.background=CATS[p.cat][1];
+    document.getElementById('bigBtn').style.background=(p.kind==='binaural')?'#fff':'#ff6a1f';
   }
 
   var scope=document.getElementById('scope');
@@ -467,9 +345,9 @@
   function drawWave(p,t){
     var w=scope.width/(window.devicePixelRatio||1), h=150;
     sctx.clearRect(0,0,w,h);
-    sctx.strokeStyle='rgba(139,154,147,0.14)'; sctx.lineWidth=1;
+    sctx.strokeStyle='rgba(128,128,128,0.5)'; sctx.lineWidth=1;
     sctx.beginPath(); sctx.moveTo(0,h/2); sctx.lineTo(w,h/2); sctx.stroke();
-    var col=CATS[p.cat][1], cx=w/2;
+    var col=CATS[p.cat][2], cx=w/2;
     var amp=h*0.32;
     if(p.kind==='noise'||p.kind==='swell'){
       var off=0;
@@ -481,18 +359,18 @@
         var y=h/2+v*amp*env;
         x===0?sctx.moveTo(x,y):sctx.lineTo(x,y);
       }
-      sctx.strokeStyle=col; sctx.globalAlpha=0.75; sctx.lineWidth=1.6; sctx.stroke(); sctx.globalAlpha=1;
+      sctx.strokeStyle=col; sctx.globalAlpha=1; sctx.lineWidth=1.6; sctx.stroke(); sctx.globalAlpha=1;
     } else if(p.kind==='binaural'){
-      sctx.lineWidth=1.5;
-      sctx.strokeStyle='#5EEAD4'; sctx.globalAlpha=0.9;
+      sctx.lineWidth=2.5;
+      sctx.strokeStyle=col; sctx.globalAlpha=1;
       sctx.beginPath();
       for(var x2=0;x2<=w;x2++){ var a=h/2+Math.sin((x2/w)*6*Math.PI+t*4)*amp; x2===0?sctx.moveTo(x2,a):sctx.lineTo(x2,a); }
       sctx.stroke();
-      sctx.strokeStyle='#FFB86B'; sctx.globalAlpha=0.7;
+      sctx.strokeStyle=col; sctx.globalAlpha=0.5;
       sctx.beginPath();
       for(var x3=0;x3<=w;x3++){ var b2=h/2+Math.sin((x3/w)*7*Math.PI-t*3.2)*amp; x3===0?sctx.moveTo(x3,b2):sctx.lineTo(x3,b2); }
       sctx.stroke(); sctx.globalAlpha=1;
-      sctx.font='10px "IBM Plex Mono",monospace'; sctx.fillStyle='rgba(139,154,147,0.7)';
+      sctx.font='600 15px "Special Gothic",sans-serif'; sctx.fillStyle=col;
       sctx.fillText('L',12,h-10); sctx.textAlign='right'; sctx.fillText('R',w-12,h-10); sctx.textAlign='left';
     } else {
       var env=1, amp2=amp;
@@ -502,16 +380,17 @@
         var y2=h/2+Math.sin((x4/w)*(p.kind==='breath'?10:8)*Math.PI+t*Math.PI*2*(p.kind==='breath'?2:1.5))*amp2*env;
         x4===0?sctx.moveTo(x4,y2):sctx.lineTo(x4,y2);
       }
-      sctx.strokeStyle=col; sctx.lineWidth=1.8; sctx.stroke();
+      sctx.strokeStyle=col; sctx.lineWidth=2.5; sctx.stroke();
       if(p.kind==='breath'){
-        sctx.font='10px "IBM Plex Mono",monospace'; sctx.fillStyle='rgba(94,234,212,0.6)';
+        sctx.font='600 15px "Special Gothic",sans-serif'; sctx.fillStyle=col;
         sctx.fillText('breathing in \u2022 out',12,h-10);
       }
     }
   }
 
+  var still=matchMedia('(prefers-reduced-motion: reduce)');
   function loop(t){
-    drawWave(PRESETS[curIndex], t/1000);
+    drawWave(PRESETS[curIndex], still.matches?0:t/1000);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
@@ -601,7 +480,7 @@
     document.getElementById('liveBadge').style.display=on?'':'none';
     document.getElementById('icoPlay').style.display=on?'none':'';
     document.getElementById('icoStop').style.display=on?'':'none';
-    document.querySelectorAll('.card').forEach(function(c){ var st=c.querySelector('.status'); if(st) st.textContent=(parseInt(c.getAttribute('data-i'),10)===curIndex&&on)?'\u25b6 playing':'idle'; });
+    document.querySelectorAll('.card').forEach(function(c){ var st=c.querySelector('.status'); if(st) st.textContent=(parseInt(c.getAttribute('data-i'),10)===curIndex&&on)?'playing':'idle'; });
   }
 
   function selectPreset(i,autoplay){
@@ -634,7 +513,7 @@
     if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
     else if(e.key==='ArrowRight'){ selectPreset((curIndex+1)%PRESETS.length,true); }
     else if(e.key==='ArrowLeft'){ selectPreset((curIndex-1+PRESETS.length)%PRESETS.length,true); }
-    else if(e.key==='h'||e.key==='H'){ window.location.href='index.html'; }
+    else if(e.key==='h'||e.key==='H'){ window.location.href='/'; }
   });
 
   renderList('all');
