@@ -25,6 +25,9 @@
     for (const [code, page] of Object.entries(SECRETS)) if ((' ' + keys.join(' ')).endsWith(' ' + code)) location.href = '/' + page;
   });
 
+  /* ---- Footer year (pages without site.js load year.js instead) ---- */
+  document.querySelectorAll('time[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
   /* ---- Privacy-friendly page counter, only on the real site ---- */
   if (/(^|\.)milesallen\.site$/.test(location.hostname)) { const s = document.createElement('script'); s.src = '/analytics.js'; s.defer = true; document.head.append(s); }
 }

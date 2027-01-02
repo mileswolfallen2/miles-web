@@ -110,7 +110,7 @@
     <div class="facts"><div class="fact"><small>collection size</small><strong>160+</strong><p>repositories and counting</p></div><div class="fact"><small>materials</small><strong>TS / RUST</strong><p>plus a lot of stubbornness</p></div><div class="fact"><small>last acquisition</small><strong>NOW</strong><p>still adding new rooms</p></div></div>
     <section class="exit"><h2>Keep<br>looking <span>around.</span></h2><div class="exit-copy">The museum is never finished. There are more experiments in the archive, more notes in the margins, and probably another project open in a neighboring tab.<br><a href="../about-me.html">learn about the person behind the collection ↗</a></div></section>
   </main>
-  <footer><span>© 2026 Miles Wolf Allen / The Miles Museum</span><a href="#top">return to entrance ↑</a></footer>
+  <footer><span>© <time data-year>2027</time> Miles Wolf Allen / The Miles Museum</span><a href="#top">return to entrance ↑</a></footer>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="closeModal" type="button" aria-label="Close exhibit">×</button><div class="modal-kicker" id="modalKicker"></div><h2 id="modalTitle"></h2><p id="modalCopy"></p><a id="modalLink" href="#" target="_blank" rel="noopener">visit the project ↗</a></div></div>
   <script>
     const scene = document.getElementById('galleryScene');
@@ -127,5 +127,6 @@
     modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
     addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
   </script>
+<script src="/year.js"></script>
 </body>
 </html>

@@ -37,9 +37,10 @@
 
 <span class="dim">// there is always another rabbit hole.</span></pre></div><div><div class="heatmap" id="heatmap" aria-label="Contribution activity visualization"></div><div class="heat-caption"><span>less</span><span>contribution activity / last 12 months</span><span>more</span></div></div></div></section>
 		<section class="section contact" id="contact"><div><p class="eyebrow">05 / open channel</p><h2>let's make<br>something <span>real.</span></h2></div><div class="contact-list"><a class="contact-row" href="https://github.com/mileswolfallen2" target="_blank" rel="noreferrer"><span class="contact-key">github</span><span class="contact-value">@mileswolfallen2 -></span></a><a class="contact-row" href="https://milesallen.site" target="_blank" rel="noreferrer"><span class="contact-key">web</span><span class="contact-value">milesallen.site -></span></a><a class="contact-row" href="https://bsky.app/profile/wolfreaper90.bsky.social" target="_blank" rel="noreferrer"><span class="contact-key">bluesky</span><span class="contact-value">@wolfreaper90 -></span></a></div></section>
-	</main><footer><span><b>WOLF_REAPER90</b> / a living profile</span><span>built with curiosity / 2026</span></footer>
+	</main><footer><span><b>WOLF_REAPER90</b> / a living profile</span><span>built with curiosity / <time data-year>2027</time></span></footer>
 	<script>
 		const orb=document.getElementById('orb');const stage=document.querySelector('.orb-stage');stage.addEventListener('pointermove',(event)=>{const box=stage.getBoundingClientRect();const x=(event.clientX-box.left)/box.width-.5;const y=(event.clientY-box.top)/box.height-.5;orb.style.transform=`translate(-50%,-50%) rotateX(${62-y*18}deg) rotateZ(${-18+x*22}deg) rotateY(${x*12}deg)`});stage.addEventListener('pointerleave',()=>{orb.style.transform='translate(-50%,-50%) rotateX(62deg) rotateZ(-18deg)'});const heatmap=document.getElementById('heatmap');for(let i=0;i<288;i+=1){const cell=document.createElement('span');const wave=Math.sin(i*1.7)+Math.sin(i*.31)+Math.random()*1.7;cell.className=`cell ${wave>2.15?'l4':wave>1.05?'l3':wave>.05?'l2':wave<-.9?'l1':''}`;heatmap.appendChild(cell)}
 	</script>
+<script src="/year.js"></script>
 </body>
 </html>

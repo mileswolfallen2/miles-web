@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Going Back to My Old Projects | Miles Wolf Allen</title>
+  <meta name="description" content="I went back to my older projects, fixed some bugs, and rebuilt the websites that needed help. Here's what changed in CommandMove, Notching it up, Gelectron, and FEDL.">
+  <link rel="canonical" href="https://milesallen.site/blog/old-projects-devlog.html">
+  <meta property="og:title" content="Going Back to My Old Projects | Miles Wolf Allen">
+  <meta property="og:description" content="I went back to my older projects, fixed some bugs, and rebuilt the websites that needed help. Here's what changed in CommandMove, Notching it up, Gelectron, and FEDL.">
+  <meta property="og:image" content="https://milesallen.site/og.png">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2027-01-01">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Going Back to My Old Projects | Miles Wolf Allen",
+    "description": "I went back to my older projects, fixed some bugs, and rebuilt the websites that needed help. Here's what changed in CommandMove, Notching it up, Gelectron, and FEDL.",
+    "author": {
+      "@type": "Person",
+      "name": "Miles Wolf Allen",
+      "url": "https://milesallen.site/"
+    },
+    "datePublished": "2027-01-01",
+    "url": "https://milesallen.site/blog/old-projects-devlog.html",
+    "mainEntityOfPage": "https://milesallen.site/blog/old-projects-devlog.html"
+  }
+  </script>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="cover orange">
+  <nav class="wrap" aria-label="Main">
+    <a href="/">Miles Wolf Allen</a>
+    <div>
+      <a href="/#about">About</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#devlog">Devlog</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <h1>Going back to my old projects</h1>
+    <div class="split">
+      <p class="facts">January 1, 2027. Fixes, redesigns, and a lot of old footers.</p>
+      <p class="lead">I keep starting new things, so I went back to the old ones. I pushed updates, fixed some bugs, and rebuilt the websites that needed help.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="wrap post">
+    <section>
+      <h2>Why I went back</h2>
+      <div>
+        <p>I restyled this site for New Year's, and some of my other projects needed help too. CommandMove hadn't been touched since July.</p>
+        <p>So I started working through them. Some of this is out now, and some of it is still sitting on my Mac.</p>
+      </div>
+    </section>
+    <section>
+      <h2>CommandMove 1.3</h2>
+      <div>
+        <p><a href="/projects/command-move.html">CommandMove</a> is my Mac app that makes Cmd+X and Cmd+V move files in Finder. I went in to modernize the code for macOS 27.2, and ended up fixing some pretty bad bugs too.</p>
+        <ul>
+          <li><strong>Normal paste works again:</strong> The old version grabbed every Cmd+V in Finder, even if you hadn't cut anything. So if you copied a file the regular way, pasting it did nothing. Oops.</li>
+          <li><strong>You can rename files in peace:</strong> Cmd+X and Cmd+V now work on text while you're renaming something or searching.</li>
+          <li><strong>Copying replaces a cut:</strong> If you cut some files and then copy something else, Cmd+V pastes the thing you just copied.</li>
+          <li><strong>New menu bar icon:</strong> It was the scissors emoji. Now it's a real icon that matches the rest of your menu bar.</li>
+        </ul>
+        <p>If you have an older version, you should update. <a href="https://github.com/mileswolfallen2/command-move/releases/latest" target="_blank" rel="noopener">Get 1.3 here</a>.</p>
+      </div>
+    </section>
+    <section>
+      <h2>The redesigned websites</h2>
+      <div>
+        <p>Two of them are live:</p>
+        <ul>
+          <li><strong>CommandMove:</strong> I rebuilt the whole page. There's a demo at the top where you can cut and paste fake files between two folders, so you can try it before you download it. <a href="https://command.milesallen.site" target="_blank" rel="noopener">Try it here</a>.</li>
+          <li><strong>Notching it up:</strong> The new page has a working notch at the top of it. Click it and it opens, just like the app. <a href="https://notching.milesallen.site" target="_blank" rel="noopener">Go play with it</a>.</li>
+        </ul>
+        <p>Two more aren't up yet:</p>
+        <ul>
+          <li><strong>Gelectron:</strong> I'm in the middle of this one. The site still has the old design for now.</li>
+          <li><strong>Diskette Labs:</strong> The nav and footer used to be copied into every page. Now they're each in one file, so changing them doesn't mean editing the whole site.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>FEDL's server</h2>
+      <div>
+        <p>The <a href="/projects/fedl.html">FEDL</a> server was one file with more than 2,800 lines in it. Logins, runs, imports, and security were all in there together, which made it hard to change anything.</p>
+        <p>I'm rewriting it as version 2.0, with each of those in its own file. It isn't live yet. People's runs and accounts are on there, so it needs real testing first.</p>
+      </div>
+    </section>
+    <section>
+      <h2>The boring stuff</h2>
+      <div>
+        <p>It's 2027, so every footer that said 2026 was suddenly wrong. I've been updating the copyright on these projects as I go.</p>
+        <p>The new Diskette Labs site fills in the year by itself, which is what I should have done everywhere. So now this site does it too, even on the old redesigns. FEDL is next.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What's next</h2>
+      <div>
+        <ul>
+          <li>Finish the Gelectron redesign</li>
+          <li>Test the new FEDL server and put it online</li>
+          <li>Get the new Diskette Labs site up</li>
+          <li>Fix FEDL's footers</li>
+        </ul>
+        <p>If you use any of these and something is broken, <a href="/#contact">tell me</a>. I'm already in there.</p>
+      </div>
+    </section>
+    <blockquote>Check your old projects. One of them might be eating people's Cmd+V.</blockquote>
+    <p class="back"><a href="/#devlog">Back to Devlog</a></p>
+  </article>
+</main>
+
+<div class="next">
+  <a href="/projects/command-move.html"><b>Project: CommandMove</b></a>
+  <a href="/blog/2027-devlog.html"><b>Next post: Happy New Year, it's 2027</b></a>
+</div>
+
+<div class="foot">
+  <footer class="wrap">
+    <ul>
+      <li><a href="/colophon.html">Colophon</a></li>
+      <li><a href="/dashboard.html">System status</a></li>
+      <li><a href="/redesign/hub.html">Redesigns</a></li>
+      <li><a href="https://server.fedl.site/git/miles">Backup</a></li>
+    </ul>
+    <p>Built by Miles, <time data-year>2027</time>. Powered by too much coffee and the Konami code.</p>
+  </footer>
+</div>
+</body>
+</html>
